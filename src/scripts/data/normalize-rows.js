@@ -37,6 +37,20 @@ const RECORD_TYPES = {
 			website: "text",
 		},
 	},
+	digitalRows: {
+		required: ["orderId", "orderedAt", "currency", "amount"],
+		fields: {
+			orderId: "text",
+			itemId: "text",
+			orderedAt: "date",
+			productName: "name",
+			asin: "text",
+			quantity: "quantity",
+			currency: "code",
+			amount: "amount",
+			isCancelled: "isCancelled",
+		},
+	},
 	refunds: {
 		required: ["orderId", "refundedAt", "currency", "amount"],
 		fields: {

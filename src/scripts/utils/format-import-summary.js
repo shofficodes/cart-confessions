@@ -1,5 +1,6 @@
-const PENDING_NOTE =
-	"Berechnungen und Diagramme folgen in einem der nächsten Entwicklungsschritte.";
+import { formatMoney } from "./format-money.js";
+
+const PENDING_NOTE = "Die Diagramme folgen im nächsten Entwicklungsschritt.";
 
 /**
  * Formats a number with its noun.
@@ -13,30 +14,34 @@ function formatCount(count, singular, plural) {
 }
 
 /**
- * Formats the years covered by the orders.
- * @param {{orderedAt: number}[]} orders - Order items, at least one.
- * @returns {string} Text such as "2012 bis 2026".
+ * Formats the spending in one currency.
+ * @param {{currency: string, totals: object}} spending - Totals of one currency.
+ * @returns {string} Sentence with the net spending and its parts.
  */
-function formatYears(orders) {
-	const years = orders.map(({ orderedAt }) => new Date(orderedAt).getFullYear());
-	const first = years.reduce((a, b) => Math.min(a, b));
-	const last = years.reduce((a, b) => Math.max(a, b));
-	return first === last ? `${first}` : `${first} bis ${last}`;
+function formatSpending({ currency, totals }) {
+	const format = (cents) => formatMoney(cents, currency);
+	const orders = formatCount(totals.orderCount, "Bestellung", "Bestellungen");
+	return [
+		`${format(totals.net)} für ${orders}:`,
+		`Bestellwert ${format(totals.ordered)},`,
+		`abzüglich Stornos ${format(totals.cancelled)}`,
+		`und Erstattungen ${format(totals.refunded)}.`,
+		totals.digitalNet > 0 ? `Davon digital ${format(totals.digitalNet)}.` : "",
+	]
+		.filter(Boolean)
+		.join(" ");
 }
 
 /**
  * Summarizes an import in plain German, without any product or order data.
- * @param {{orders: object[], refunds: object[], skippedRows: number}} result - Import result.
+ * @param {{spending: object[], skippedRows: number}} result - Totals per currency and the number
+ * of rows that could not be read.
  * @returns {string} Text for the process view.
  */
-export function formatImportSummary({ orders, refunds, skippedRows }) {
-	const orderCount = new Set(orders.map(({ orderId }) => orderId)).size;
-	const items = formatCount(orders.length, "Position", "Positionen");
-	const total = formatCount(orderCount, "Bestellung", "Bestellungen");
-	const refundCount = formatCount(refunds.length, "Erstattung", "Erstattungen");
+export function formatImportSummary({ spending, skippedRows }) {
 	const skipped = formatCount(skippedRows, "unvollständige Zeile", "unvollständige Zeilen");
 	return [
-		`${items} aus ${total} (${formatYears(orders)}) und ${refundCount} gefunden.`,
+		...spending.map(formatSpending),
 		skippedRows > 0 ? `${skipped} übersprungen.` : "",
 		PENDING_NOTE,
 	]

@@ -1,10 +1,10 @@
-const EMPTY_SESSION = { fileName: "", orders: [], refunds: [], years: [], dashboard: null };
+const EMPTY_SESSION = { fileName: "", purchases: [], years: [], dashboard: null };
 
 let session = { ...EMPTY_SESSION };
 
 /**
  * Returns the current session. It lives in memory only and ends with the page.
- * @returns {{fileName: string, orders: object[], refunds: object[], years: string[],
+ * @returns {{fileName: string, purchases: object[], years: string[],
  * dashboard: object|null}} Current session.
  */
 export function getSession() {

@@ -13,6 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Import of orders and refunds from an Amazon ZIP file or a single CSV file
 - Import progress, cancellation and error messages with suggestions
 - Protection against damaged, manipulated and extremely compressed ZIP files
+- Import of digital orders
+- Calculation of net spending with cancellations, refunds and separate currencies
+- Analyses per week, month, quarter, year, weekday, hour and category, and rankings of items and orders
+- Categories from Amazon's department, ISBN and keywords, with estimates marked
+- Short summary of the spending after the import
 - Automated tests with synthetic data
 - Export form with live summary (the download itself is not available yet)
 - Support dialog, switched off until a payment link exists

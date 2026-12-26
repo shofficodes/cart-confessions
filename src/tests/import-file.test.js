@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import { importFile } from "../scripts/data/import-file.js";
 import {
+	createCsv,
 	createExport,
 	createFile,
 	createOrderCsv,
@@ -65,6 +66,30 @@ test("reads orders and refunds from a ZIP file", async () => {
 	assert.equal(refunds[0].refundedAt, Date.UTC(2025, 2, 11, 10, 0, 0, 0));
 	assert.equal(refunds[0].isCompleted, true);
 	assert.equal(skippedRows, 0);
+});
+
+const DIGITAL_ROW = {
+	ASIN: "B000000009",
+	"Digital Order Item ID": "I1",
+	"Order Date": "2025-03-01T18:30:00Z",
+	"Order ID": "D01-0000000-0000001",
+	"Order Status": "SUCCESS",
+	"Price Currency Code": "EUR",
+	"Product Name": "Beispielfilm",
+	"Quantity Ordered": "1",
+	"Transaction Amount": "4.19",
+};
+
+test("reads price and tax rows of digital orders", async () => {
+	const csv = createCsv([DIGITAL_ROW, { ...DIGITAL_ROW, "Transaction Amount": "0.8" }]);
+	const { digitalRows } = await load(createFile(csv, "Digital Content Orders.csv"));
+	assert.deepEqual(
+		digitalRows.map(({ amount, itemId }) => [amount, itemId]),
+		[
+			[419, "I1"],
+			[80, "I1"],
+		],
+	);
 });
 
 test("does not keep addresses", async () => {

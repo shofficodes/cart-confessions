@@ -3,7 +3,7 @@
 Turn your Amazon data export (ZIP) into clear spending insights and an Excel file.
 Runs 100% in your browser: no server, no tracking, no data ever leaves your device.
 
-> **Status: early development.** The app reads orders and refunds from an Amazon export, but does not analyze them yet. This README is updated as the project progresses.
+> **Status: early development.** The app reads an Amazon export and calculates your net spending. Dashboard and export still show no data. This README is updated as the project progresses.
 
 ---
 
@@ -16,7 +16,8 @@ This tool reads that export and turns it into a readable overview.
 ## What works today
 
 - Responsive interface for phones (portrait and landscape), tablets, laptops and large monitors
-- Import of orders and refunds from the Amazon ZIP file or from `Order History.csv`, with progress, cancellation and helpful error messages
+- Import of orders, digital orders and refunds from the Amazon ZIP file or from `Order History.csv`, with progress, cancellation and helpful error messages
+- Net spending with correct handling of cancellations and refunds ([how it is calculated](docs/data-model.md#spending))
 - Layout of the dashboard and the export form, still without data
 
 ## Planned features
@@ -28,7 +29,6 @@ This tool reads that export and turns it into a readable overview.
 - **Top items** and largest orders
 - **Interactive charts** with a year filter
 - **Excel export (.xlsx)** with the cleaned data and one sheet per analysis, plus a CSV export
-- Correct handling of cancellations and refunds
 
 ## Privacy by design
 

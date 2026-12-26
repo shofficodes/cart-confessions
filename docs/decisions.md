@@ -11,3 +11,7 @@
 | 2026-12-26 | Own readers for ZIP and CSV instead of fflate and Papa Parse | Browsers unpack ZIP content natively (`DecompressionStream`). Reading the ZIP directory first means that only the needed files are opened. Both readers are small, work on streams and add no dependency. |
 | 2026-12-26 | Import on the main thread in small parts instead of a web worker | The Content Security Policy of the page does not apply to a worker loaded from a file. 100,000 rows cause no long task in Chromium. |
 | 2026-12-26 | Tests in `src/tests/` with the test runner of Node.js | No packages to install, not needed to run the app. |
+| 2026-12-26 | `Total Amount` is the only source for the value of an item | It is the amount that Amazon states as charged. A calculation from unit price, shipping and discount differs for a third of the examined items. |
+| 2026-12-26 | Refunds reduce the spending at the time of the order | A month shows what its purchases finally cost. Otherwise returns create negative months. |
+| 2026-12-26 | Digital orders count as spending and are shown separately | They cost money like all other orders. The separate figure keeps the total comparable with the order history. |
+| 2026-12-26 | Few but reliable keywords for categories | A missing category is visible, a wrong one is not. |

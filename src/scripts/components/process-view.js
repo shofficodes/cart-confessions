@@ -68,10 +68,11 @@ export function updateProgress(ratio) {
 
 /**
  * Shows the result of the import.
- * @param {object} result - Result of importFile.
+ * @param {{currency: string, totals: object}[]} spending - Totals per currency.
+ * @param {number} skippedRows - Rows that could not be read.
  */
-export function showImportSummary(result) {
+export function showImportSummary(spending, skippedRows) {
 	updateTexts("done");
-	updateSteps(READ_STEP + 1, "waiting");
-	NOTE.textContent = formatImportSummary(result);
+	updateSteps(PROCESS_STEPS.length - 1, "waiting");
+	NOTE.textContent = formatImportSummary({ spending, skippedRows });
 }

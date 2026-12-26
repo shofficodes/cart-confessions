@@ -21,6 +21,21 @@ const FILE_TYPES = [
 		},
 	},
 	{
+		id: "digitalRows",
+		required: ["orderId", "orderedAt", "productName", "currency", "amount"],
+		columns: {
+			orderId: ["order id"],
+			itemId: ["digital order item id"],
+			orderedAt: ["order date"],
+			productName: ["product name"],
+			asin: ["asin"],
+			quantity: ["quantity ordered", "original quantity"],
+			currency: ["price currency code", "base currency code"],
+			amount: ["transaction amount"],
+			isCancelled: ["order status"],
+		},
+	},
+	{
 		id: "refunds",
 		required: ["orderId", "refundedAt", "currency", "amount"],
 		columns: {

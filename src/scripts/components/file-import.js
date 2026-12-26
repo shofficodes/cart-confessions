@@ -1,4 +1,6 @@
 import { IMPORT_ERRORS } from "../config.js";
+import { getPurchases } from "../data/build-purchases.js";
+import { getSpendingByCurrency } from "../data/calculate-spending.js";
 import { importFile } from "../data/import-file.js";
 import { deleteSession, updateSession } from "../data/session.js";
 import { isAcceptedFileName } from "../utils/file-type.js";
@@ -27,8 +29,9 @@ function deleteImport() {
 async function loadExport(file, signal) {
 	try {
 		const result = await importFile(file, { signal, onProgress: updateProgress });
-		updateSession({ orders: result.orders, refunds: result.refunds });
-		showImportSummary(result);
+		const purchases = getPurchases(result);
+		updateSession({ purchases });
+		showImportSummary(getSpendingByCurrency(purchases), result.skippedRows);
 	} catch (error) {
 		if (!signal.aborted) {
 			deleteSession();

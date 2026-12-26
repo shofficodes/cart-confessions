@@ -21,6 +21,7 @@ const CSV_ENTRY = /^(?!.*__MACOSX\/).*\.csv$/i;
 /**
  * @typedef {object} ImportResult
  * @property {object[]} orders - Order items.
+ * @property {object[]} digitalRows - Rows of digital orders, several per item.
  * @property {object[]} refunds - Refunds.
  * @property {number} skippedRows - Rows without a required value.
  * @property {number} duplicateRows - Rows that another file already contained.
@@ -107,7 +108,10 @@ function validateSources(sources) {
 	const totalSize = sources.reduce((sum, { size }) => sum + size, 0);
 	const isSuspicious = ({ size, compressedSize }) =>
 		size > MIN_SIZE_FOR_RATIO && size > compressedSize * MAX_RATIO;
-	validate("noOrders", !sources.some(({ layout }) => layout.type === "orders"));
+	validate(
+		"noOrders",
+		sources.every(({ layout }) => layout.type === "refunds"),
+	);
 	validate("tooLarge", totalSize > MAX_TOTAL_SIZE || sources.some(isSuspicious));
 }
 
@@ -149,7 +153,7 @@ async function loadRecords(source, onBytes) {
  * lists identical items one by one. Rows known from another file are dropped.
  * @param {ImportResult} result - Result so far.
  * @param {{records: object[], skippedRows: number}} file - Records of the next file.
- * @param {string} type - "orders" or "refunds".
+ * @param {string} type - "orders", "digitalRows" or "refunds".
  */
 function mergeRecords(result, { records, skippedRows }, type) {
 	const known = new Set(result[type].map((record) => JSON.stringify(record)));
@@ -186,13 +190,13 @@ function getByteHandler(sources, { signal, onProgress }) {
 export async function importFile(file, options) {
 	const sources = await getRelevantSources(await loadSources(file), options.signal);
 	validateSources(sources);
-	const result = { orders: [], refunds: [], skippedRows: 0, duplicateRows: 0 };
+	const result = { orders: [], digitalRows: [], refunds: [], skippedRows: 0, duplicateRows: 0 };
 	const handleBytes = getByteHandler(sources, options);
 	options.onProgress(0);
 	for (const source of sources) {
 		mergeRecords(result, await loadRecords(source, handleBytes), source.layout.type);
 	}
 	options.signal.throwIfAborted();
-	validate("emptyHistory", result.orders.length === 0);
+	validate("emptyHistory", result.orders.length + result.digitalRows.length === 0);
 	return result;
 }
