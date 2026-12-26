@@ -1,0 +1,95 @@
+/* =========================================
+Numbered list – guide on start, checks on privacy
+========================================= */
+
+.numbered_list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_18);
+	counter-reset: step;
+}
+
+.numbered_list__item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_4);
+	min-height: 2.25rem;
+	padding-left: 3.25rem;
+	counter-increment: step;
+}
+
+.numbered_list__item::before {
+	content: counter(step);
+	content: counter(step) / "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	font-family: var(--font_family_heading);
+	font-weight: 700;
+	color: var(--color_action_text);
+	background-color: var(--color_action);
+	border-radius: var(--radius_full);
+}
+
+.numbered_list__title {
+	font-size: var(--font_size_17);
+}
+
+.numbered_list__text {
+	font-size: var(--font_size_15);
+	color: var(--color_text_soft);
+}
+
+.numbered_list__reason {
+	font-size: var(--font_size_14);
+	color: var(--color_text_muted);
+}
+
+.numbered_list__reason strong {
+	font-weight: 600;
+	color: var(--color_text);
+}
+
+.numbered_list--soft {
+	gap: var(--space_16);
+}
+
+.numbered_list--soft .numbered_list__item {
+	gap: var(--space_2);
+	min-height: 2rem;
+	padding-left: 2.875rem;
+}
+
+.numbered_list--soft .numbered_list__item::before {
+	width: 2rem;
+	height: 2rem;
+	font-family: var(--font_family_base);
+	color: var(--color_accent_text);
+	background-color: var(--color_accent_surface);
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.numbered_list--soft {
+		gap: var(--space_10);
+	}
+
+	.numbered_list--soft .numbered_list__item {
+		gap: 0;
+	}
+
+	.numbered_list__title {
+		font-size: var(--font_size_15);
+	}
+
+	.numbered_list__text,
+	.numbered_list__reason {
+		font-size: var(--font_size_13);
+	}
+}

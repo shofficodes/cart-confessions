@@ -1,0 +1,90 @@
+/* =========================================
+Page – frame around all views
+Landscape phones use a side rail and swipeable panes
+========================================= */
+
+.page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+}
+
+.page__main {
+	flex: 1 0 auto;
+	width: 100%;
+}
+
+.page__main:focus {
+	outline: none;
+}
+
+.page__notice {
+	padding: var(--space_16);
+	text-align: center;
+}
+
+.view {
+	position: relative;
+	width: 100%;
+	margin-inline: auto;
+	padding: var(--space_page_top) var(--space_page_inline) var(--space_48);
+}
+
+.skip_link {
+	position: absolute;
+	top: var(--space_8);
+	left: var(--space_8);
+	z-index: var(--z_skip_link);
+	padding: var(--space_12) var(--space_16);
+	color: var(--color_text_inverse);
+	background-color: var(--color_surface_inverse);
+	border-radius: var(--radius_10);
+	transform: translateY(-200%);
+}
+
+.skip_link:focus {
+	color: var(--color_text_inverse);
+	transform: none;
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.page {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		height: 100dvh;
+		min-height: 0;
+		overflow: hidden;
+		font-size: var(--font_size_15);
+		line-height: 1.45;
+	}
+
+	.page__main {
+		height: 100dvh;
+		min-width: 0;
+	}
+
+	.view {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr);
+		max-width: none;
+		height: 100%;
+		padding: var(--space_14) 0 4.125rem;
+		overflow: auto hidden;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		scroll-behavior: smooth;
+	}
+
+	.view > * {
+		min-width: 0;
+		max-height: 100%;
+		overflow-y: auto;
+	}
+
+	.view [data-pane] {
+		scroll-snap-align: start;
+		scroll-margin-inline-start: var(--space_18);
+	}
+}

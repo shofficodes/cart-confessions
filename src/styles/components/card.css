@@ -1,0 +1,89 @@
+/* =========================================
+Card and panel – white surfaces with a fine border
+========================================= */
+
+.card {
+	padding: var(--space_card);
+	background-color: var(--color_surface);
+	border: var(--border_thin) solid var(--color_border);
+	border-radius: var(--radius_16);
+}
+
+.card--compact {
+	padding: var(--space_20);
+	border-radius: var(--radius_14);
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_14);
+	min-width: 0;
+}
+
+.panel--trend {
+	gap: var(--space_16);
+}
+
+.panel__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space_8) var(--space_12);
+}
+
+.panel__title {
+	font-size: var(--font_size_20);
+	line-height: 1.5;
+}
+
+.panel__value {
+	font-family: var(--font_family_heading);
+	font-size: var(--font_size_22);
+	font-weight: 700;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.panel__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--space_14);
+	min-height: 0;
+}
+
+.panel__text {
+	font-size: var(--font_size_14);
+	color: var(--color_text_soft);
+}
+
+.panel__empty {
+	margin-block: auto;
+	padding: var(--space_24) var(--space_12);
+	font-size: var(--font_size_14);
+	color: var(--color_text_muted);
+	text-align: center;
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.panel {
+		gap: var(--space_8);
+		padding: var(--space_12) var(--space_16);
+		border-radius: var(--radius_14);
+	}
+
+	.panel__title {
+		font-size: 1.125rem;
+	}
+
+	.panel__body {
+		gap: var(--space_6);
+	}
+
+	.panel__text {
+		font-size: var(--font_size_13);
+	}
+}

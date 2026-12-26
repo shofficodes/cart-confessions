@@ -1,0 +1,33 @@
+/* =========================================
+Site footer – legal links on every view
+========================================= */
+
+.site_footer {
+	font-size: var(--font_size_14);
+	color: var(--color_text_muted);
+	background-color: var(--color_surface);
+	border-top: var(--border_thin) solid var(--color_border);
+}
+
+.site_footer__inner {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--space_8) var(--space_24);
+	max-width: var(--content_max_width_start);
+	margin-inline: auto;
+	padding: var(--space_20) clamp(1rem, 4vw, 3rem);
+}
+
+.site_footer__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space_4) var(--space_20);
+}
+
+/* Landscape phones: the rail and the last start pane hold these links */
+@media (orientation: landscape) and (max-height: 500px) {
+	.site_footer {
+		display: none;
+	}
+}

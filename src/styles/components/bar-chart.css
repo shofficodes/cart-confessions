@@ -1,0 +1,95 @@
+/* =========================================
+Bar chart – trend and weekday charts
+Bars are SVG with percentage geometry, labels are HTML
+========================================= */
+
+.bar_chart {
+	display: grid;
+	grid-template-rows: var(--size_chart_height) auto;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--space_8) var(--space_10);
+	font-size: var(--font_size_12);
+	color: var(--color_text_muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.bar_chart__axis {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-width: 2.75rem;
+	text-align: right;
+}
+
+.bar_chart__plot {
+	width: 100%;
+	height: 100%;
+	border-bottom: var(--border_thin) solid var(--color_border_control);
+}
+
+.bar_chart__grid_line {
+	stroke: var(--color_grid_line);
+}
+
+.bar_chart__bar {
+	fill: var(--color_chart);
+}
+
+.bar_chart__bar--soft {
+	fill: var(--color_chart_soft);
+}
+
+.bar_chart__value {
+	fill: var(--color_text_soft);
+	text-anchor: middle;
+}
+
+.bar_chart__labels {
+	display: flex;
+	grid-column: 2;
+}
+
+.bar_chart__label {
+	flex: 1 1 0;
+	min-width: 0;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.bar_chart--plain {
+	grid-template-rows: var(--size_chart_height_small) auto;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space_14);
+}
+
+.bar_chart--plain .bar_chart__labels {
+	grid-column: 1;
+}
+
+/* Range 1: 0–480 px */
+@media (max-width: 480px) {
+	.bar_chart {
+		font-size: var(--font_size_11);
+	}
+
+	.bar_chart__label {
+		letter-spacing: -0.03em;
+	}
+}
+
+/* Component step within range 1: twelve labels do not fit side by side */
+@media (max-width: 360px) {
+	.bar_chart:not(.bar_chart--plain) .bar_chart__label:nth-child(even) {
+		visibility: hidden;
+	}
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.bar_chart {
+		flex: 1 1 auto;
+		grid-template-rows: minmax(6.25rem, 1fr) auto;
+		gap: var(--space_4) var(--space_8);
+		font-size: var(--font_size_11);
+	}
+}

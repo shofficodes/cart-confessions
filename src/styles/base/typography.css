@@ -1,0 +1,43 @@
+/* =========================================
+Typography – global text defaults
+========================================= */
+
+body {
+	font-family: var(--font_family_base);
+	font-size: var(--font_size_16);
+	line-height: 1.5;
+	color: var(--color_text);
+	background-color: var(--color_background);
+}
+
+h1,
+h2,
+h3 {
+	overflow-wrap: break-word;
+	font-family: var(--font_family_heading);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+h3 {
+	font-family: var(--font_family_base);
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+a {
+	color: var(--color_link);
+}
+
+a:hover {
+	color: var(--color_link_hover);
+}
+
+:focus-visible {
+	outline: 0.1875rem solid var(--color_focus);
+	outline-offset: 0.125rem;
+}
+
+h1:focus {
+	outline: none;
+}

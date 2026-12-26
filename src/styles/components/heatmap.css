@@ -1,0 +1,101 @@
+/* =========================================
+Heatmap – orders by weekday and hour
+========================================= */
+
+.heatmap {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1875rem;
+	font-size: var(--font_size_12);
+	color: var(--color_text_muted);
+}
+
+.heatmap--compact {
+	display: none;
+}
+
+.heatmap__row {
+	display: flex;
+	align-items: center;
+	gap: 0.1875rem;
+}
+
+.heatmap__day {
+	flex: 0 0 1.625rem;
+}
+
+.heatmap__cell--level_0 {
+	background-color: var(--color_heat_0);
+}
+
+.heatmap__cell {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 1.375rem;
+	border-radius: 0.1875rem;
+}
+
+.heatmap__cell--level_1 {
+	background-color: var(--color_heat_1);
+}
+
+.heatmap__cell--level_2 {
+	background-color: var(--color_heat_2);
+}
+
+.heatmap__cell--level_3 {
+	background-color: var(--color_heat_3);
+}
+
+.heatmap__cell--level_4 {
+	background-color: var(--color_heat_4);
+}
+
+.heatmap__hour {
+	flex: 1 1 0;
+	min-width: 0;
+	font-size: var(--font_size_11);
+	white-space: nowrap;
+}
+
+.heatmap_legend {
+	display: flex;
+	align-items: center;
+	gap: var(--space_6);
+	font-size: var(--font_size_12);
+	color: var(--color_text_muted);
+}
+
+.heatmap_legend__swatch {
+	flex: 0 0 1.125rem;
+	height: 0.75rem;
+	border-radius: 0.125rem;
+}
+
+/* Range 1: 0–480 px */
+@media (max-width: 480px) {
+	.heatmap--detailed {
+		display: none;
+	}
+
+	.heatmap--compact {
+		display: flex;
+	}
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.heatmap__cell {
+		height: 0.9375rem;
+	}
+
+	.heatmap__day {
+		flex-basis: 1.375rem;
+		font-size: var(--font_size_11);
+		line-height: 0.9375rem;
+	}
+
+	.heatmap_legend {
+		font-size: var(--font_size_11);
+	}
+}

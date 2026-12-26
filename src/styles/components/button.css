@@ -1,0 +1,70 @@
+/* =========================================
+Button – links and buttons with one look
+========================================= */
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space_8);
+	min-height: var(--size_touch);
+	padding: 0 var(--space_16);
+	font-size: var(--font_size_15);
+	font-weight: 600;
+	text-align: center;
+	text-decoration: none;
+	border: var(--border_thin) solid transparent;
+	border-radius: var(--radius_10);
+	cursor: pointer;
+	transition: background-color var(--duration_fast) ease;
+}
+
+.button--primary {
+	color: var(--color_action_text);
+	background-color: var(--color_action);
+}
+
+.button--primary:hover {
+	color: var(--color_action_text);
+	background-color: var(--color_action_hover);
+}
+
+.button--secondary {
+	color: var(--color_text);
+	background-color: var(--color_surface);
+	border-color: var(--color_border_control);
+}
+
+.button--secondary:hover {
+	color: var(--color_text);
+	background-color: var(--color_background);
+}
+
+.button--inverse,
+.button--inverse:hover {
+	color: var(--color_text);
+	background-color: var(--color_surface);
+}
+
+.button--support {
+	color: var(--color_text);
+	background-color: var(--color_support);
+	border-radius: var(--radius_full);
+}
+
+.button--large {
+	min-height: var(--size_control_large);
+	padding: 0 var(--space_24);
+	font-size: var(--font_size_16);
+}
+
+.button--download {
+	min-height: 3.25rem;
+	font-size: var(--font_size_16);
+	border-radius: var(--radius_12);
+}
+
+.button:disabled {
+	color: var(--color_text_muted);
+	background-color: var(--color_border);
+}

@@ -1,0 +1,252 @@
+/* =========================================
+Export view – options, summary and download
+========================================= */
+
+.view--export {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 20rem;
+	align-items: start;
+	gap: var(--space_20) var(--space_24);
+	max-width: var(--content_max_width_export);
+}
+
+.export_intro {
+	display: flex;
+	flex-direction: column;
+	grid-column: 1 / -1;
+	align-items: flex-start;
+	gap: var(--space_6);
+}
+
+.export_intro__back {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space_6);
+	min-height: var(--size_touch);
+	font-size: var(--font_size_15);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.export_intro__title {
+	font-size: var(--font_size_title);
+	line-height: 1.15;
+}
+
+.export_intro__text {
+	max-width: 42.5rem;
+	color: var(--color_text_muted);
+}
+
+.export_form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_20);
+	min-width: 0;
+}
+
+.export_side {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_16);
+	min-width: 0;
+}
+
+.export_summary {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_16);
+	padding: var(--space_24);
+}
+
+.export_summary__title {
+	font-size: var(--font_size_19);
+	line-height: 1.5;
+}
+
+.export_summary__list {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--space_8) var(--space_16);
+	font-size: var(--font_size_15);
+}
+
+.export_summary__term {
+	color: var(--color_text_muted);
+}
+
+.export_summary__value {
+	overflow-wrap: anywhere;
+	font-weight: 600;
+}
+
+.export_summary__note {
+	font-size: var(--font_size_13);
+	color: var(--color_text_muted);
+	text-align: center;
+}
+
+.export_thanks {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space_10);
+	padding: var(--space_20) var(--space_24);
+	background-color: var(--color_support_surface);
+	border-radius: var(--radius_16);
+}
+
+.export_thanks__title {
+	font-family: var(--font_family_base);
+	font-size: var(--font_size_16);
+	line-height: 1.5;
+}
+
+.export_thanks__text {
+	font-size: var(--font_size_14);
+	color: var(--color_text_soft);
+}
+
+/* Component step within range 3: form and summary need about 900 px */
+@media (max-width: 960px) {
+	.view--export {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Landscape phones: panes Format, Tabellenblätter, Download */
+@media (orientation: landscape) and (max-height: 500px) {
+	.view--export {
+		grid-template-columns:
+			14.25rem repeat(2, calc((100% - 14.25rem) / 2)) 100% calc(100% - 18.5rem)
+			18.5rem;
+		align-items: stretch;
+		gap: 0;
+		max-width: none;
+	}
+
+	.export_form,
+	.export_side {
+		display: contents;
+	}
+
+	.export_intro {
+		grid-row: 1;
+		grid-column: 1;
+		justify-content: safe center;
+		margin-left: var(--space_18);
+	}
+
+	.export_intro__title {
+		font-size: var(--font_size_24);
+	}
+
+	.export_intro__text {
+		font-size: var(--font_size_14);
+	}
+
+	.view--export .card {
+		grid-row: 1;
+		max-height: 100%;
+		overflow-y: auto;
+	}
+
+	.option_group--format {
+		grid-column: 2;
+		margin-left: var(--space_12);
+	}
+
+	.option_group--range {
+		grid-column: 3;
+		margin-inline: var(--space_12) var(--space_18);
+	}
+
+	.option_group--sheets {
+		grid-column: 4;
+		margin-inline: var(--space_18);
+	}
+
+	.column_preview {
+		grid-column: 5;
+		margin-left: var(--space_18);
+	}
+
+	.export_summary {
+		grid-column: 6;
+		justify-content: safe center;
+		gap: var(--space_10);
+		margin-inline: var(--space_12) var(--space_18);
+		padding: var(--space_12) var(--space_16);
+		border-radius: var(--radius_14);
+	}
+
+	.export_summary__title {
+		font-size: var(--font_size_17);
+	}
+
+	.export_summary__list {
+		gap: var(--space_4) var(--space_12);
+		font-size: var(--font_size_13);
+	}
+
+	.export_summary .button {
+		min-height: var(--size_control_large);
+		padding: 0 var(--space_8);
+		font-size: var(--font_size_14);
+	}
+
+	.export_thanks {
+		display: none;
+	}
+}
+
+/* Small landscape phones: the intro becomes a line above the options */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+	.view--export {
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: repeat(2, 50%) 100% calc(100% - 17rem) 17rem;
+	}
+
+	.export_intro {
+		flex-direction: row;
+		grid-column: 1 / 3;
+		align-items: center;
+		justify-content: flex-start;
+		gap: var(--space_16);
+		margin-right: var(--space_18);
+	}
+
+	.export_intro__text {
+		display: none;
+	}
+
+	.view--export .card {
+		grid-row: 1 / -1;
+	}
+
+	.view--export .option_group--format,
+	.view--export .option_group--range {
+		grid-row: 2;
+	}
+
+	.option_group--format {
+		grid-column: 1;
+		margin-left: var(--space_18);
+	}
+
+	.option_group--range {
+		grid-column: 2;
+	}
+
+	.option_group--sheets {
+		grid-column: 3;
+	}
+
+	.column_preview {
+		grid-column: 4;
+	}
+
+	.export_summary {
+		grid-column: 5;
+	}
+}

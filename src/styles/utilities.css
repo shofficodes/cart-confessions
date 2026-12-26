@@ -1,0 +1,26 @@
+/* =========================================
+Utilities – one task per class
+========================================= */
+
+.u_visually_hidden {
+	position: absolute;
+	width: 0.0625rem;
+	height: 0.0625rem;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.u_touch_only {
+	display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+	.u_touch_only {
+		display: inline;
+	}
+
+	.u_pointer_only {
+		display: none;
+	}
+}

@@ -1,0 +1,157 @@
+/* =========================================
+Design tokens – single source for all design values
+Numeric suffixes state the size in px at 16 px root size
+========================================= */
+
+:root {
+	/* Base tokens */
+	--palette_blue_700: #1d4ed8;
+	--palette_blue_900: #1e3a8a;
+	--palette_blue_300: #a9bceb;
+	--palette_blue_100: #e8eefc;
+	--palette_blue_50: #f5f8ff;
+	--palette_amber_500: #f59e0b;
+	--palette_amber_100: #fef3c7;
+	--palette_amber_800: #92400e;
+	--palette_green_700: #047857;
+	--palette_green_800: #065f46;
+	--palette_green_50: #ecfdf5;
+	--palette_red_700: #b91c1c;
+	--palette_red_200: #f3c4c4;
+	--palette_red_100: #fee2e2;
+	--palette_ink_900: #111827;
+	--palette_ink_700: #374151;
+	--palette_ink_600: #4b5563;
+	--palette_ink_300: #d1d5db;
+	--palette_gray_500: #8a96a8;
+	--palette_gray_300: #c9d0da;
+	--palette_gray_200: #e2e6eb;
+	--palette_gray_150: #e9edf2;
+	--palette_gray_100: #eef1f5;
+	--palette_gray_50: #f3f5f7;
+	--palette_white: #ffffff;
+	--palette_black: #000000;
+	--palette_paypal: #ffc439;
+
+	/* Text and surfaces */
+	--color_text: var(--palette_ink_900);
+	--color_text_soft: var(--palette_ink_700);
+	--color_text_muted: var(--palette_ink_600);
+	--color_text_inverse: var(--palette_white);
+	--color_text_inverse_muted: var(--palette_ink_300);
+	--color_background: var(--palette_gray_50);
+	--color_surface: var(--palette_white);
+	--color_surface_inverse: var(--palette_ink_900);
+	--color_surface_track: var(--palette_gray_100);
+	--color_border: var(--palette_gray_200);
+	--color_border_control: var(--palette_gray_300);
+	--color_border_dropzone: var(--palette_gray_500);
+	--color_grid_line: var(--palette_gray_150);
+	--color_overlay: rgb(17 24 39 / 60%);
+
+	/* Actions and states */
+	--color_link: var(--palette_blue_700);
+	--color_link_hover: var(--palette_blue_900);
+	--color_action: var(--palette_blue_700);
+	--color_action_hover: var(--palette_blue_900);
+	--color_action_text: var(--palette_white);
+	--color_focus: var(--palette_blue_700);
+	--color_selected_surface: var(--palette_blue_50);
+	--color_accent_surface: var(--palette_blue_100);
+	--color_accent_text: var(--palette_blue_900);
+	--color_support: var(--palette_amber_500);
+	--color_support_surface: var(--palette_amber_100);
+	--color_support_icon: var(--palette_amber_800);
+	--color_payment_dark: var(--palette_black);
+	--color_payment_paypal: var(--palette_paypal);
+	--color_success: var(--palette_green_700);
+	--color_success_text: var(--palette_green_800);
+	--color_success_surface: var(--palette_green_50);
+	--color_error: var(--palette_red_700);
+	--color_error_border: var(--palette_red_200);
+	--color_error_surface: var(--palette_red_100);
+
+	/* Data visualization */
+	--color_chart: var(--palette_blue_700);
+	--color_chart_soft: var(--palette_blue_300);
+	--color_chart_area: var(--palette_blue_100);
+	--color_heat_0: #eef2fb;
+	--color_heat_1: #c6d4f5;
+	--color_heat_2: #8da9ec;
+	--color_heat_3: #4f79e0;
+	--color_heat_4: #1d4ed8;
+
+	/* Spacing */
+	--space_2: 0.125rem;
+	--space_4: 0.25rem;
+	--space_6: 0.375rem;
+	--space_8: 0.5rem;
+	--space_10: 0.625rem;
+	--space_12: 0.75rem;
+	--space_14: 0.875rem;
+	--space_16: 1rem;
+	--space_18: 1.125rem;
+	--space_20: 1.25rem;
+	--space_24: 1.5rem;
+	--space_32: 2rem;
+	--space_36: 2.25rem;
+	--space_48: 3rem;
+	--space_56: 3.5rem;
+	--space_page_inline: clamp(1rem, 3vw, 3rem);
+	--space_page_top: clamp(1.25rem, 3vw, 2.5rem);
+	--space_card: clamp(1rem, 2.2vw, 1.75rem);
+
+	/* Typography */
+	--font_family_base: "Inter", system-ui, sans-serif;
+	--font_family_heading: "Space Grotesk", "Inter", sans-serif;
+	--font_size_11: 0.6875rem;
+	--font_size_12: 0.75rem;
+	--font_size_13: 0.8125rem;
+	--font_size_14: 0.875rem;
+	--font_size_15: 0.9375rem;
+	--font_size_16: 1rem;
+	--font_size_17: 1.0625rem;
+	--font_size_19: 1.1875rem;
+	--font_size_20: 1.25rem;
+	--font_size_22: 1.375rem;
+	--font_size_24: 1.5rem;
+	--font_size_26: 1.625rem;
+	--font_size_hero: clamp(1.875rem, 4.2vw, 3.5rem);
+	--font_size_lead: clamp(1rem, 1.5vw, 1.1875rem);
+	--font_size_title: clamp(1.625rem, 2.6vw, 2.25rem);
+	--font_size_title_large: clamp(1.75rem, 3vw, 2.5rem);
+	--font_size_title_card: clamp(1.375rem, 2.4vw, 1.75rem);
+	--font_size_kpi: clamp(1.375rem, 2vw, 1.875rem);
+
+	/* Sizes */
+	--size_touch: 2.75rem;
+	--size_control_large: 3rem;
+	--size_rail: 4rem;
+	--size_chart_height: 15rem;
+	--size_chart_height_small: 11.25rem;
+	--content_max_width_start: 83.5rem;
+	--content_max_width_dashboard: 143.5rem;
+	--content_max_width_export: 88.125rem;
+	--content_max_width_text: 57.75rem;
+	--content_max_width_process: 44rem;
+
+	/* Borders, radii and shadows */
+	--border_thin: 0.0625rem;
+	--border_thick: 0.125rem;
+	--radius_4: 0.25rem;
+	--radius_10: 0.625rem;
+	--radius_12: 0.75rem;
+	--radius_14: 0.875rem;
+	--radius_16: 1rem;
+	--radius_20: 1.25rem;
+	--radius_full: 62.4375rem;
+	--shadow_control: 0 0.0625rem 0.125rem rgb(17 24 39 / 12%);
+	--shadow_floating: 0 0.25rem 0.875rem rgb(17 24 39 / 12%);
+	--shadow_dialog: 0 1.5rem 3.75rem rgb(17 24 39 / 30%);
+
+	/* Layers and motion */
+	--z_pager: 10;
+	--z_skip_link: 100;
+	--duration_fast: 150ms;
+	--duration_spin: 1200ms;
+}

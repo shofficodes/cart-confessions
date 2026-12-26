@@ -1,0 +1,130 @@
+/* =========================================
+Upload card – drop zone on the start view
+========================================= */
+
+.upload_card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_14);
+	min-width: 0;
+}
+
+.upload_card__zone {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space_14);
+	min-height: 23.5rem;
+	padding: var(--space_36) var(--space_24);
+	text-align: center;
+	background-color: var(--color_surface);
+	border: var(--border_thick) dashed var(--color_border_dropzone);
+	border-radius: var(--radius_16);
+	transition: background-color var(--duration_fast) ease;
+}
+
+.upload_card__zone.is_dragging {
+	background-color: var(--color_selected_surface);
+	border-color: var(--color_action);
+}
+
+.upload_card__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 4rem;
+	height: 4rem;
+	color: var(--color_link);
+	background-color: var(--color_accent_surface);
+	border-radius: var(--radius_16);
+}
+
+.upload_card__title {
+	font-family: var(--font_family_heading);
+	font-size: var(--font_size_22);
+	font-weight: 700;
+}
+
+.upload_card__text {
+	max-width: 20rem;
+	font-size: var(--font_size_15);
+	color: var(--color_text_muted);
+}
+
+.upload_card__zone :focus-visible + .button {
+	outline: 0.1875rem solid var(--color_focus);
+	outline-offset: 0.125rem;
+}
+
+.upload_card__note {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space_8);
+	font-size: var(--font_size_14);
+	color: var(--color_text_soft);
+}
+
+.upload_card__note_icon {
+	color: var(--color_success);
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.upload_card {
+		gap: 0;
+		background-color: var(--color_surface);
+		border: var(--border_thick) dashed var(--color_border_dropzone);
+		border-radius: var(--radius_14);
+	}
+
+	.upload_card__zone {
+		gap: var(--space_10);
+		min-height: 0;
+		padding: var(--space_14) var(--space_16) var(--space_10);
+		border: 0;
+	}
+
+	.upload_card__icon {
+		width: 3rem;
+		height: 3rem;
+		border-radius: var(--radius_12);
+	}
+
+	.upload_card__title {
+		font-size: var(--font_size_19);
+	}
+
+	.upload_card__text {
+		font-size: var(--font_size_13);
+	}
+
+	.upload_card__note {
+		gap: var(--space_4);
+		padding: 0 0 var(--space_14);
+		font-size: var(--font_size_11);
+	}
+}
+
+/* Small landscape phones */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+	.upload_card__icon {
+		display: none;
+	}
+
+	.upload_card__zone {
+		gap: var(--space_8);
+		padding: var(--space_10) var(--space_12) var(--space_6);
+	}
+
+	.upload_card__title {
+		font-size: var(--font_size_17);
+	}
+
+	.upload_card__note {
+		padding: 0 var(--space_12) var(--space_10);
+	}
+}

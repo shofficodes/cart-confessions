@@ -3,7 +3,7 @@
 Turn your Amazon data export (ZIP) into clear spending insights and an Excel file.
 Runs 100% in your browser: no server, no tracking, no data ever leaves your device.
 
-> **Status: early development.** Nothing is usable yet. This README describes what is being built and will be updated as the project progresses.
+> **Status: early development.** The interface is in place, but the app cannot read an Amazon export yet. This README is updated as the project progresses.
 
 ---
 
@@ -13,15 +13,21 @@ Amazon lets you request a copy of your personal data, but what you get is a ZIP 
 
 This tool reads that export and turns it into a readable overview.
 
+## What works today
+
+- Responsive interface for phones (portrait and landscape), tablets, laptops and large monitors
+- File selection and drag-and-drop with a check of the file type
+- Layout of the dashboard and the export form, still without data
+
 ## Planned features
 
 - **Total spending** across your entire order history
-- **Spending per month, quarter and year**
+- **Spending per week, month, quarter and year**
 - **Spending by product category**, based on Amazon's department field plus keyword matching where it is missing
 - **Shopping times**: by hour of day and day of week
 - **Top items** and largest orders
-- **Interactive charts** with a date-range filter
-- **Excel export (.xlsx)** with the cleaned data and one sheet per analysis
+- **Interactive charts** with a year filter
+- **Excel export (.xlsx)** with the cleaned data and one sheet per analysis, plus a CSV export
 - Correct handling of cancellations and refunds
 
 ## Privacy by design
@@ -29,25 +35,54 @@ This tool reads that export and turns it into a readable overview.
 Your Amazon export contains sensitive data such as addresses, payment details and order history. This project is built so that you do not have to trust it, because you can verify it yourself:
 
 - **No backend.** The app is a static website. Your ZIP is opened and processed locally in your browser.
-- **No external requests.** All libraries are bundled in this repository. Nothing is loaded from third-party servers, and there are no analytics, cookies or trackers.
-- **Enforced by the browser.** A strict Content Security Policy blocks every outgoing network connection, so data cannot be sent anywhere, even by mistake.
-- **Works offline.** Once the page is loaded, you can disconnect from the internet and it still works.
+- **No external requests.** Fonts, icons and all code are part of this repository. Nothing is loaded from third-party servers, and there are no analytics, cookies or trackers.
+- **Enforced by the browser.** A strict Content Security Policy (`connect-src 'none'`) blocks scripts from opening network connections.
+- **No storage.** Imported data is kept in memory only and is gone when you close or reload the page.
 - **Fully readable source.** Every line of code that runs on the website is in this repository.
 
 A step-by-step guide on how to verify this yourself will be added before the first release.
 
 ## Roadmap
 
-- [ ] **1. Core:** project setup, read the ZIP in the browser, parse and clean order data
-- [ ] **2. Insights:** analyses and charts
-- [ ] **3. Excel export**
-- [ ] **4. Verifiable privacy and release:** Content Security Policy, offline support, "verify it yourself" guide, hosting via GitHub Pages
+- [x] **1. Foundation:** application structure, design, navigation
+- [ ] **2. Import:** read the ZIP in the browser, parse and clean order data
+- [ ] **3. Insights:** calculations, analyses and charts
+- [ ] **4. Export:** Excel and CSV
+- [ ] **5. Release:** offline support, "verify it yourself" guide, hosting via GitHub Pages
 
 ## How to get your Amazon data
 
 1. Go to Amazon's "Request Your Data" page (Account > Privacy / Data requests).
 2. Request your data. Amazon will email you a download link, which can take a few days.
 3. Download the ZIP file. Later, you will simply drop this file into the app.
+
+## Local development
+
+There is no build step and nothing to install. The app uses JavaScript modules, so it needs a local web server. Start it inside this project folder and never in a parent folder that contains private data:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open <http://127.0.0.1:8000/>.
+
+## Project structure
+
+```
+index.html        the application, all views
+assets/           fonts, icons, favicon
+docs/             changelog, decisions, asset licenses
+src/scripts/      main.js, components, data, templates, utils
+src/styles/       main.css, base, layout, components, pages, utilities
+```
+
+See the [changelog](docs/CHANGELOG.md), the [technical decisions](docs/decisions.md) and the [asset licenses](docs/asset-licenses.md).
+
+## Deviations from the Rivusbuild conventions
+
+- **One HTML file with hash routes** instead of pages in `src/statics/`: imported data lives in memory only, and loading another page would delete it.
+- **Additional media queries** for phones in landscape orientation (`max-height: 500px`, compact step at 720 px wide) and component steps at 360, 920 and 960 px: required by the design.
+- **README in English only:** specified for this project.
 
 ## Tech
 

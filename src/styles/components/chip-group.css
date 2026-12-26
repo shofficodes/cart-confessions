@@ -1,0 +1,42 @@
+/* =========================================
+Chip group – year filter on the dashboard
+========================================= */
+
+.chip_group {
+	display: flex;
+	gap: var(--space_8);
+	margin: calc(-1 * var(--space_4));
+	padding: var(--space_4);
+	overflow-x: auto;
+}
+
+.chip_group__chip {
+	flex: 0 0 auto;
+	min-height: 2.5rem;
+	padding: 0 var(--space_16);
+	font-size: var(--font_size_14);
+	font-weight: 600;
+	background-color: var(--color_surface);
+	border: var(--border_thin) solid var(--color_border_control);
+	border-radius: var(--radius_full);
+}
+
+.chip_group__chip[aria-pressed="true"] {
+	color: var(--color_text_inverse);
+	background-color: var(--color_surface_inverse);
+	border-color: var(--color_surface_inverse);
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.chip_group {
+		flex-wrap: wrap;
+		gap: var(--space_6);
+	}
+
+	.chip_group__chip {
+		min-height: 2.125rem;
+		padding: 0 var(--space_10);
+		font-size: var(--font_size_13);
+	}
+}

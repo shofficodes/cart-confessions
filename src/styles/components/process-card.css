@@ -1,0 +1,222 @@
+/* =========================================
+Process card – progress and error views
+========================================= */
+
+.view--process {
+	max-width: var(--content_max_width_process);
+	padding: clamp(1.75rem, 6vw, 5.5rem) clamp(1rem, 4vw, 2rem) var(--space_56);
+}
+
+.process_card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_20);
+	padding: clamp(1.375rem, 3vw, 2.25rem);
+	background-color: var(--color_surface);
+	border: var(--border_thin) solid var(--color_border);
+	border-radius: var(--radius_16);
+}
+
+.process_card--error {
+	gap: var(--space_18);
+	border-color: var(--color_error_border);
+}
+
+.process_card__head {
+	display: flex;
+	align-items: center;
+	gap: var(--space_14);
+}
+
+.process_card__heading {
+	min-width: 0;
+}
+
+.process_card__icon {
+	display: flex;
+	flex: 0 0 3rem;
+	align-items: center;
+	justify-content: center;
+	height: 3rem;
+	color: var(--color_link);
+	background-color: var(--color_accent_surface);
+	border-radius: var(--radius_12);
+}
+
+.process_card__icon--error {
+	color: var(--color_error);
+	background-color: var(--color_error_surface);
+}
+
+.process_card__title {
+	font-size: var(--font_size_title_card);
+}
+
+.process_card__file {
+	margin-top: var(--space_2);
+	overflow-wrap: anywhere;
+	font-size: var(--font_size_14);
+	color: var(--color_text_muted);
+}
+
+.process_card__progress {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_8);
+}
+
+.process_card__progress_label {
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--font_size_14);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.process_card__bar {
+	appearance: none;
+	width: 100%;
+	height: 0.625rem;
+	overflow: hidden;
+	background-color: var(--color_border);
+	border: 0;
+	border-radius: var(--radius_full);
+}
+
+.process_card__bar::-webkit-progress-bar {
+	background-color: var(--color_border);
+}
+
+.process_card__bar::-webkit-progress-value {
+	background-color: var(--color_action);
+	border-radius: var(--radius_full);
+}
+
+.process_card__bar::-moz-progress-bar {
+	background-color: var(--color_action);
+	border-radius: var(--radius_full);
+}
+
+.process_card__steps {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_12);
+}
+
+.process_step {
+	display: flex;
+	align-items: center;
+	gap: var(--space_12);
+	font-size: var(--font_size_15);
+}
+
+.process_step.is_waiting {
+	color: var(--color_text_muted);
+}
+
+.process_step.is_active {
+	font-weight: 600;
+}
+
+.process_step.is_active .process_step__icon {
+	animation: process_step_spin var(--duration_spin) linear infinite;
+}
+
+.process_card__note {
+	padding: var(--space_14) var(--space_16);
+	font-size: var(--font_size_14);
+	color: var(--color_success_text);
+	background-color: var(--color_success_surface);
+	border-radius: var(--radius_10);
+}
+
+.process_card__text,
+.process_card__reasons {
+	overflow-wrap: anywhere;
+	font-size: var(--font_size_15);
+	color: var(--color_text_soft);
+}
+
+.process_card__reasons {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_6);
+	padding-left: var(--space_20);
+	list-style: disc;
+}
+
+.process_card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space_12);
+}
+
+@keyframes process_step_spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.view--process {
+		max-width: none;
+		padding: var(--space_16) var(--space_20);
+	}
+
+	.process_card {
+		display: grid;
+		grid-template-rows: 1fr repeat(4, auto) 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space_14) var(--space_48);
+		padding: 0 var(--space_20);
+	}
+
+	.process_card > * {
+		grid-column: 1;
+	}
+
+	.process_card__head {
+		grid-row: 2;
+	}
+
+	.process_card__progress {
+		grid-row: 3;
+	}
+
+	.process_card__note {
+		grid-row: 4;
+	}
+
+	.process_card__actions {
+		grid-row: 5;
+	}
+
+	.process_card__steps {
+		grid-row: 1 / -1;
+		grid-column: 2;
+		justify-content: center;
+		gap: var(--space_16);
+	}
+
+	.process_card__note {
+		padding: var(--space_10) var(--space_12);
+		font-size: var(--font_size_13);
+	}
+
+	.process_card--error {
+		display: flex;
+		padding: var(--space_20);
+	}
+}
+
+/* Small landscape phones */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+	.process_card__icon {
+		display: none;
+	}
+
+	.process_card__title {
+		font-size: var(--font_size_17);
+	}
+}

@@ -1,0 +1,210 @@
+/* =========================================
+Option groups – format, range and sheets of the export
+========================================= */
+
+.option_group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_12);
+	padding: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.option_group__title {
+	float: left;
+	margin-bottom: var(--space_4);
+	font-family: var(--font_family_heading);
+	font-size: var(--font_size_19);
+	font-weight: 700;
+}
+
+.option_group__cards,
+.option_group__checks {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: var(--space_12);
+}
+
+.option_group__checks {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+	gap: var(--space_2) var(--space_16);
+}
+
+.option_group__pills,
+.option_group__dates {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space_8) var(--space_12);
+}
+
+.option_group__pills {
+	gap: var(--space_8);
+}
+
+.option_group__hint {
+	font-size: var(--font_size_15);
+	color: var(--color_text_soft);
+}
+
+.option_card {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-content: start;
+	gap: var(--space_2) var(--space_12);
+	padding: var(--space_16);
+	border: var(--border_thick) solid var(--color_border);
+	border-radius: var(--radius_12);
+	cursor: pointer;
+}
+
+.option_card:has(:checked) {
+	background-color: var(--color_selected_surface);
+	border-color: var(--color_action);
+}
+
+.option_card__input {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: var(--space_2);
+	accent-color: var(--color_action);
+}
+
+.option_card__title {
+	font-weight: 600;
+}
+
+.option_card__text {
+	grid-column: 2;
+	font-size: var(--font_size_14);
+	color: var(--color_text_muted);
+}
+
+.option_card--check {
+	gap: 0 var(--space_12);
+	padding: var(--space_10) 0;
+	border: 0;
+}
+
+.option_card--check:has(:checked) {
+	background-color: transparent;
+}
+
+.option_card--check .option_card__title {
+	font-size: var(--font_size_15);
+}
+
+.option_pill {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space_8);
+	min-height: var(--size_touch);
+	padding: 0 var(--space_14);
+	font-size: var(--font_size_15);
+	font-weight: 500;
+	border: var(--border_thin) solid var(--color_border_control);
+	border-radius: var(--radius_full);
+	cursor: pointer;
+}
+
+.option_pill:has(:checked) {
+	background-color: var(--color_selected_surface);
+	border-color: var(--color_action);
+}
+
+.option_pill__input {
+	width: 1.125rem;
+	height: 1.125rem;
+	accent-color: var(--color_action);
+}
+
+.date_field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_4);
+	font-size: var(--font_size_14);
+	font-weight: 600;
+}
+
+.date_field__input {
+	min-height: var(--size_touch);
+	padding: 0 var(--space_12);
+	font-size: var(--font_size_16);
+	font-weight: 400;
+	background-color: var(--color_surface);
+	border: var(--border_thin) solid var(--color_border_control);
+	border-radius: var(--radius_10);
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.option_group {
+		gap: var(--space_8);
+		padding: var(--space_12) var(--space_14);
+		border-radius: var(--radius_14);
+	}
+
+	.option_group__title {
+		margin-bottom: 0;
+		font-size: var(--font_size_17);
+	}
+
+	.option_group__cards {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space_8);
+	}
+
+	.option_group__checks {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0 var(--space_16);
+	}
+
+	.option_group__pills {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		gap: var(--space_2);
+	}
+
+	.option_group__dates {
+		flex-wrap: nowrap;
+		gap: var(--space_8);
+	}
+
+	.option_card {
+		padding: var(--space_10) var(--space_12);
+		font-size: var(--font_size_15);
+	}
+
+	.option_card--check {
+		padding: var(--space_8) 0;
+	}
+
+	.option_card--check .option_card__title {
+		font-size: var(--font_size_14);
+	}
+
+	.option_card__text {
+		font-size: var(--font_size_13);
+	}
+
+	.option_pill {
+		flex-shrink: 0;
+		border-color: transparent;
+		border-radius: var(--radius_10);
+	}
+
+	.option_pill:has(:checked) {
+		border-color: transparent;
+	}
+
+	.date_field {
+		flex: 1 1 0;
+		min-width: 0;
+		font-size: var(--font_size_12);
+	}
+
+	.date_field__input {
+		width: 100%;
+		min-height: 2.375rem;
+		padding: 0 var(--space_6);
+		font-size: var(--font_size_13);
+	}
+}

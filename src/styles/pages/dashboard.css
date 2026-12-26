@@ -1,0 +1,192 @@
+/* =========================================
+Dashboard view – spending overview
+========================================= */
+
+.view--dashboard {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_20);
+	max-width: var(--content_max_width_dashboard);
+}
+
+.dashboard_head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space_16);
+}
+
+.dashboard_head__text {
+	min-width: 0;
+}
+
+.dashboard_head__title {
+	font-size: var(--font_size_title);
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+}
+
+.dashboard_head__source {
+	margin-top: var(--space_4);
+	overflow-wrap: anywhere;
+	font-size: var(--font_size_14);
+	color: var(--color_text_muted);
+}
+
+.dashboard_head__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space_10);
+}
+
+.dashboard_grid,
+.dashboard_rankings {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 31.25rem), 1fr));
+	gap: var(--space_20);
+}
+
+.dashboard_rankings {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.export_teaser {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space_16);
+	padding: clamp(1.125rem, 2.4vw, 1.75rem);
+	color: var(--color_text_inverse);
+	background-color: var(--color_surface_inverse);
+	border-radius: var(--radius_16);
+}
+
+.export_teaser__text {
+	flex: 1 1 20rem;
+	min-width: 0;
+}
+
+.export_teaser__title {
+	font-size: var(--font_size_20);
+	line-height: 1.5;
+}
+
+.export_teaser__description {
+	margin-top: var(--space_4);
+	font-size: var(--font_size_15);
+	color: var(--color_text_inverse_muted);
+}
+
+/* Landscape phones: panes Überblick, Verlauf, Kategorien, Zeiten, Top-Listen */
+@media (orientation: landscape) and (max-height: 500px) {
+	.view--dashboard {
+		--head_width: min(20.125rem, 46%);
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto minmax(0, auto) minmax(0, 1fr);
+		grid-template-columns:
+			var(--head_width) calc(100% - var(--head_width)) 100% repeat(2, 50%) 58% 42%
+			repeat(3, calc(100% / 3));
+		gap: 0;
+		max-width: none;
+	}
+
+	.dashboard_grid,
+	.dashboard_rankings {
+		display: contents;
+	}
+
+	.dashboard_head {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		grid-row: 2;
+		grid-column: 1;
+		align-items: flex-start;
+		gap: var(--space_10);
+		margin-left: var(--space_18);
+	}
+
+	.dashboard_head__title {
+		font-size: 1.4375rem;
+	}
+
+	.dashboard_head__source {
+		font-size: var(--font_size_12);
+	}
+
+	.view--dashboard .chip_group {
+		grid-row: 3;
+		grid-column: 1;
+		align-content: flex-start;
+		margin: var(--space_6) 0 0 var(--space_14);
+	}
+
+	.view--dashboard .kpi_list {
+		grid-row: 1 / -1;
+		grid-column: 2;
+		margin-inline: var(--space_16) var(--space_18);
+	}
+
+	.view--dashboard .panel {
+		grid-row: 1 / -1;
+		max-height: 100%;
+		margin-inline: var(--space_6);
+		overflow-y: auto;
+	}
+
+	.view--dashboard .panel--trend {
+		grid-column: 3;
+		margin-inline: var(--space_18);
+	}
+
+	.view--dashboard .panel--categories {
+		grid-column: 4;
+		margin-left: var(--space_18);
+	}
+
+	.view--dashboard .panel--weekdays {
+		grid-column: 5;
+		margin-right: var(--space_18);
+	}
+
+	.view--dashboard .panel--times {
+		grid-column: 6;
+		margin-left: var(--space_18);
+	}
+
+	.view--dashboard .panel--total {
+		grid-column: 7;
+		margin-right: var(--space_18);
+	}
+
+	.view--dashboard .panel--frequent {
+		grid-column: 8;
+		margin-left: var(--space_18);
+	}
+
+	.view--dashboard .panel--expensive {
+		grid-column: 9;
+	}
+
+	.view--dashboard .panel--largest {
+		grid-column: 10;
+		margin-right: var(--space_18);
+	}
+
+	.export_teaser {
+		display: none;
+	}
+}
+
+/* Small landscape phones: title, actions and one scrollable row of years */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+	.dashboard_head__source {
+		display: none;
+	}
+
+	.view--dashboard .chip_group {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+	}
+}

@@ -1,0 +1,65 @@
+/* =========================================
+Pager – pane navigation, landscape phones only
+========================================= */
+
+.pager {
+	display: none;
+}
+
+.pager__button,
+.pager__tab {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	min-width: var(--size_touch);
+	min-height: var(--size_touch);
+	font-size: var(--font_size_13);
+	font-weight: 600;
+	white-space: nowrap;
+	background-color: transparent;
+	border: 0;
+	border-radius: var(--radius_full);
+}
+
+.pager__button:disabled {
+	opacity: 0.3;
+}
+
+.pager__tab {
+	padding: 0 var(--space_12);
+	color: var(--color_text_soft);
+}
+
+.pager__tab[aria-current="true"] {
+	color: var(--color_text_inverse);
+	background-color: var(--color_surface_inverse);
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.pager:not(:empty) {
+		position: fixed;
+		bottom: var(--space_8);
+		left: calc(50% + var(--size_rail) / 2);
+		z-index: var(--z_pager);
+		display: flex;
+		gap: var(--space_2);
+		max-width: calc(100% - var(--size_rail) - var(--space_16));
+		padding: 0.1875rem;
+		overflow-x: auto;
+		background-color: var(--color_surface);
+		border: var(--border_thin) solid var(--color_border);
+		border-radius: var(--radius_full);
+		box-shadow: var(--shadow_floating);
+		transform: translateX(-50%);
+		scrollbar-width: none;
+	}
+}
+
+/* Small landscape phones: five tabs and both arrows fit */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+	.pager__tab {
+		padding: 0 var(--space_6);
+	}
+}

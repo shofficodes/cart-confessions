@@ -1,0 +1,92 @@
+/* =========================================
+Column preview – columns of the exported order sheet
+========================================= */
+
+.column_preview {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_12);
+	min-width: 0;
+	padding: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.column_preview__title {
+	font-size: var(--font_size_19);
+	line-height: 1.5;
+}
+
+.column_preview__scroller {
+	overflow-x: auto;
+	border: var(--border_thin) solid var(--color_border);
+	border-radius: var(--radius_10);
+}
+
+.column_preview__table {
+	width: 100%;
+	min-width: 47.5rem;
+	font-size: var(--font_size_14);
+	border-collapse: collapse;
+}
+
+.column_preview__heading {
+	padding: var(--space_10) var(--space_12);
+	font-weight: 600;
+	text-align: left;
+	white-space: nowrap;
+	background-color: var(--color_background);
+	border-bottom: var(--border_thin) solid var(--color_border);
+}
+
+.column_preview__cell {
+	padding: var(--space_12);
+	border-bottom: var(--border_thin) solid var(--color_surface_track);
+}
+
+.column_preview__cell::before {
+	content: "";
+	display: block;
+	width: 70%;
+	height: 0.625rem;
+	background-color: var(--color_border);
+	border-radius: var(--radius_full);
+}
+
+.column_preview__cell:nth-child(3n)::before {
+	width: 90%;
+}
+
+.column_preview__row:nth-child(even) .column_preview__cell::before {
+	width: 55%;
+}
+
+.column_preview__note {
+	font-size: var(--font_size_13);
+	color: var(--color_text_muted);
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.column_preview {
+		justify-content: safe center;
+		gap: var(--space_8);
+		padding: var(--space_12) var(--space_16);
+		border-radius: var(--radius_14);
+	}
+
+	.column_preview__title {
+		font-size: var(--font_size_17);
+	}
+
+	.column_preview__scroller {
+		flex-shrink: 0;
+	}
+
+	.column_preview__table {
+		min-width: 43.75rem;
+		font-size: var(--font_size_13);
+	}
+
+	.column_preview__note {
+		font-size: var(--font_size_12);
+	}
+}

@@ -1,1 +1,26 @@
+# Operating system and editor
 .DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Dependencies and test output
+node_modules/
+test-results/
+playwright-report/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Personal Amazon exports and generated files must never be committed
+*.zip
+*.csv
+*.xlsx
+Amazon-Data/
+All Data Categories/

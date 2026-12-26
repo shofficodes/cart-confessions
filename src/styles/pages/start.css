@@ -1,0 +1,273 @@
+/* =========================================
+Start view – hero, guide, upload and privacy promise
+========================================= */
+
+.view--start {
+	display: grid;
+	grid-template-columns: minmax(0, 673fr) minmax(0, 527fr);
+	gap: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem);
+	max-width: var(--content_max_width_start);
+	padding: clamp(1.75rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem) var(--space_48);
+}
+
+.hero {
+	display: flex;
+	flex-direction: column;
+	grid-column: 1 / -1;
+	gap: var(--space_14);
+	max-width: 51.25rem;
+}
+
+.hero__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space_8);
+	font-size: var(--font_size_13);
+	font-weight: 600;
+	color: var(--color_accent_text);
+}
+
+.hero__badge {
+	padding: var(--space_4) var(--space_10);
+	background-color: var(--color_accent_surface);
+	border-radius: var(--radius_full);
+}
+
+.hero__title {
+	font-size: var(--font_size_hero);
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+}
+
+.hero__text {
+	max-width: 42.5rem;
+	font-size: var(--font_size_lead);
+	color: var(--color_text_muted);
+}
+
+.hero__steps {
+	display: none;
+}
+
+.guide {
+	padding: clamp(1.25rem, 2.6vw, 2rem);
+}
+
+.guide__title {
+	margin-bottom: var(--space_18);
+	font-size: var(--font_size_22);
+	line-height: 1.5;
+}
+
+.promise {
+	display: flex;
+	flex-direction: column;
+	grid-column: 1 / -1;
+	gap: var(--space_18);
+}
+
+.promise__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space_8) var(--space_24);
+}
+
+.promise__title {
+	font-size: var(--font_size_24);
+	line-height: 1.5;
+}
+
+.promise__link {
+	font-size: var(--font_size_15);
+	font-weight: 600;
+}
+
+.promise__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: var(--space_16);
+}
+
+.promise__item_title {
+	margin-bottom: var(--space_6);
+	font-size: var(--font_size_17);
+	line-height: 1.5;
+}
+
+.promise__item_text {
+	font-size: var(--font_size_15);
+	color: var(--color_text_muted);
+}
+
+.promise__legal {
+	display: none;
+}
+
+/* Component step within range 3: guide and upload need about 840 px */
+@media (max-width: 920px) {
+	.view--start {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Landscape phones: panes Start (hero, upload), Anleitung, Datenschutz */
+@media (orientation: landscape) and (max-height: 500px) {
+	.view--start {
+		--upload_width: min(22.3125rem, 48%);
+		grid-template-columns: calc(100% - var(--upload_width)) var(--upload_width) 100% 100%;
+		gap: 0;
+		padding: var(--space_14) 0 4.125rem;
+	}
+
+	.hero {
+		grid-row: 1;
+		grid-column: 1;
+		justify-content: safe center;
+		gap: var(--space_10);
+		margin-inline: var(--space_18) var(--space_18);
+	}
+
+	.hero__badges {
+		display: none;
+	}
+
+	.hero__title {
+		font-size: var(--font_size_26);
+		line-height: 1.12;
+	}
+
+	.hero__text {
+		font-size: var(--font_size_14);
+	}
+
+	.hero__steps {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space_6);
+		counter-reset: step;
+	}
+
+	.hero__step {
+		display: flex;
+		align-items: center;
+		gap: var(--space_10);
+		font-size: var(--font_size_14);
+		font-weight: 600;
+		counter-increment: step;
+	}
+
+	.hero__step::before {
+		content: counter(step);
+		display: flex;
+		flex: 0 0 1.625rem;
+		align-items: center;
+		justify-content: center;
+		height: 1.625rem;
+		font-family: var(--font_family_heading);
+		font-size: var(--font_size_13);
+		color: var(--color_action_text);
+		background-color: var(--color_action);
+		border-radius: var(--radius_full);
+	}
+
+	.upload_card {
+		grid-row: 1;
+		grid-column: 2;
+		margin-inline: 0.5625rem var(--space_18);
+	}
+
+	.guide {
+		grid-row: 1;
+		grid-column: 3;
+		margin-inline: var(--space_18);
+		padding: 0;
+		background-color: transparent;
+		border: 0;
+		border-radius: 0;
+	}
+
+	.guide__title {
+		position: absolute;
+		width: 0.0625rem;
+		height: 0.0625rem;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.guide .numbered_list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: 1fr;
+		gap: var(--space_10);
+		min-height: 100%;
+	}
+
+	.guide .numbered_list__item {
+		justify-content: safe center;
+		padding: var(--space_10) var(--space_14);
+		background-color: var(--color_surface);
+		border: var(--border_thin) solid var(--color_border);
+		border-radius: var(--radius_12);
+	}
+
+	.guide .numbered_list__item::before {
+		display: inline-flex;
+		position: static;
+		float: left;
+		width: 1.625rem;
+		height: 1.625rem;
+		font-size: var(--font_size_13);
+	}
+
+	.guide .numbered_list__title {
+		margin-top: calc(-1 * var(--space_4) - 1.625rem);
+		padding: var(--space_2) 0 var(--space_4) var(--space_36);
+	}
+
+	.promise {
+		grid-row: 1;
+		grid-column: 4;
+		justify-content: safe center;
+		gap: var(--space_12);
+		margin-inline: var(--space_18);
+	}
+
+	.promise__title {
+		font-size: var(--font_size_22);
+	}
+
+	.promise__list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space_10);
+	}
+
+	.promise__list .card {
+		padding: var(--space_14);
+		border-radius: var(--radius_12);
+	}
+
+	.promise__item_text {
+		font-size: var(--font_size_14);
+	}
+
+	.promise__legal {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space_4) var(--space_16);
+		font-size: var(--font_size_13);
+		color: var(--color_text_muted);
+	}
+}
+
+/* Small landscape phones: the guide pane holds the steps */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+	.hero__title {
+		font-size: var(--font_size_22);
+	}
+
+	.hero__steps {
+		display: none;
+	}
+}

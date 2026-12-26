@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Amazon Data Converter | Amazon-Ausgaben auswerten</title>
+	<meta name="description" content="Amazon-Datenexport kostenlos im Browser auswerten: Ausgaben nach Monaten, Wochen und Jahren ansehen. Ohne Login, ohne Upload, ohne Tracking.">
+	<meta name="referrer" content="no-referrer">
+	<link rel="icon" href="./assets/favicon/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="./src/styles/main.css">
+	<script type="module" src="./src/scripts/main.js"></script>
+</head>
+<body class="page">
+	<a class="skip_link" href="#main">Zum Inhalt springen</a>
+
+	<header class="site_header">
+		<a class="site_header__brand" href="#start" aria-label="Amazon Data Converter, Startseite">
+			<svg class="site_header__logo" width="32" height="32" aria-hidden="true"><use href="./assets/icons/sprite.svg#logo"></use></svg>
+			<span class="site_header__name">Amazon Data Converter</span>
+		</a>
+		<nav class="site_header__nav" aria-label="Hauptnavigation">
+			<a class="site_header__link" href="#guide">
+				<svg class="site_header__link_icon" width="22" height="22" aria-hidden="true"><use href="./assets/icons/sprite.svg#list"></use></svg>
+				<span class="site_header__link_text">Anleitung</span>
+			</a>
+			<a class="site_header__link" href="#privacy">
+				<svg class="site_header__link_icon" width="22" height="22" aria-hidden="true"><use href="./assets/icons/sprite.svg#shield"></use></svg>
+				<span class="site_header__link_text">Datenschutz</span>
+			</a>
+		</nav>
+		<button class="coffee_button js_coffee_open" type="button" aria-haspopup="dialog">
+			<span class="coffee_button__icon"><svg width="20" height="20" aria-hidden="true"><use href="./assets/icons/sprite.svg#coffee"></use></svg></span>
+			<span class="coffee_button__text">Spend me a Coffee</span>
+			<span class="coffee_button__text coffee_button__text--short">Kaffee</span>
+		</button>
+	</header>
+
+	<main class="page__main" id="main" tabindex="-1">
+		<noscript><p class="page__notice">Diese Seite wertet deine Datei direkt im Browser aus und braucht dafür JavaScript.</p></noscript>
+
+		<div class="view view--start" id="view-start" data-view="start">
+			<section class="hero" data-pane="Start">
+				<ul class="hero__badges">
+					<li class="hero__badge">Kostenlos</li>
+					<li class="hero__badge">Ohne Login</li>
+					<li class="hero__badge">Läuft nur in deinem Browser</li>
+				</ul>
+				<h1 class="hero__title" tabindex="-1">Was hast du eigentlich bei Amazon ausgegeben?</h1>
+				<p class="hero__text">Leg deinen Amazon-Datenexport hier ab und sieh deine Ausgaben nach Monaten, Wochen und Jahren. Jede einzelne Bestellung bekommst du anschließend als Excel-Datei.</p>
+				<ol class="hero__steps" aria-hidden="true">
+					<li class="hero__step">Daten bei Amazon anfordern</li>
+					<li class="hero__step">ZIP-Datei herunterladen</li>
+					<li class="hero__step">Datei hier auswählen</li>
+					<li class="hero__step">Übersicht ansehen und exportieren</li>
+				</ol>
+			</section>
+
+			<section class="card guide" id="guide" aria-labelledby="guide-title" data-pane="Anleitung">
+				<h2 class="guide__title" id="guide-title">So funktioniert's in 4 Schritten</h2>
+				<ol class="numbered_list">
+					<li class="numbered_list__item">
+						<h3 class="numbered_list__title">Daten bei Amazon anfordern</h3>
+						<p class="numbered_list__text">Fordere in deinem Amazon-Konto im Bereich Datenschutz eine Kopie deiner Daten an.</p>
+						<p class="numbered_list__reason"><strong>Warum?</strong> Amazon zeigt dir keine Gesamtübersicht deiner Ausgaben. Im Export stecken alle deine Bestellungen.</p>
+					</li>
+					<li class="numbered_list__item">
+						<h3 class="numbered_list__title">ZIP-Datei herunterladen</h3>
+						<p class="numbered_list__text">Amazon schickt dir einen Download-Link per E-Mail. Das kann einige Tage dauern.</p>
+						<p class="numbered_list__reason"><strong>Warum?</strong> Die ZIP-Datei enthält deine Bestellhistorie als CSV. Entpacken musst du nichts.</p>
+					</li>
+					<li class="numbered_list__item">
+						<h3 class="numbered_list__title">Datei hier <span class="u_pointer_only">ablegen</span><span class="u_touch_only">auswählen</span></h3>
+						<p class="numbered_list__text"><span class="u_pointer_only">Zieh die ZIP- oder CSV-Datei in das Feld oder wähle sie aus.</span><span class="u_touch_only">Wähle die ZIP- oder CSV-Datei aus.</span></p>
+						<p class="numbered_list__reason"><strong>Warum?</strong> Die Auswertung läuft komplett in deinem Browser. Nichts wird hochgeladen.</p>
+					</li>
+					<li class="numbered_list__item">
+						<h3 class="numbered_list__title">Übersicht ansehen und exportieren</h3>
+						<p class="numbered_list__text">Du siehst deine Ausgaben nach Monaten, Wochen und Jahren. Jede einzelne Bestellung bekommst du als Excel-Datei.</p>
+						<p class="numbered_list__reason"><strong>Warum?</strong> So kannst du selbst weiterrechnen, z. B. in Excel oder Numbers.</p>
+					</li>
+				</ol>
+			</section>
+
+			<section class="upload_card" aria-labelledby="upload-title">
+				<h2 class="u_visually_hidden" id="upload-title">Datei auswählen</h2>
+				<div class="upload_card__zone js_drop_zone">
+					<span class="upload_card__icon"><svg width="30" height="30" aria-hidden="true"><use href="./assets/icons/sprite.svg#upload"></use></svg></span>
+					<p class="upload_card__title"><span class="u_pointer_only">Datei hierher ziehen</span><span class="u_touch_only">Export-Datei auswählen</span></p>
+					<p class="upload_card__text" id="upload-hint">ZIP-Datei aus deinem Amazon-Export oder die enthaltene Bestellhistorie als CSV</p>
+					<input class="u_visually_hidden js_file_input" id="export-file" name="export-file" type="file" accept=".zip,.csv" aria-describedby="upload-hint">
+					<label class="button button--primary button--large" for="export-file">Datei auswählen</label>
+				</div>
+				<p class="upload_card__note">
+					<svg class="upload_card__note_icon" width="18" height="18" aria-hidden="true"><use href="./assets/icons/sprite.svg#lock"></use></svg>
+					Bleibt auf deinem Gerät · kein Upload · keine Speicherung
+				</p>
+			</section>
+
+			<section class="promise" aria-labelledby="promise-title" data-pane="Datenschutz">
+				<div class="promise__head">
+					<h2 class="promise__title" id="promise-title">Deine Daten bleiben bei dir</h2>
+					<a class="promise__link" href="#privacy">So prüfst du das selbst</a>
+				</div>
+				<ul class="promise__list">
+					<li class="card card--compact">
+						<h3 class="promise__item_title">Kein Server</h3>
+						<p class="promise__item_text">Die Seite ist statisch. Deine Datei wird nur in deinem Browser geöffnet und verarbeitet.</p>
+					</li>
+					<li class="card card--compact">
+						<h3 class="promise__item_title">Keine Tracker</h3>
+						<p class="promise__item_text">Keine Cookies, keine Analyse-Tools, keine Anfragen an fremde Server.</p>
+					</li>
+					<li class="card card--compact">
+						<h3 class="promise__item_title">Offline nutzbar</h3>
+						<p class="promise__item_text">Sobald die Seite geladen ist, funktioniert sie auch ohne Internetverbindung.</p>
+					</li>
+				</ul>
+				<p class="promise__legal">Nicht mit Amazon verbunden. <a href="#privacy">Datenschutz</a> <a href="#imprint">Impressum</a> <a href="https://github.com/shofficodes/amazon-data-converter" rel="noopener noreferrer">Quellcode</a></p>
+			</section>
+		</div>
+
+		<div class="view view--process" id="view-process" data-view="process" hidden>
+			<section class="process_card" aria-labelledby="process-title">
+				<div class="process_card__head">
+					<span class="process_card__icon"><svg width="24" height="24" aria-hidden="true"><use href="./assets/icons/sprite.svg#file"></use></svg></span>
+					<div class="process_card__heading">
+						<h1 class="process_card__title" id="process-title" tabindex="-1">Deine Daten werden ausgewertet</h1>
+						<p class="process_card__file js_process_file"></p>
+					</div>
+				</div>
+				<div class="process_card__progress">
+					<p class="process_card__progress_label"><span id="process-progress-label">Fortschritt</span><span class="js_process_percent">0 %</span></p>
+					<progress class="process_card__bar js_process_bar" max="100" value="0" aria-labelledby="process-progress-label"></progress>
+				</div>
+				<ol class="process_card__steps js_process_steps"></ol>
+				<p class="process_card__note js_process_note" role="status"></p>
+				<div class="process_card__actions">
+					<a class="button button--secondary js_process_cancel" href="#start">Abbrechen</a>
+				</div>
+			</section>
+		</div>
+
+		<div class="view view--process" id="view-error" data-view="error" hidden>
+			<section class="process_card process_card--error" aria-labelledby="error-title">
+				<div class="process_card__head">
+					<span class="process_card__icon process_card__icon--error"><svg width="24" height="24" aria-hidden="true"><use href="./assets/icons/sprite.svg#alert"></use></svg></span>
+					<h1 class="process_card__title js_error_title" id="error-title" tabindex="-1">Keine Bestellhistorie gefunden</h1>
+				</div>
+				<p class="process_card__text js_error_text"></p>
+				<ul class="process_card__reasons js_error_reasons"></ul>
+				<div class="process_card__actions process_card__actions--start">
+					<a class="button button--primary button--large" href="#start">Andere Datei wählen</a>
+					<a class="button button--secondary button--large" href="#guide">Zur Anleitung</a>
+				</div>
+			</section>
+		</div>
+
+		<div class="view view--dashboard" id="view-dashboard" data-view="dashboard" hidden>
+			<div class="dashboard_head" data-pane="Überblick">
+				<div class="dashboard_head__text">
+					<h1 class="dashboard_head__title" tabindex="-1">Deine Amazon-Ausgaben</h1>
+					<p class="dashboard_head__source js_dashboard_source"></p>
+				</div>
+				<div class="dashboard_head__actions">
+					<a class="button button--secondary" href="#start">Neue Datei</a>
+					<a class="button button--primary" href="#export"><svg width="18" height="18" aria-hidden="true"><use href="./assets/icons/sprite.svg#download"></use></svg>Exportieren</a>
+				</div>
+			</div>
+			<div class="chip_group js_year_filter" role="group" aria-label="Zeitraum"></div>
+			<ul class="kpi_list js_kpi_list" aria-label="Kennzahlen"></ul>
+
+			<section class="card panel panel--trend" aria-labelledby="trend-title" data-pane="Verlauf">
+				<div class="panel__head">
+					<h2 class="panel__title js_trend_title" id="trend-title">Ausgaben pro Monat</h2>
+					<div class="segmented_control js_interval_filter" role="group" aria-label="Ansicht"></div>
+				</div>
+				<div class="panel__body js_trend"></div>
+			</section>
+
+			<div class="dashboard_grid">
+				<section class="card panel panel--categories" aria-labelledby="categories-title" data-pane="Kategorien">
+					<h2 class="panel__title" id="categories-title">Kategorien</h2>
+					<div class="panel__body js_categories"></div>
+				</section>
+				<section class="card panel panel--times" aria-labelledby="times-title" data-pane="Zeiten">
+					<h2 class="panel__title" id="times-title">Einkaufszeiten</h2>
+					<div class="panel__body js_times"></div>
+				</section>
+				<section class="card panel panel--weekdays" aria-labelledby="weekdays-title">
+					<h2 class="panel__title" id="weekdays-title">Ausgaben nach Wochentag</h2>
+					<div class="panel__body js_weekdays"></div>
+				</section>
+				<section class="card panel panel--total" aria-labelledby="total-title">
+					<div class="panel__head">
+						<h2 class="panel__title" id="total-title">Seit deiner ersten Bestellung</h2>
+						<p class="panel__value js_total_value"></p>
+					</div>
+					<div class="panel__body js_total"></div>
+				</section>
+			</div>
+
+			<div class="dashboard_rankings">
+				<section class="card panel panel--frequent" aria-labelledby="frequent-title" data-pane="Top-Listen">
+					<h2 class="panel__title" id="frequent-title">Häufig gekauft</h2>
+					<div class="panel__body js_frequent"></div>
+				</section>
+				<section class="card panel panel--expensive" aria-labelledby="expensive-title">
+					<h2 class="panel__title" id="expensive-title">Teuerste Artikel</h2>
+					<div class="panel__body js_expensive"></div>
+				</section>
+				<section class="card panel panel--largest" aria-labelledby="largest-title">
+					<h2 class="panel__title" id="largest-title">Größte Bestellungen</h2>
+					<div class="panel__body js_largest"></div>
+				</section>
+			</div>
+
+			<section class="export_teaser" aria-labelledby="teaser-title">
+				<div class="export_teaser__text">
+					<h2 class="export_teaser__title" id="teaser-title">Jede einzelne Bestellung im Detail?</h2>
+					<p class="export_teaser__description">Lade alle Bestellungen, Erstattungen und Auswertungen als Excel-Datei herunter.</p>
+				</div>
+				<a class="button button--inverse button--large" href="#export">Zum Export</a>
+			</section>
+		</div>
+
+		<div class="view view--export" id="view-export" data-view="export" hidden>
+			<div class="export_intro" data-pane="Format">
+				<a class="export_intro__back" href="#dashboard"><svg width="18" height="18" aria-hidden="true"><use href="./assets/icons/sprite.svg#chevron-left"></use></svg>Zur Übersicht</a>
+				<h1 class="export_intro__title" tabindex="-1">Daten exportieren</h1>
+				<p class="export_intro__text">Hier bekommst du jede einzelne Bestellung. Die Datei wird in deinem Browser erstellt und nirgendwo hochgeladen.</p>
+			</div>
+			<form class="export_form js_export_form" id="export-form">
+				<fieldset class="card option_group option_group--format">
+					<legend class="option_group__title">1 · Format</legend>
+					<div class="option_group__cards js_export_formats"></div>
+				</fieldset>
+				<fieldset class="card option_group option_group--range">
+					<legend class="option_group__title">2 · Zeitraum</legend>
+					<div class="option_group__pills js_export_ranges"></div>
+					<div class="option_group__dates js_export_dates" hidden>
+						<label class="date_field">Von<input class="date_field__input" name="date-from" type="date"></label>
+						<label class="date_field">Bis<input class="date_field__input" name="date-to" type="date"></label>
+					</div>
+				</fieldset>
+				<fieldset class="card option_group option_group--sheets" data-pane="Blätter">
+					<legend class="option_group__title">3 · Tabellenblätter</legend>
+					<div class="option_group__checks js_export_sheets"></div>
+					<p class="option_group__hint js_export_csv_hint" hidden>Eine CSV-Datei hat nur ein Blatt: alle Bestellungen inklusive Erstattungen. Für die Auswertungen nach Monaten, Wochen und Jahren wähle Excel.</p>
+				</fieldset>
+				<section class="card column_preview" aria-labelledby="preview-title" data-pane="Download">
+					<h2 class="column_preview__title" id="preview-title">Spalten im Blatt „Bestellungen“</h2>
+					<div class="column_preview__scroller js_export_columns" role="region" aria-label="Spaltenliste, seitlich scrollbar" tabindex="0"></div>
+					<p class="column_preview__note">Beträge als Zahl mit zwei Nachkommastellen, Datum im Format TT.MM.JJJJ, damit Excel direkt rechnen kann.</p>
+				</section>
+			</form>
+			<aside class="export_side" aria-label="Zusammenfassung und Download">
+				<section class="card export_summary" aria-labelledby="summary-title">
+					<h2 class="export_summary__title" id="summary-title">Deine Datei</h2>
+					<dl class="export_summary__list js_export_summary"></dl>
+					<button class="button button--primary button--download js_export_submit" type="submit" form="export-form" aria-describedby="export-note" disabled><svg width="20" height="20" aria-hidden="true"><use href="./assets/icons/sprite.svg#download"></use></svg><span class="js_export_label">Excel-Datei herunterladen</span></button>
+					<p class="export_summary__note js_export_note" id="export-note" role="status">Wird lokal erstellt · kein Upload</p>
+				</section>
+				<section class="export_thanks" aria-labelledby="thanks-title">
+					<h2 class="export_thanks__title" id="thanks-title">Hat dir das geholfen?</h2>
+					<p class="export_thanks__text">Die Seite ist kostenlos und ohne Werbung. Über einen Kaffee freue ich mich.</p>
+					<button class="button button--support js_coffee_open" type="button" aria-haspopup="dialog">Spend me a Coffee</button>
+				</section>
+			</aside>
+		</div>
+
+		<div class="view view--privacy" id="view-privacy" data-view="privacy" hidden>
+			<div class="privacy_intro" data-pane="Datenschutz">
+				<h1 class="privacy_intro__title" tabindex="-1">Datenschutz</h1>
+				<p class="privacy_intro__text">Deine Amazon-Daten werden ausschließlich in deinem Browser verarbeitet. Es gibt keinen Server, der deine Datei empfängt, und nichts wird gespeichert, wenn du die Seite schließt.</p>
+			</div>
+			<section class="card privacy_check" aria-labelledby="check-title">
+				<h2 class="privacy_check__title" id="check-title">So prüfst du das selbst</h2>
+				<ol class="numbered_list numbered_list--soft">
+					<li class="numbered_list__item">
+						<h3 class="numbered_list__title">Netzwerk beobachten</h3>
+						<p class="numbered_list__text">Öffne die Entwicklertools deines Browsers und dort den Tab „Netzwerk“. Leg dann deine Datei ab: Es erscheint keine neue Anfrage.</p>
+					</li>
+					<li class="numbered_list__item">
+						<h3 class="numbered_list__title">Offline testen</h3>
+						<p class="numbered_list__text">Lade die Seite, trenne die Internetverbindung und leg deine Datei ab. Die Auswertung funktioniert trotzdem.</p>
+					</li>
+					<li class="numbered_list__item">
+						<h3 class="numbered_list__title">Quellcode lesen</h3>
+						<p class="numbered_list__text">Jede Zeile, die auf dieser Seite läuft, steht öffentlich auf <a href="https://github.com/shofficodes/amazon-data-converter" rel="noopener noreferrer">GitHub</a>.</p>
+					</li>
+				</ol>
+			</section>
+			<section class="privacy_section" aria-labelledby="hosting-title" data-pane="Impressum">
+				<h2 class="privacy_section__title" id="hosting-title">Aufruf der Seite</h2>
+				<p class="privacy_section__text">Die Seite wird über GitHub Pages ausgeliefert. Beim Aufruf verarbeitet der Hoster technisch bedingt deine IP-Adresse. Es gibt keine Cookies, keine Analyse-Tools und keine eingebundenen Inhalte fremder Server.</p>
+			</section>
+			<section class="privacy_section" aria-labelledby="support-title">
+				<h2 class="privacy_section__title" id="support-title">Spenden</h2>
+				<p class="privacy_section__text">Spenden über „Spend me a Coffee“ sind noch nicht eingerichtet. Es werden keine Zahlungsdaten verarbeitet und keine Daten an Zahlungsanbieter übertragen.</p>
+			</section>
+			<section class="card privacy_section privacy_section--imprint" id="imprint" aria-labelledby="imprint-title">
+				<h2 class="privacy_section__title" id="imprint-title">Impressum</h2>
+				<p class="privacy_section__text">[NAME]<br>[STRASSE UND HAUSNUMMER]<br>[PLZ UND ORT]</p>
+				<p class="privacy_section__text">E-Mail: [E-MAIL-ADRESSE]</p>
+			</section>
+			<p class="privacy_disclaimer">Dieses Projekt ist nicht mit Amazon verbunden oder von Amazon unterstützt.</p>
+		</div>
+	</main>
+
+	<nav class="pager js_pager" aria-label="Bildschirme"></nav>
+
+	<footer class="site_footer">
+		<div class="site_footer__inner">
+			<p class="site_footer__text">Nicht mit Amazon verbunden oder von Amazon unterstützt.</p>
+			<nav class="site_footer__nav" aria-label="Rechtliches">
+				<a href="#privacy">Datenschutz</a>
+				<a href="#imprint">Impressum</a>
+				<a href="https://github.com/shofficodes/amazon-data-converter" rel="noopener noreferrer">Quellcode auf GitHub</a>
+			</nav>
+		</div>
+	</footer>
+
+	<dialog class="coffee_dialog js_coffee_dialog" aria-labelledby="coffee-title">
+		<div class="coffee_dialog__content">
+			<div class="coffee_dialog__head">
+				<span class="coffee_dialog__icon"><svg width="24" height="24" aria-hidden="true"><use href="./assets/icons/sprite.svg#coffee"></use></svg></span>
+				<h2 class="coffee_dialog__title" id="coffee-title">Spend me a Coffee</h2>
+				<button class="coffee_dialog__close js_coffee_close" type="button" aria-label="Dialog schließen"><svg width="22" height="22" aria-hidden="true"><use href="./assets/icons/sprite.svg#close"></use></svg></button>
+			</div>
+			<p class="coffee_dialog__text">Die App ist kostenlos, ohne Werbung und ohne Tracking. Wenn sie dir geholfen hat, freue ich mich über eine kleine Spende.</p>
+			<p class="coffee_dialog__notice js_coffee_notice">Spenden sind noch nicht eingerichtet. Du kannst hier im Moment nichts bezahlen.</p>
+			<div class="coffee_dialog__columns">
+				<fieldset class="coffee_dialog__group js_coffee_amounts" disabled>
+					<legend class="coffee_dialog__label">Betrag wählen</legend>
+					<div class="coffee_dialog__presets">
+						<button class="amount_button" type="button">3 €</button>
+						<button class="amount_button" type="button">5 €</button>
+						<button class="amount_button" type="button">10 €</button>
+						<button class="amount_button" type="button">20 €</button>
+					</div>
+					<label class="amount_field">Eigener Betrag
+						<span class="amount_field__control"><input class="amount_field__input" name="amount" type="text" placeholder="z. B. 7,50" inputmode="decimal"><span class="amount_field__currency">€</span></span>
+					</label>
+				</fieldset>
+				<fieldset class="coffee_dialog__group js_coffee_methods" disabled>
+					<legend class="coffee_dialog__label">Bezahlen mit</legend>
+					<div class="coffee_dialog__methods">
+						<button class="payment_button payment_button--dark" type="button">Apple Pay</button>
+						<button class="payment_button payment_button--dark" type="button">Google Pay</button>
+						<button class="payment_button payment_button--paypal" type="button">PayPal</button>
+						<button class="payment_button" type="button"><svg width="20" height="20" aria-hidden="true"><use href="./assets/icons/sprite.svg#card"></use></svg>Karte</button>
+					</div>
+					<p class="coffee_dialog__hint">Deine Amazon-Daten werden bei einer Spende nicht übertragen.</p>
+				</fieldset>
+			</div>
+		</div>
+	</dialog>
+</body>
+</html>

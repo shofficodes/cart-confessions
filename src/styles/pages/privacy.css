@@ -1,0 +1,126 @@
+/* =========================================
+Privacy view – privacy notice and imprint
+========================================= */
+
+.view--privacy {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_24);
+	max-width: var(--content_max_width_text);
+	padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem) var(--space_56);
+	line-height: 1.6;
+}
+
+.privacy_intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_10);
+}
+
+.privacy_intro__title {
+	font-size: var(--font_size_title_large);
+	line-height: 1.15;
+}
+
+.privacy_intro__text {
+	font-size: var(--font_size_17);
+	color: var(--color_text_soft);
+}
+
+.privacy_check {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_18);
+	padding: clamp(1.125rem, 2.6vw, 2rem);
+}
+
+.privacy_check__title,
+.privacy_section__title {
+	font-size: var(--font_size_22);
+	line-height: 1.6;
+}
+
+.privacy_section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_8);
+}
+
+.privacy_section--imprint {
+	padding: clamp(1.125rem, 2.6vw, 2rem);
+	scroll-margin-top: var(--space_24);
+}
+
+.privacy_section__text {
+	font-size: var(--font_size_15);
+	color: var(--color_text_soft);
+}
+
+.privacy_disclaimer {
+	font-size: var(--font_size_14);
+	color: var(--color_text_muted);
+}
+
+/* Landscape phones: panes Datenschutz, Impressum */
+@media (orientation: landscape) and (max-height: 500px) {
+	.view--privacy {
+		display: grid;
+		grid-template-columns: 17.75rem calc(100% - 17.75rem) repeat(3, calc(100% / 3));
+		gap: 0;
+		max-width: none;
+		padding: var(--space_14) 0 4.125rem;
+		line-height: 1.5;
+	}
+
+	.view--privacy > * {
+		grid-row: 1;
+	}
+
+	.privacy_intro {
+		justify-content: safe center;
+		gap: var(--space_8);
+		margin-left: var(--space_18);
+	}
+
+	.privacy_intro__title {
+		font-size: var(--font_size_26);
+	}
+
+	.privacy_intro__text {
+		font-size: var(--font_size_14);
+	}
+
+	.privacy_check {
+		justify-content: safe center;
+		gap: var(--space_10);
+		margin-inline: var(--space_16) var(--space_18);
+		padding: var(--space_12) var(--space_16);
+		border-radius: var(--radius_14);
+	}
+
+	.privacy_check__title,
+	.privacy_section__title {
+		font-size: 1.125rem;
+		line-height: 1.5;
+	}
+
+	.privacy_section {
+		justify-content: safe center;
+		gap: var(--space_6);
+		margin-inline: var(--space_18) 0;
+	}
+
+	.privacy_section--imprint {
+		margin-right: var(--space_18);
+		padding: var(--space_14) var(--space_16);
+		border-radius: var(--radius_14);
+	}
+
+	.privacy_section__text {
+		font-size: var(--font_size_13);
+	}
+
+	.privacy_disclaimer {
+		display: none;
+	}
+}

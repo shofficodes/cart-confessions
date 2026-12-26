@@ -1,0 +1,57 @@
+/* =========================================
+Line chart – cumulative spending
+========================================= */
+
+.line_chart {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--space_14);
+	min-height: 0;
+	font-size: var(--font_size_12);
+	color: var(--color_text_muted);
+}
+
+.line_chart__plot {
+	width: 100%;
+	height: var(--size_chart_height_small);
+}
+
+.line_chart__base {
+	stroke: var(--color_border_control);
+}
+
+.line_chart__grid_line {
+	stroke: var(--color_grid_line);
+}
+
+.line_chart__area {
+	fill: var(--color_chart_area);
+}
+
+.line_chart__line {
+	fill: none;
+	stroke: var(--color_chart);
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.line_chart__labels {
+	display: flex;
+	justify-content: space-between;
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.line_chart {
+		gap: var(--space_6);
+		font-size: var(--font_size_11);
+	}
+
+	.line_chart__plot {
+		flex: 1 1 auto;
+		height: auto;
+		min-height: 5rem;
+	}
+}

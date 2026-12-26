@@ -1,0 +1,47 @@
+/* =========================================
+Segmented control – interval switch of the trend chart
+========================================= */
+
+.segmented_control {
+	display: inline-flex;
+	max-width: 100%;
+	padding: var(--space_4);
+	background-color: var(--color_surface_track);
+	border-radius: var(--radius_12);
+}
+
+.segmented_control__option {
+	min-height: 2.5rem;
+	padding: 0 var(--space_16);
+	font-size: var(--font_size_14);
+	font-weight: 600;
+	background-color: transparent;
+	border: 0;
+	border-radius: 0.5625rem;
+}
+
+.segmented_control__option[aria-pressed="true"] {
+	background-color: var(--color_surface);
+	box-shadow: var(--shadow_control);
+}
+
+/* Range 1: 0–480 px */
+@media (max-width: 480px) {
+	.segmented_control {
+		width: 100%;
+	}
+
+	.segmented_control__option {
+		flex: 1 1 auto;
+		padding: 0 var(--space_6);
+	}
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.segmented_control__option {
+		min-height: 2.25rem;
+		padding: 0 var(--space_12);
+		font-size: var(--font_size_13);
+	}
+}
