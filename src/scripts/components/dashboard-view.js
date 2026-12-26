@@ -16,6 +16,7 @@ import {
 import { renderRankingList } from "../templates/render-ranking-list.js";
 import { renderShareList } from "../templates/render-share-list.js";
 import { formatCount } from "../utils/format-number.js";
+import { updateScrollFocus } from "./scroll-focus.js";
 
 const VIEW = document.getElementById("view-dashboard");
 const DATE_INPUTS = [...VIEW.querySelectorAll(".js_range_filter input")];
@@ -89,19 +90,6 @@ function showEmptyPanels(text) {
 	});
 }
 
-/** Makes panels and charts focusable while they scroll, so that the keyboard reaches them. */
-function updateScrollFocus() {
-	VIEW.querySelectorAll(".panel, .js_chart_scroller").forEach((element) => {
-		const { scrollWidth, clientWidth, scrollHeight, clientHeight } = element;
-		const hasOverflow = scrollWidth > clientWidth || scrollHeight > clientHeight;
-		if (hasOverflow && getComputedStyle(element).overflowY === "auto") {
-			element.tabIndex = 0;
-			return;
-		}
-		element.removeAttribute("tabindex");
-	});
-}
-
 /**
  * Shows the trend chart with its table. Long charts start with the most recent bars.
  * @param {object} trend - Formatted chart.
@@ -171,6 +159,7 @@ function updateSource() {
 
 /** Shows the frame before a file was chosen. */
 function showStart() {
+	getSlot("dashboard_status").textContent = "";
 	getSlot("dashboard_source").textContent = EMPTY_SOURCE;
 	showEmptyPanels(EMPTY_TEXT);
 	showTotal();
@@ -205,6 +194,12 @@ export function updateDashboard() {
 		return;
 	}
 	showPurchases(purchases, filter);
+}
+
+/** Removes all figures and choices of a deleted import. */
+export function clearDashboard() {
+	[interval] = INTERVALS.map(({ id }) => id);
+	updateDashboard();
 }
 
 /**
@@ -278,6 +273,5 @@ export function initDashboard() {
 	});
 	getSlot("range_filter").addEventListener("change", handleRangeChange);
 	VIEW.addEventListener("pointerover", handlePointerOver);
-	window.addEventListener("resize", updateScrollFocus);
 	updateDashboard();
 }

@@ -65,7 +65,7 @@ Privacy view – privacy notice and imprint
 @media (orientation: landscape) and (max-height: 500px) {
 	.view--privacy {
 		display: grid;
-		grid-template-columns: 17.75rem calc(100% - 17.75rem) repeat(3, calc(100% / 3));
+		grid-template-columns: 17.75rem calc(100% - 17.75rem) repeat(4, 50%);
 		gap: 0;
 		max-width: none;
 		padding: var(--space_14) 0 4.125rem;
@@ -107,11 +107,10 @@ Privacy view – privacy notice and imprint
 	.privacy_section {
 		justify-content: safe center;
 		gap: var(--space_6);
-		margin-inline: var(--space_18) 0;
+		margin-inline: var(--space_18);
 	}
 
 	.privacy_section--imprint {
-		margin-right: var(--space_18);
 		padding: var(--space_14) var(--space_16);
 		border-radius: var(--radius_14);
 	}

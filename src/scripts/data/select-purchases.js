@@ -48,7 +48,8 @@ export function getFilterRange({ period, from, to }) {
 }
 
 /**
- * Applies the filter. Dashboard and export use the same selection.
+ * Applies the filter. Dashboard and export use the same selection. Lists are reused where possible,
+ * so that cached results stay valid.
  * @param {object[]} purchases - All purchases in chronological order.
  * @param {Filter} filter - Filter of the dashboard or export.
  * @returns {Selection} Matching purchases and their time range.
@@ -56,12 +57,15 @@ export function getFilterRange({ period, from, to }) {
 export function getSelection(purchases, filter) {
 	const { currency } = filter;
 	const range = getFilterRange(filter);
-	const all = getFilteredPurchases(purchases, { currency });
+	const isSingleCurrency = purchases.every((purchase) => purchase.currency === currency);
+	const all = isSingleCurrency ? purchases : getFilteredPurchases(purchases, { currency });
+	const items =
+		filter.period === ALL_YEARS ? all : getFilteredPurchases(all, { currency, ...range });
 	const covered = {
 		from: Math.max(range.from, all[0]?.orderedAt ?? Infinity),
 		to: Math.min(range.to, all.at(-1)?.orderedAt ?? -Infinity),
 	};
-	return { items: getFilteredPurchases(all, { currency, ...range }), all, range, covered, filter };
+	return { items, all, range, covered, filter };
 }
 
 /**

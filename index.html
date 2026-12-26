@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 	<meta charset="UTF-8">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<title>Amazon Data Converter | Amazon-Ausgaben auswerten</title>
 	<meta name="description" content="Amazon-Datenexport kostenlos im Browser auswerten: Ausgaben nach Monaten, Wochen und Jahren ansehen. Ohne Login, ohne Upload, ohne Tracking.">
@@ -56,7 +56,7 @@
 				</ol>
 			</section>
 
-			<section class="card guide" id="guide" aria-labelledby="guide-title" data-pane="Anleitung">
+			<section class="card guide js_scroll_pane" id="guide" aria-labelledby="guide-title" data-pane="Anleitung">
 				<h2 class="guide__title" id="guide-title">So funktioniert's in 4 Schritten</h2>
 				<ol class="numbered_list">
 					<li class="numbered_list__item">
@@ -88,9 +88,10 @@
 					<span class="upload_card__icon"><svg width="30" height="30" aria-hidden="true"><use href="./assets/icons/sprite.svg#upload"></use></svg></span>
 					<p class="upload_card__title"><span class="u_pointer_only">Datei hierher ziehen</span><span class="u_touch_only">Export-Datei auswählen</span></p>
 					<p class="upload_card__text" id="upload-hint">ZIP-Datei aus deinem Amazon-Export oder die enthaltene Bestellhistorie als CSV</p>
-					<input class="u_visually_hidden js_file_input" id="export-file" name="export-file" type="file" accept=".zip,.csv" aria-describedby="upload-hint">
+					<input class="u_visually_hidden js_file_input" id="export-file" name="export-file" type="file" accept=".zip,.csv" autocomplete="off" aria-describedby="upload-hint">
 					<label class="button button--primary button--large" for="export-file">Datei auswählen</label>
 					<a class="js_dashboard_link" href="#dashboard" hidden>Zurück zur Auswertung</a>
+					<p class="upload_card__status js_start_status" role="status"></p>
 				</div>
 				<p class="upload_card__note">
 					<svg class="upload_card__note_icon" width="18" height="18" aria-hidden="true"><use href="./assets/icons/sprite.svg#lock"></use></svg>
@@ -165,6 +166,7 @@
 					<p class="dashboard_head__source js_dashboard_balance"></p>
 				</div>
 				<div class="dashboard_head__actions">
+					<button class="button button--secondary js_reset" type="button">Daten löschen</button>
 					<a class="button button--secondary" href="#start">Neue Datei</a>
 					<a class="button button--primary" href="#export"><svg width="18" height="18" aria-hidden="true"><use href="./assets/icons/sprite.svg#download"></use></svg>Exportieren</a>
 				</div>
@@ -173,8 +175,8 @@
 				<div class="chip_group js_year_filter" role="group" aria-label="Zeitraum"></div>
 				<fieldset class="dashboard_filter__range js_range_filter" hidden>
 					<legend class="u_visually_hidden">Eigener Zeitraum</legend>
-					<label class="date_field">Von<input class="date_field__input" name="from" type="date" aria-describedby="range-error"></label>
-					<label class="date_field">Bis<input class="date_field__input" name="to" type="date" aria-describedby="range-error"></label>
+					<label class="date_field">Von<input class="date_field__input" name="from" type="date" autocomplete="off" aria-describedby="range-error"></label>
+					<label class="date_field">Bis<input class="date_field__input" name="to" type="date" autocomplete="off" aria-describedby="range-error"></label>
 					<p class="dashboard_filter__error js_range_error" id="range-error" role="alert"></p>
 				</fieldset>
 				<div class="segmented_control js_currency_filter" role="group" aria-label="Währung" hidden></div>
@@ -242,7 +244,7 @@
 				<h1 class="export_intro__title" tabindex="-1">Daten exportieren</h1>
 				<p class="export_intro__text">Hier bekommst du jede einzelne Bestellung. Die Datei wird in deinem Browser erstellt und nirgendwo hochgeladen.</p>
 			</div>
-			<form class="export_form js_export_form" id="export-form">
+			<form class="export_form js_export_form" id="export-form" autocomplete="off">
 				<fieldset class="card option_group option_group--format">
 					<legend class="option_group__title">1 · Format</legend>
 					<div class="option_group__cards js_export_formats"></div>
@@ -286,18 +288,22 @@
 		<div class="view view--privacy" id="view-privacy" data-view="privacy" hidden>
 			<div class="privacy_intro" data-pane="Datenschutz">
 				<h1 class="privacy_intro__title" tabindex="-1">Datenschutz</h1>
-				<p class="privacy_intro__text">Deine Amazon-Daten werden ausschließlich in deinem Browser verarbeitet. Es gibt keinen Server, der deine Datei empfängt, und nichts wird gespeichert, wenn du die Seite schließt.</p>
+				<p class="privacy_intro__text">Deine Amazon-Daten werden ausschließlich in deinem Browser verarbeitet. Es gibt keinen Server, der deine Datei empfängt. Die Daten liegen nur im Arbeitsspeicher und sind weg, sobald du sie löschst oder die Seite schließt. Auf deinem Gerät landet nur die Exportdatei, die du selbst herunterlädst.</p>
 			</div>
-			<section class="card privacy_check" aria-labelledby="check-title">
+			<section class="card privacy_check js_scroll_pane" aria-labelledby="check-title">
 				<h2 class="privacy_check__title" id="check-title">So prüfst du das selbst</h2>
 				<ol class="numbered_list numbered_list--soft">
 					<li class="numbered_list__item">
 						<h3 class="numbered_list__title">Netzwerk beobachten</h3>
-						<p class="numbered_list__text">Öffne die Entwicklertools deines Browsers und dort den Tab „Netzwerk“. Leg dann deine Datei ab: Es erscheint keine neue Anfrage.</p>
+						<p class="numbered_list__text">Öffne die Entwicklertools deines Browsers (meist F12) und dort den Tab „Netzwerk“. Leg dann deine Datei ab: Es erscheint keine neue Anfrage. Beim Export siehst du höchstens einen Eintrag, der mit „blob:“ beginnt. Das ist die Datei aus deinem eigenen Arbeitsspeicher.</p>
 					</li>
 					<li class="numbered_list__item">
 						<h3 class="numbered_list__title">Offline testen</h3>
-						<p class="numbered_list__text">Lade die Seite, trenne die Internetverbindung und leg deine Datei ab. Die Auswertung funktioniert trotzdem.</p>
+						<p class="numbered_list__text">Lade die Seite, trenne die Internetverbindung und leg deine Datei ab. Auswertung und Export funktionieren trotzdem, solange du die Seite nicht neu lädst.</p>
+					</li>
+					<li class="numbered_list__item">
+						<h3 class="numbered_list__title">Speicher ansehen</h3>
+						<p class="numbered_list__text">Öffne in den Entwicklertools den Tab „Anwendung“, „Speicher“ oder „Web-Speicher“. Cookies, Local Storage und Datenbanken dieser Seite sind leer.</p>
 					</li>
 					<li class="numbered_list__item">
 						<h3 class="numbered_list__title">Quellcode lesen</h3>
@@ -305,15 +311,19 @@
 					</li>
 				</ol>
 			</section>
-			<section class="privacy_section" aria-labelledby="hosting-title" data-pane="Impressum">
+			<section class="privacy_section js_scroll_pane" aria-labelledby="hosting-title" data-pane="Technik">
 				<h2 class="privacy_section__title" id="hosting-title">Aufruf der Seite</h2>
-				<p class="privacy_section__text">Die Seite wird über GitHub Pages ausgeliefert. Beim Aufruf verarbeitet der Hoster technisch bedingt deine IP-Adresse. Es gibt keine Cookies, keine Analyse-Tools und keine eingebundenen Inhalte fremder Server.</p>
+				<p class="privacy_section__text">Die Seite wird über GitHub Pages ausgeliefert. Beim Aufruf überträgt dein Browser technisch bedingt deine IP-Adresse an GitHub. GitHub speichert sie nach eigenen Angaben aus Sicherheitsgründen. Das betrifft nur das Laden der Seite, nicht deine Amazon-Daten. Es gibt keine Cookies, keine Analyse-Tools und keine eingebundenen Inhalte fremder Server.</p>
 			</section>
-			<section class="privacy_section" aria-labelledby="support-title">
+			<section class="privacy_section js_scroll_pane" aria-labelledby="protection-title">
+				<h2 class="privacy_section__title" id="protection-title">Schutz und Grenzen</h2>
+				<p class="privacy_section__text">Eine Sicherheitsregel im Quellcode (Content Security Policy) weist deinen Browser an, Hintergrundverbindungen und fremde Skripte zu blockieren. Nicht verhindern kann sie, dass Browser-Erweiterungen mitlesen, denen du Zugriff auf Webseiten gegeben hast. Im Zweifel nutze ein privates Fenster ohne Erweiterungen.</p>
+			</section>
+			<section class="privacy_section js_scroll_pane" aria-labelledby="support-title" data-pane="Impressum">
 				<h2 class="privacy_section__title" id="support-title">Spenden</h2>
 				<p class="privacy_section__text">Spenden über „Spend me a Coffee“ sind noch nicht eingerichtet. Es werden keine Zahlungsdaten verarbeitet und keine Daten an Zahlungsanbieter übertragen.</p>
 			</section>
-			<section class="card privacy_section privacy_section--imprint" id="imprint" aria-labelledby="imprint-title">
+			<section class="card privacy_section privacy_section--imprint js_scroll_pane" id="imprint" aria-labelledby="imprint-title">
 				<h2 class="privacy_section__title" id="imprint-title">Impressum</h2>
 				<p class="privacy_section__text">[NAME]<br>[STRASSE UND HAUSNUMMER]<br>[PLZ UND ORT]</p>
 				<p class="privacy_section__text">E-Mail: [E-MAIL-ADRESSE]</p>

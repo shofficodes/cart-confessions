@@ -8,6 +8,8 @@ const STEPS = document.querySelector(".js_process_steps");
 const NOTE = document.querySelector(".js_process_note");
 
 const READ_STEP = 1;
+const CALCULATE_STEP = 2;
+const DRAW_STEP = 4;
 const MAX_PERCENT = 100;
 
 let activeStep = -1;
@@ -48,4 +50,22 @@ export function updateProgress(ratio) {
 	}
 	BAR.value = percent;
 	PERCENT.textContent = `${percent} %`;
+}
+
+/** Shows that all files were read and cancellations and refunds are being applied. */
+export function showCalculation() {
+	updateProgress(1);
+	updateSteps(CALCULATE_STEP);
+	NOTE.textContent = "Ausgaben werden berechnet";
+}
+
+/** Shows that only the dashboard is missing. */
+export function showDrawing() {
+	updateSteps(DRAW_STEP);
+	NOTE.textContent = "Diagramme werden erstellt";
+}
+
+/** Removes the name of the file. */
+export function clearProcessView() {
+	FILE_NAME.textContent = "";
 }

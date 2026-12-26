@@ -1,6 +1,7 @@
 import { getMedian, getSum } from "../utils/amounts.js";
+import { getCached } from "../utils/cache.js";
 import { getGroups } from "../utils/group-by.js";
-import { getPeriodStart, getPeriodStarts, getWeekday } from "../utils/periods.js";
+import { getPeriodStarts, getWeekday } from "../utils/periods.js";
 
 const WEEKDAY_COUNT = 7;
 const HOUR_COUNT = 24;
@@ -48,7 +49,7 @@ export function getYears(purchases) {
  * @returns {{orderId: string, orderedAt: number, net: number, itemCount: number,
  * productName: string}[]} Orders with the name of their most expensive item.
  */
-export function getOrders(purchases) {
+export const getOrders = getCached((purchases) => {
 	const items = purchases.filter(({ isCancelled, isRefundOnly }) => !isCancelled && !isRefundOnly);
 	return [...getGroups(items, ({ orderId }) => orderId)].map(([orderId, orderItems]) => ({
 		orderId,
@@ -57,7 +58,7 @@ export function getOrders(purchases) {
 		itemCount: getSum(orderItems, "quantity"),
 		productName: orderItems.reduce((a, b) => (b.net > a.net ? b : a)).productName,
 	}));
-}
+});
 
 /**
  * Adds up a field of selected purchases.
@@ -78,7 +79,7 @@ function getSumOf(purchases, field, flag) {
  * @param {Purchase[]} purchases - Filtered purchases.
  * @returns {object} Amounts in cents and numbers of orders and pieces.
  */
-export function getTotals(purchases) {
+export const getTotals = getCached((purchases) => {
 	const orders = getOrders(purchases);
 	const fields = ["ordered", "refunded", "net"].map((field) => [field, getSum(purchases, field)]);
 	const sums = Object.fromEntries(fields);
@@ -91,7 +92,7 @@ export function getTotals(purchases) {
 		averageOrder: Math.round(sums.net / (orders.length || 1)),
 		medianOrder: getMedian(orders.map(({ net }) => net)),
 	};
-}
+});
 
 /**
  * Returns the time from the first to the last purchase.
@@ -103,6 +104,25 @@ function getCoveredRange(purchases) {
 }
 
 /**
+ * Adds up values per period in a single pass.
+ * @param {number[]} starts - Start of every period, ascending.
+ * @param {{orderedAt: number}[]} records - Records in chronological order within the periods.
+ * @param {(record: object) => number} getValue - Returns the value to add.
+ * @returns {number[]} Sum per period.
+ */
+function getPeriodSums(starts, records, getValue) {
+	const sums = Array(starts.length).fill(0);
+	let index = 0;
+	records.forEach((record) => {
+		while (record.orderedAt >= starts[index + 1]) {
+			index += 1;
+		}
+		sums[index] += getValue(record);
+	});
+	return sums;
+}
+
+/**
  * Calculates the spending per period, including periods without purchases.
  * @param {Purchase[]} purchases - Filtered purchases in chronological order.
  * @param {"weeks"|"months"|"quarters"|"years"} interval - Kind of period.
@@ -110,14 +130,13 @@ function getCoveredRange(purchases) {
  * @returns {{start: number, net: number, orderCount: number, cumulated: number}[]} Periods.
  */
 export function getPeriods(purchases, interval, { from, to } = getCoveredRange(purchases)) {
-	const getStart = ({ orderedAt }) => getPeriodStart(interval, orderedAt);
-	const items = getGroups(purchases, getStart);
-	const orders = getGroups(getOrders(purchases), getStart);
+	const starts = getPeriodStarts(interval, from, to);
+	const nets = getPeriodSums(starts, purchases, ({ net }) => net);
+	const orderCounts = getPeriodSums(starts, getOrders(purchases), () => 1);
 	let cumulated = 0;
-	return getPeriodStarts(interval, from, to).map((start) => {
-		const net = getSum(items.get(start) ?? [], "net");
-		cumulated += net;
-		return { start, net, orderCount: orders.get(start)?.length ?? 0, cumulated };
+	return starts.map((start, index) => {
+		cumulated += nets[index];
+		return { start, net: nets[index], orderCount: orderCounts[index], cumulated };
 	});
 }
 

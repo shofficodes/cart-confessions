@@ -59,6 +59,16 @@ Upload card – drop zone on the start view
 	outline-offset: 0.125rem;
 }
 
+.upload_card__status {
+	font-size: var(--font_size_14);
+	font-weight: 600;
+	color: var(--color_success);
+}
+
+.upload_card__status:empty {
+	display: none;
+}
+
 .upload_card__note {
 	display: flex;
 	align-items: center;

@@ -1,5 +1,6 @@
 import { getShares, getSum } from "../utils/amounts.js";
 import { getGroups } from "../utils/group-by.js";
+import { getPauseHandler } from "../utils/pause.js";
 import { getCategory } from "./categorize.js";
 import { DIGITAL_CATEGORY, UNKNOWN_CATEGORY } from "./category-rules.js";
 
@@ -20,6 +21,8 @@ import { DIGITAL_CATEGORY, UNKNOWN_CATEGORY } from "./category-rules.js";
  * @property {number} refunded - Refunds in cents.
  * @property {number} net - Actual cost in cents: ordered minus cancelled minus refunded.
  */
+
+const RECORDS_PER_STEP = 500;
 
 const DEFAULTS = {
 	productName: "",
@@ -121,21 +124,74 @@ function addRefund(purchases, orders, refund) {
 }
 
 /**
+ * Converts records in small groups.
+ * @param {object[]} records - Records.
+ * @param {(record: object) => Purchase} convert - Converts a record.
+ * @yields {void} After every group.
+ * @returns {Purchase[]} Converted records.
+ */
+function* convertRecords(records, convert) {
+	const purchases = [];
+	for (const record of records) {
+		purchases.push(convert(record));
+		if (purchases.length % RECORDS_PER_STEP === 0) {
+			yield;
+		}
+	}
+	return purchases;
+}
+
+/**
  * Combines orders, digital orders and refunds. A refund counts at the time of its order, so every
  * period shows what its purchases actually cost. Refunds for cancelled orders are ignored, because
  * cancelled items do not count in the first place.
  * @param {{orders: object[], digitalRows: object[], refunds: object[]}} records - Import result.
+ * @yields {void} After every step, so that the caller can pause.
  * @returns {Purchase[]} Purchases in chronological order.
  */
-export function getPurchases({ orders, digitalRows, refunds }) {
+function* createPurchases({ orders, digitalRows, refunds }) {
 	const digitalItems = getGroups(digitalRows, ({ itemId, orderId }) => itemId ?? orderId);
 	const purchases = [
-		...orders.map(getPhysicalPurchase),
-		...[...digitalItems.values()].map(getDigitalPurchase),
+		...(yield* convertRecords(orders, getPhysicalPurchase)),
+		...(yield* convertRecords([...digitalItems.values()], getDigitalPurchase)),
 	];
+	yield;
 	const byOrder = getGroups(purchases, ({ orderId, currency }) => `${orderId} ${currency}`);
 	refunds
 		.filter(({ isCompleted }) => isCompleted)
 		.forEach((refund) => addRefund(purchases, byOrder, refund));
+	yield;
 	return purchases.sort((a, b) => a.orderedAt - b.orderedAt);
+}
+
+/**
+ * Combines the imported records without a pause.
+ * @param {object} records - Import result.
+ * @returns {Purchase[]} Purchases in chronological order.
+ */
+export function getPurchases(records) {
+	const steps = createPurchases(records);
+	let step = steps.next();
+	while (!step.done) {
+		step = steps.next();
+	}
+	return step.value;
+}
+
+/**
+ * Combines the imported records and lets the browser respond in between.
+ * @param {object} records - Import result.
+ * @param {AbortSignal} signal - Stops the calculation.
+ * @returns {Promise<Purchase[]>} Purchases in chronological order.
+ */
+export async function loadPurchases(records, signal) {
+	const steps = createPurchases(records);
+	const pause = getPauseHandler();
+	let step = steps.next();
+	while (!step.done) {
+		await pause();
+		signal.throwIfAborted();
+		step = steps.next();
+	}
+	return step.value;
 }

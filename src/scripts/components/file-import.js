@@ -1,18 +1,23 @@
 import { ALL_YEARS, IMPORT_ERRORS } from "../config.js";
-import { getPurchases } from "../data/build-purchases.js";
+import { loadPurchases } from "../data/build-purchases.js";
 import { getCurrencies, getYears } from "../data/calculate-spending.js";
 import { importFile } from "../data/import-file.js";
 import { deleteSession, getSession, updateSession } from "../data/session.js";
 import { isAcceptedFileName } from "../utils/file-type.js";
 import { showImportError } from "./error-view.js";
-import { initProcessView, updateProgress } from "./process-view.js";
+import { initProcessView, showCalculation, showDrawing, updateProgress } from "./process-view.js";
 import { replaceRoute, showRoute } from "./router.js";
 
 const FILE_INPUT = document.querySelector(".js_file_input");
 const DROP_ZONE = document.querySelector(".js_drop_zone");
 const CANCEL = document.querySelector(".js_process_cancel");
+const START_STATUS = document.querySelector(".js_start_status");
 const DASHBOARD_LINK = document.querySelector(".js_dashboard_link");
 
+const RESET = document.querySelector(".js_reset");
+const RESET_TEXT = "Alle Daten wurden aus dem Arbeitsspeicher gelöscht.";
+
+let startMessage = "";
 let importController = new AbortController();
 
 /** Stops a running import and drops all imported data. */
@@ -44,7 +49,9 @@ function saveImport(purchases, skippedRows) {
 async function loadExport(file, signal) {
 	try {
 		const result = await importFile(file, { signal, onProgress: updateProgress });
-		saveImport(getPurchases(result), result.skippedRows);
+		showCalculation();
+		saveImport(await loadPurchases(result, signal), result.skippedRows);
+		showDrawing();
 		replaceRoute("dashboard");
 	} catch (error) {
 		if (!signal.aborted) {
@@ -112,13 +119,23 @@ export function isImporting() {
 
 /** Offers the way back to the dashboard while data is loaded. */
 export function updateStartView() {
+	START_STATUS.textContent = startMessage;
+	startMessage = "";
 	DASHBOARD_LINK.hidden = getSession().purchases.length === 0;
 }
 
-/** Connects file input, drag-and-drop and the cancel link. */
+/** Removes all imported data from memory and page and returns to the start view. */
+function handleReset() {
+	deleteImport();
+	startMessage = RESET_TEXT;
+	showRoute("start");
+}
+
+/** Connects file input, drag-and-drop and the buttons that cancel or delete an import. */
 export function initFileImport() {
 	FILE_INPUT.addEventListener("change", handleFileChange);
 	CANCEL.addEventListener("click", deleteImport);
+	RESET.addEventListener("click", handleReset);
 	window.addEventListener("dragover", handleDragOver);
 	window.addEventListener("drop", handleDrop);
 }

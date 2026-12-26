@@ -24,11 +24,10 @@ This tool reads that export and turns it into a readable overview.
 - Every chart as text or table for screen readers
 - **Excel export (.xlsx)** with an overview, all orders, refunds and one sheet per analysis ([contents](docs/data-model.md#export))
 - **CSV export** of all orders that opens directly in German versions of Excel
+- Works offline once the page is loaded, as long as it stays open
+- One click deletes all imported data
+- Tested with up to 500,000 synthetic items ([measurements](docs/security.md#measured-performance))
 - Both exports use the same filters and totals as the dashboard and contain no addresses, payment details or email addresses
-
-## Planned features
-
-- **Offline use** after the first visit
 
 ## Privacy by design
 
@@ -37,10 +36,10 @@ Your Amazon export contains sensitive data such as addresses, payment details an
 - **No backend.** The app is a static website. Your ZIP is opened and processed locally in your browser.
 - **No external requests.** Fonts, icons and all code are part of this repository. Nothing is loaded from third-party servers, and there are no analytics, cookies or trackers.
 - **Enforced by the browser.** A strict Content Security Policy (`connect-src 'none'`) blocks scripts from opening network connections.
-- **No storage.** Imported data is kept in memory only and is gone when you close or reload the page.
+- **No storage.** Imported data is kept in memory only and is gone when you delete it, close the page or reload it.
 - **Fully readable source.** Every line of code that runs on the website is in this repository.
 
-A step-by-step guide on how to verify this yourself will be added before the first release.
+See [how to check this yourself](docs/security.md#check-it-yourself) and the [limits of the protection](docs/security.md#limits).
 
 ## Roadmap
 
@@ -48,7 +47,7 @@ A step-by-step guide on how to verify this yourself will be added before the fir
 - [x] **2. Import:** read the ZIP in the browser, parse and clean order data
 - [x] **3. Insights:** calculations, analyses and charts
 - [x] **4. Export:** Excel and CSV
-- [ ] **5. Release:** offline support, "verify it yourself" guide, hosting via GitHub Pages
+- [ ] **5. Release:** "verify it yourself" guide, final tests, hosting via GitHub Pages
 
 ## How to get your Amazon data
 
@@ -81,13 +80,13 @@ Import and export need Chrome or Edge 103, Firefox 113, Safari 16.4 or newer.
 ```
 index.html        the application, all views
 assets/           fonts, icons, favicon
-docs/             changelog, decisions, data model, asset licenses
+docs/             changelog, decisions, data model, security, asset licenses
 src/scripts/      main.js, components, data, templates, utils
 src/tests/        automated tests with synthetic data
 src/styles/       main.css, base, layout, components, pages, utilities
 ```
 
-See the [changelog](docs/CHANGELOG.md), the [technical decisions](docs/decisions.md), the [data model](docs/data-model.md) and the [asset licenses](docs/asset-licenses.md).
+See the [changelog](docs/CHANGELOG.md), the [technical decisions](docs/decisions.md), the [data model](docs/data-model.md), [privacy and security](docs/security.md) and the [asset licenses](docs/asset-licenses.md).
 
 ## Deviations from the Rivusbuild conventions
 

@@ -7,6 +7,8 @@ const EMPTY_SESSION = {
 	filter: null,
 };
 
+const listeners = [];
+
 let session = { ...EMPTY_SESSION };
 
 /**
@@ -26,7 +28,16 @@ export function updateSession(changes) {
 	session = { ...session, ...changes };
 }
 
-/** Drops all imported data so that it can be garbage collected. */
+/**
+ * Registers a callback that removes imported data from its own part of the page.
+ * @param {() => void} listener - Runs after the session was emptied.
+ */
+export function handleSessionEnd(listener) {
+	listeners.push(listener);
+}
+
+/** Drops all imported data, also from hidden views, so that the browser can free the memory. */
 export function deleteSession() {
 	session = { ...EMPTY_SESSION };
+	listeners.forEach((listener) => listener());
 }

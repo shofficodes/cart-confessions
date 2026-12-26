@@ -199,13 +199,17 @@ function handleChange({ target }) {
 }
 
 /**
- * Creates the file and starts the download.
- * @returns {Promise<string>} Message for the user.
+ * Creates the file and starts the download. The file is dropped if its data was removed meanwhile.
+ * @returns {Promise<string>} Message for the user, empty without a download.
  */
 async function saveExport() {
 	const { filter, ...options } = getChoices();
+	const { purchases } = getSession();
 	try {
-		const file = await createExportFile(getSession().purchases, filter, options);
+		const file = await createExportFile(purchases, filter, options);
+		if (getSession().purchases !== purchases) {
+			return "";
+		}
 		downloadFile(file);
 		return `Fertig: ${file.name}`;
 	} catch {
@@ -226,7 +230,8 @@ async function handleSubmit(event) {
 	NOTE.textContent = NOTES.creating;
 	const message = await saveExport();
 	isCreating = false;
-	NOTE.textContent = message;
+	updateSummary();
+	NOTE.textContent = message || NOTE.textContent;
 }
 
 /** Renders the export options and connects the form. */

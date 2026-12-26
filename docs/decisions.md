@@ -25,3 +25,6 @@
 | 2026-12-26 | Columns "Bestellwert" and "Erstattet" added to the order sheet | The design contains only the total. With both columns every row shows how its total is calculated. |
 | 2026-12-26 | Cancelled items only on their own sheet | They cost nothing. The order sheet adds up to the spending without a filter. |
 | 2026-12-26 | Sheets "Übersicht" and "Wochentage" and a currency choice added to the design | The overview explains the totals. Several currencies must not be mixed. |
+| 2026-12-26 | No service worker | The loaded page already works offline. A service worker would only add offline reloads, but also a cache that can deliver outdated versions. |
+| 2026-12-26 | Data is deleted without a confirmation | Nothing is lost: the original file is still on the device and can be chosen again. |
+| 2026-12-26 | Results per list are cached (`getCached`) | Key figures, charts and rankings need the same orders. Reusing them made filter changes about three times faster with 100,000 items. The cache ends with its list. |

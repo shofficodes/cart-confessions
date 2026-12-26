@@ -231,12 +231,12 @@ Dashboard view – spending overview
 	}
 
 	.dashboard_head__actions {
-		flex-wrap: nowrap;
 		gap: var(--space_6);
 	}
 
 	.dashboard_head__actions .button {
-		padding-inline: var(--space_10);
+		min-height: var(--space_36);
+		padding-inline: var(--space_6);
 		font-size: var(--font_size_13);
 	}
 }

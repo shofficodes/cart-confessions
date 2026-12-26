@@ -17,6 +17,11 @@ export function showImportError({ title, text, reasons }, fileName) {
 	showRoute("error");
 }
 
+/** Removes the message, because it contains the name of the file. */
+export function clearImportError() {
+	[TITLE, TEXT, REASONS].forEach((element) => element.replaceChildren());
+}
+
 /**
  * Checks whether an error message is set.
  * @returns {boolean} True if the error view has content.

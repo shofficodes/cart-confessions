@@ -6,6 +6,7 @@ const DELIMITER = ";";
 const LINE_END = "\r\n";
 const CENTS_PER_UNIT = 100;
 const DECIMAL_PLACES = 2;
+const ROWS_PER_PART = 1000;
 
 /**
  * Prepares a text. An apostrophe keeps spreadsheets from running it as formula.
@@ -26,16 +27,23 @@ const FORMATS = {
 };
 
 /**
- * Creates the content of a CSV file that German spreadsheets open without an import dialog.
+ * Creates the content of a CSV file that German spreadsheets open without an import dialog. Text
+ * starts with a byte order mark and uses semicolons and decimal commas.
  * @param {import("./table-types.js").Column[]} columns - Columns of type text, count, date, money.
  * @param {import("./table-types.js").Value[][]} rows - Values in the order of the columns.
- * @returns {string} Text with byte order mark, semicolons and decimal commas.
+ * @yields {string} Next part of the text.
  */
-export function getCsv(columns, rows) {
+export function* renderCsv(columns, rows) {
 	const formats = columns.map(({ type }) => FORMATS[type]);
-	const lines = rows.map((row) =>
-		row.map((value, index) => (value === null ? "" : formats[index](value))).join(DELIMITER),
-	);
-	const header = columns.map(({ title }) => formatText(title)).join(DELIMITER);
-	return `${BYTE_ORDER_MARK}${[header, ...lines, ""].join(LINE_END)}`;
+	const renderRow = (row) => {
+		const cells = row.map((value, index) => (value === null ? "" : formats[index](value)));
+		return `${cells.join(DELIMITER)}${LINE_END}`;
+	};
+	yield `${BYTE_ORDER_MARK}${columns.map(({ title }) => formatText(title)).join(DELIMITER)}${LINE_END}`;
+	for (let start = 0; start < rows.length; start += ROWS_PER_PART) {
+		yield rows
+			.slice(start, start + ROWS_PER_PART)
+			.map(renderRow)
+			.join("");
+	}
 }

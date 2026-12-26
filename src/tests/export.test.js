@@ -9,7 +9,7 @@ import { getPeriods, getTotals } from "../scripts/data/calculate-spending.js";
 import { createExportFile, getExportFileName } from "../scripts/data/create-export.js";
 import { getSelection } from "../scripts/data/select-purchases.js";
 import { CsvParser } from "../scripts/utils/csv-parser.js";
-import { getCsv } from "../scripts/utils/csv-writer.js";
+import { renderCsv } from "../scripts/utils/csv-writer.js";
 import { isFormulaLike } from "../scripts/utils/table-types.js";
 import { getDayNumber } from "../scripts/utils/xlsx-sheet.js";
 import { createRandomRecords } from "./helpers/create-records.js";
@@ -272,7 +272,10 @@ test("the CSV file suits German spreadsheets", async () => {
 
 test("empty values stay empty in the CSV file", () => {
 	const columns = ["text", "money", "date"].map((type) => ({ title: type, type }));
-	assert.equal(getCsv(columns, [[null, null, null]]), "\uFEFFtext;money;date\r\n;;\r\n");
+	assert.equal(
+		[...renderCsv(columns, [[null, null, null]])].join(""),
+		"\uFEFFtext;money;date\r\n;;\r\n",
+	);
 });
 
 test("currencies are never mixed", async () => {

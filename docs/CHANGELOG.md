@@ -27,4 +27,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Export form with period, currency, sheets and live summary
 - Support dialog, switched off until a payment link exists
 - Self-hosted fonts and icons
-- Content Security Policy that blocks all outgoing connections
+- Button that deletes all imported data from memory and page
+- Guide for checking that the data stays on the device, and documented limits
+- Content Security Policy that blocks scripts from opening network connections

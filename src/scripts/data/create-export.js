@@ -1,5 +1,6 @@
 import { ALL_YEARS, CUSTOM_RANGE, EXPORT_FILE_PREFIX, EXPORT_SHEETS } from "../config.js";
-import { getCsv } from "../utils/csv-writer.js";
+import { renderCsv } from "../utils/csv-writer.js";
+import { getPauseHandler } from "../utils/pause.js";
 import { createXlsxParts } from "../utils/xlsx-writer.js";
 import {
 	getCategoryTable,
@@ -83,6 +84,22 @@ function getSheet(id, selection) {
 }
 
 /**
+ * Creates the parts of a CSV file and lets the browser respond in between.
+ * @param {Selection} selection - Selected purchases.
+ * @returns {Promise<string[]>} Parts.
+ */
+async function createCsvParts(selection) {
+	const { columns, rows } = getCsvTable(selection);
+	const pause = getPauseHandler();
+	const parts = [];
+	for (const part of renderCsv(columns, rows)) {
+		parts.push(part);
+		await pause();
+	}
+	return parts;
+}
+
+/**
  * Creates the parts of the export file.
  * @param {Selection} selection - Selected purchases.
  * @param {string} format - "xlsx" or "csv".
@@ -91,8 +108,7 @@ function getSheet(id, selection) {
  */
 async function createParts(selection, format, sheetIds) {
 	if (format === "csv") {
-		const { columns, rows } = getCsvTable(selection);
-		return [getCsv(columns, rows)];
+		return createCsvParts(selection);
 	}
 	const sheets = EXPORT_SHEETS.filter(({ id }) => sheetIds.includes(id));
 	return createXlsxParts(
