@@ -75,6 +75,7 @@ Numeric suffixes state the size in px at 16 px root size
 	--color_chart: var(--palette_blue_700);
 	--color_chart_soft: var(--palette_blue_300);
 	--color_chart_area: var(--palette_blue_100);
+	--color_chart_hover: rgb(17 24 39 / 8%);
 	--color_heat_0: #eef2fb;
 	--color_heat_1: #c6d4f5;
 	--color_heat_2: #8da9ec;
@@ -150,6 +151,7 @@ Numeric suffixes state the size in px at 16 px root size
 	--shadow_dialog: 0 1.5rem 3.75rem rgb(17 24 39 / 30%);
 
 	/* Layers and motion */
+	--z_base: 1;
 	--z_pager: 10;
 	--z_skip_link: 100;
 	--duration_fast: 150ms;

@@ -94,18 +94,6 @@ export function getTotals(purchases) {
 }
 
 /**
- * Calculates the key figures of all purchases, separately for each currency.
- * @param {Purchase[]} purchases - All purchases.
- * @returns {{currency: string, totals: object}[]} Totals, the most frequent currency first.
- */
-export function getSpendingByCurrency(purchases) {
-	return getCurrencies(purchases).map((currency) => ({
-		currency,
-		totals: getTotals(getFilteredPurchases(purchases, { currency })),
-	}));
-}
-
-/**
  * Returns the time from the first to the last purchase.
  * @param {Purchase[]} purchases - Purchases in chronological order.
  * @returns {{from: number, to: number}} Range. It is empty without purchases.

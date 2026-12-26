@@ -17,7 +17,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Calculation of net spending with cancellations, refunds and separate currencies
 - Analyses per week, month, quarter, year, weekday, hour and category, and rankings of items and orders
 - Categories from Amazon's department, ISBN and keywords, with estimates marked
-- Short summary of the spending after the import
+- Dashboard with key figures, trend, categories, shopping times, weekdays, running total and rankings
+- Filters for year, custom date range and currency
+- Exact values below the charts and as tables
 - Automated tests with synthetic data
 - Export form with live summary (the download itself is not available yet)
 - Support dialog, switched off until a payment link exists

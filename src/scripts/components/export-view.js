@@ -1,5 +1,6 @@
 import {
 	ALL_YEARS,
+	CUSTOM_RANGE,
 	EXPORT_COLUMNS,
 	EXPORT_FILE_PREFIX,
 	EXPORT_FORMATS,
@@ -17,10 +18,9 @@ import {
 const VIEW = document.getElementById("view-export");
 const FORM = VIEW.querySelector(".js_export_form");
 const SHEETS = VIEW.querySelector(".js_export_sheets");
-const CUSTOM_RANGE = "custom";
 const RECENT_YEARS = 2;
 const RANGE_SLUGS = { [ALL_YEARS]: "", [CUSTOM_RANGE]: "-zeitraum" };
-const READY_NOTE = "Wird lokal erstellt · kein Upload";
+const READY_NOTE = "Der Download folgt im nächsten Entwicklungsschritt.";
 const EMPTY_NOTE = "Noch keine Daten geladen. Wähle zuerst deinen Amazon-Export aus.";
 
 /**
@@ -98,11 +98,10 @@ function updateSummary() {
 	VIEW.querySelector(".js_export_label").textContent = action;
 }
 
-/** Renders the ranges and enables the download once data is loaded. */
+/** Renders the ranges of the imported data. */
 export function updateExportView() {
-	const hasData = getSession().dashboard !== null;
+	const hasData = getSession().purchases.length > 0;
 	VIEW.querySelector(".js_export_ranges").innerHTML = renderRangeOptions(getRanges(), ALL_YEARS);
-	VIEW.querySelector(".js_export_submit").disabled = !hasData;
 	VIEW.querySelector(".js_export_note").textContent = hasData ? READY_NOTE : EMPTY_NOTE;
 	updateSummary();
 }

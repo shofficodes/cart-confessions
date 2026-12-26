@@ -1,17 +1,12 @@
 import { PROCESS_STEPS } from "../config.js";
 import { renderProcessSteps } from "../templates/render-process-steps.js";
-import { formatImportSummary } from "../utils/format-import-summary.js";
 
-const TITLE = document.querySelector(".js_process_title");
 const FILE_NAME = document.querySelector(".js_process_file");
 const PERCENT = document.querySelector(".js_process_percent");
 const BAR = document.querySelector(".js_process_bar");
 const STEPS = document.querySelector(".js_process_steps");
 const NOTE = document.querySelector(".js_process_note");
-const CANCEL = document.querySelector(".js_process_cancel");
 
-const TITLES = { active: "Deine Daten werden eingelesen", done: "Deine Daten sind eingelesen" };
-const CANCEL_LABELS = { active: "Abbrechen", done: "Andere Datei wählen" };
 const READ_STEP = 1;
 const MAX_PERCENT = 100;
 
@@ -20,23 +15,13 @@ let activeStep = -1;
 /**
  * Marks all steps before the given one as done.
  * @param {number} step - Index of the step in progress.
- * @param {"active"|"waiting"} [state] - State of the step itself.
  */
-function updateSteps(step, state = "active") {
+function updateSteps(step) {
 	activeStep = step;
-	const getState = (index) => (index < step ? "done" : index === step ? state : "waiting");
+	const getState = (index) => (index < step ? "done" : index === step ? "active" : "waiting");
 	STEPS.innerHTML = renderProcessSteps(
 		PROCESS_STEPS.map((label, index) => ({ label, state: getState(index) })),
 	);
-}
-
-/**
- * Switches the texts between running and finished.
- * @param {"active"|"done"} state - State of the import.
- */
-function updateTexts(state) {
-	TITLE.textContent = TITLES[state];
-	CANCEL.textContent = CANCEL_LABELS[state];
 }
 
 /**
@@ -48,7 +33,6 @@ export function initProcessView(fileName) {
 	PERCENT.textContent = "";
 	NOTE.textContent = "Bestellhistorie wird gesucht";
 	BAR.removeAttribute("value");
-	updateTexts("active");
 	updateSteps(0);
 }
 
@@ -64,15 +48,4 @@ export function updateProgress(ratio) {
 	}
 	BAR.value = percent;
 	PERCENT.textContent = `${percent} %`;
-}
-
-/**
- * Shows the result of the import.
- * @param {{currency: string, totals: object}[]} spending - Totals per currency.
- * @param {number} skippedRows - Rows that could not be read.
- */
-export function showImportSummary(spending, skippedRows) {
-	updateTexts("done");
-	updateSteps(PROCESS_STEPS.length - 1, "waiting");
-	NOTE.textContent = formatImportSummary({ spending, skippedRows });
 }

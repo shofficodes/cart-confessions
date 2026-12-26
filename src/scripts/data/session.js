@@ -1,11 +1,18 @@
-const EMPTY_SESSION = { fileName: "", purchases: [], years: [], dashboard: null };
+const EMPTY_SESSION = {
+	fileName: "",
+	purchases: [],
+	currencies: [],
+	years: [],
+	skippedRows: 0,
+	filter: null,
+};
 
 let session = { ...EMPTY_SESSION };
 
 /**
  * Returns the current session. It lives in memory only and ends with the page.
- * @returns {{fileName: string, purchases: object[], years: string[],
- * dashboard: object|null}} Current session.
+ * @returns {{fileName: string, purchases: object[], currencies: string[], years: string[],
+ * skippedRows: number, filter: import("./select-purchases.js").Filter|null}} Current session.
  */
 export function getSession() {
 	return session;

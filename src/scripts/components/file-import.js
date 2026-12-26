@@ -1,16 +1,17 @@
-import { IMPORT_ERRORS } from "../config.js";
+import { ALL_YEARS, IMPORT_ERRORS } from "../config.js";
 import { getPurchases } from "../data/build-purchases.js";
-import { getSpendingByCurrency } from "../data/calculate-spending.js";
+import { getCurrencies, getYears } from "../data/calculate-spending.js";
 import { importFile } from "../data/import-file.js";
-import { deleteSession, updateSession } from "../data/session.js";
+import { deleteSession, getSession, updateSession } from "../data/session.js";
 import { isAcceptedFileName } from "../utils/file-type.js";
 import { showImportError } from "./error-view.js";
-import { initProcessView, showImportSummary, updateProgress } from "./process-view.js";
-import { showRoute } from "./router.js";
+import { initProcessView, updateProgress } from "./process-view.js";
+import { replaceRoute, showRoute } from "./router.js";
 
 const FILE_INPUT = document.querySelector(".js_file_input");
 const DROP_ZONE = document.querySelector(".js_drop_zone");
 const CANCEL = document.querySelector(".js_process_cancel");
+const DASHBOARD_LINK = document.querySelector(".js_dashboard_link");
 
 let importController = new AbortController();
 
@@ -22,16 +23,29 @@ function deleteImport() {
 }
 
 /**
- * Reads the file and shows the result or an error message. Aborted imports end silently.
+ * Stores the result of an import. The first view shows all years in the main currency.
+ * @param {object[]} purchases - All purchases.
+ * @param {number} skippedRows - Rows that could not be read.
+ */
+function saveImport(purchases, skippedRows) {
+	const currencies = getCurrencies(purchases);
+	updateSession({
+		...{ purchases, skippedRows, currencies },
+		years: getYears(purchases).map(String),
+		filter: { period: ALL_YEARS, from: "", to: "", currency: currencies[0] },
+	});
+}
+
+/**
+ * Reads the file and opens the dashboard or an error message. Aborted imports end silently.
  * @param {File} file - File with an accepted extension.
  * @param {AbortSignal} signal - Stops the import.
  */
 async function loadExport(file, signal) {
 	try {
 		const result = await importFile(file, { signal, onProgress: updateProgress });
-		const purchases = getPurchases(result);
-		updateSession({ purchases });
-		showImportSummary(getSpendingByCurrency(purchases), result.skippedRows);
+		saveImport(getPurchases(result), result.skippedRows);
+		replaceRoute("dashboard");
 	} catch (error) {
 		if (!signal.aborted) {
 			deleteSession();
@@ -85,6 +99,20 @@ function handleDrop(event) {
 	if (DROP_ZONE.contains(event.target)) {
 		loadFile(event.dataTransfer.files[0]);
 	}
+}
+
+/**
+ * Checks whether a file is being read.
+ * @returns {boolean} True between the choice of a file and its result.
+ */
+export function isImporting() {
+	const { fileName, purchases } = getSession();
+	return fileName !== "" && purchases.length === 0;
+}
+
+/** Offers the way back to the dashboard while data is loaded. */
+export function updateStartView() {
+	DASHBOARD_LINK.hidden = getSession().purchases.length === 0;
 }
 
 /** Connects file input, drag-and-drop and the cancel link. */

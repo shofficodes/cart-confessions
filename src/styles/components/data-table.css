@@ -1,0 +1,56 @@
+/* =========================================
+Data table – exact values of a chart, closed at first
+========================================= */
+
+.data_table {
+	font-size: var(--font_size_14);
+}
+
+.data_table__toggle {
+	width: fit-content;
+	padding-block: var(--space_4);
+	font-weight: 500;
+	color: var(--color_link);
+	cursor: pointer;
+}
+
+.data_table__toggle:hover {
+	color: var(--color_link_hover);
+}
+
+.data_table__scroller {
+	max-height: 20rem;
+	margin-top: var(--space_8);
+	overflow: auto;
+	border: var(--border_thin) solid var(--color_border);
+	border-radius: var(--radius_10);
+}
+
+.data_table__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.data_table__table th,
+.data_table__table td {
+	padding: var(--space_8) var(--space_12);
+	text-align: right;
+	white-space: nowrap;
+	border-bottom: var(--border_thin) solid var(--color_surface_track);
+}
+
+.data_table__table th {
+	font-weight: 500;
+}
+
+.data_table__table th:first-child {
+	text-align: left;
+}
+
+.data_table__table thead th {
+	position: sticky;
+	top: 0;
+	font-weight: 600;
+	background-color: var(--color_surface_track);
+}

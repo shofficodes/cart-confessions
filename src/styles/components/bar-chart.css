@@ -6,19 +6,25 @@ Bars are SVG with percentage geometry, labels are HTML
 .bar_chart {
 	display: grid;
 	grid-template-rows: var(--size_chart_height) auto;
-	grid-template-columns: auto minmax(0, 1fr);
-	gap: var(--space_8) var(--space_10);
+	grid-template-columns: auto 1fr;
+	gap: var(--space_8) 0;
+	overflow-x: auto;
 	font-size: var(--font_size_12);
 	color: var(--color_text_muted);
 	font-variant-numeric: tabular-nums;
 }
 
 .bar_chart__axis {
+	position: sticky;
+	left: 0;
+	z-index: var(--z_base);
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	min-width: 2.75rem;
+	min-width: 3.375rem;
+	padding-right: var(--space_10);
 	text-align: right;
+	background-color: var(--color_surface);
 }
 
 .bar_chart__plot {
@@ -39,6 +45,14 @@ Bars are SVG with percentage geometry, labels are HTML
 	fill: var(--color_chart_soft);
 }
 
+.bar_chart__target {
+	fill: transparent;
+}
+
+.bar_chart__target:hover {
+	fill: var(--color_chart_hover);
+}
+
 .bar_chart__value {
 	fill: var(--color_text_soft);
 	text-anchor: middle;
@@ -51,14 +65,15 @@ Bars are SVG with percentage geometry, labels are HTML
 
 .bar_chart__label {
 	flex: 1 1 0;
-	min-width: 0;
+	width: 0;
+	min-width: var(--space_8);
 	text-align: center;
 	white-space: nowrap;
 }
 
 .bar_chart--plain {
 	grid-template-rows: var(--size_chart_height_small) auto;
-	grid-template-columns: minmax(0, 1fr);
+	grid-template-columns: 1fr;
 	gap: var(--space_14);
 }
 
@@ -82,14 +97,25 @@ Bars are SVG with percentage geometry, labels are HTML
 	.bar_chart:not(.bar_chart--plain) .bar_chart__label:nth-child(even) {
 		visibility: hidden;
 	}
+
+	.bar_chart__unit {
+		display: none;
+	}
 }
 
 /* Landscape phones */
 @media (orientation: landscape) and (max-height: 500px) {
 	.bar_chart {
-		flex: 1 1 auto;
+		flex: 1 0 auto;
 		grid-template-rows: minmax(6.25rem, 1fr) auto;
-		gap: var(--space_4) var(--space_8);
+		gap: var(--space_4) 0;
 		font-size: var(--font_size_11);
+	}
+}
+
+/* Small landscape phones */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+	.bar_chart__unit {
+		display: none;
 	}
 }

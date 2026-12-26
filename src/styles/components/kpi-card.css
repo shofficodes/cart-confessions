@@ -38,6 +38,13 @@ KPI card – key figures on the dashboard
 	white-space: nowrap;
 }
 
+/* Range 3: 769–1279 px, six cards in two full rows */
+@media (min-width: 769px) and (max-width: 1279px) {
+	.kpi_list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
 /* Landscape phones */
 @media (orientation: landscape) and (max-height: 500px) {
 	.kpi_list {
@@ -62,7 +69,12 @@ KPI card – key figures on the dashboard
 /* Small landscape phones */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
 	.kpi_card {
-		padding: var(--space_4) var(--space_10);
+		padding: var(--space_4) var(--space_8);
+	}
+
+	.kpi_card__label,
+	.kpi_card__detail {
+		font-size: var(--font_size_11);
 	}
 
 	.kpi_card__value {

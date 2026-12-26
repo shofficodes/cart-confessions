@@ -15,3 +15,8 @@
 | 2026-12-26 | Refunds reduce the spending at the time of the order | A month shows what its purchases finally cost. Otherwise returns create negative months. |
 | 2026-12-26 | Digital orders count as spending and are shown separately | They cost money like all other orders. The separate figure keeps the total comparable with the order history. |
 | 2026-12-26 | Few but reliable keywords for categories | A missing category is visible, a wrong one is not. |
+| 2026-12-26 | Exact values in a text line below the chart instead of a floating tooltip | Works with mouse and touch, needs no inline styles and covers nothing. |
+| 2026-12-26 | Every chart has a text alternative, larger ones also a table | Screen readers and keyboard users get the same values. |
+| 2026-12-26 | Long charts scroll sideways and start with the most recent period | Ten years of weeks do not fit on a phone. |
+| 2026-12-26 | The dashboard opens directly after the import | The progress view has nothing more to show. "Back" leads to the start view. |
+| 2026-12-26 | Custom range, currency filter and balance line added to the design | The design only contains years. Several currencies must not be mixed, and the balance line shows how the total is calculated. |

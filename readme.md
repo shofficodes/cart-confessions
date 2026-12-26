@@ -3,7 +3,7 @@
 Turn your Amazon data export (ZIP) into clear spending insights and an Excel file.
 Runs 100% in your browser: no server, no tracking, no data ever leaves your device.
 
-> **Status: early development.** The app reads an Amazon export and calculates your net spending. Dashboard and export still show no data. This README is updated as the project progresses.
+> **Status: early development.** The app reads an Amazon export and shows your spending in a dashboard. The Excel and CSV export is not available yet. This README is updated as the project progresses.
 
 ---
 
@@ -18,17 +18,16 @@ This tool reads that export and turns it into a readable overview.
 - Responsive interface for phones (portrait and landscape), tablets, laptops and large monitors
 - Import of orders, digital orders and refunds from the Amazon ZIP file or from `Order History.csv`, with progress, cancellation and helpful error messages
 - Net spending with correct handling of cancellations and refunds ([how it is calculated](docs/data-model.md#spending))
-- Layout of the dashboard and the export form, still without data
+- Spending per week, month, quarter and year, with a year filter, a custom date range and a currency filter
+- Spending by category, based on Amazon's department field plus keyword matching where it is missing
+- Shopping times by hour and weekday, most frequent and most expensive items, largest orders
+- Every chart as text or table for screen readers
+- Layout of the export form, still without download
 
 ## Planned features
 
-- **Total spending** across your entire order history
-- **Spending per week, month, quarter and year**
-- **Spending by product category**, based on Amazon's department field plus keyword matching where it is missing
-- **Shopping times**: by hour of day and day of week
-- **Top items** and largest orders
-- **Interactive charts** with a year filter
 - **Excel export (.xlsx)** with the cleaned data and one sheet per analysis, plus a CSV export
+- **Offline use** after the first visit
 
 ## Privacy by design
 
@@ -46,7 +45,7 @@ A step-by-step guide on how to verify this yourself will be added before the fir
 
 - [x] **1. Foundation:** application structure, design, navigation
 - [x] **2. Import:** read the ZIP in the browser, parse and clean order data
-- [ ] **3. Insights:** calculations, analyses and charts
+- [x] **3. Insights:** calculations, analyses and charts
 - [ ] **4. Export:** Excel and CSV
 - [ ] **5. Release:** offline support, "verify it yourself" guide, hosting via GitHub Pages
 

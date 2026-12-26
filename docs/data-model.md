@@ -74,6 +74,17 @@ One record per row. An order with several products has several rows with the sam
 - **Currencies:** always separate. Nothing is converted.
 - **Time:** periods, weekdays and hours use the time zone of the browser. Weeks start on Monday.
 
+## Dashboard
+
+Dashboard and export use the same selection (`getSelection`): one currency and either all years, one calendar year or a custom range that includes both days.
+
+- **Comparison with the previous year:** the last year in the export is usually incomplete. It is compared with the same part of the previous year, up to the day of the last purchase.
+- **Averages per period:** only the time between the first and the last purchase counts, so months before the first order do not lower the average.
+- **View by years:** with a selected year, the chart shows all years and highlights the selected one.
+- **Running total:** always covers the complete order history in the selected currency.
+- **Rounding:** charts show whole amounts, key figures and tables show cents. Calculations never use rounded values.
+- **Negative periods:** the chart adds a mirrored lower half.
+
 ## Categories
 
 1. Amazon's department (`DEPARTMENT_CATEGORIES`)

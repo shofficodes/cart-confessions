@@ -35,6 +35,10 @@ Heatmap – orders by weekday and hour
 	border-radius: 0.1875rem;
 }
 
+.heatmap__cell:hover {
+	outline: var(--border_thick) solid var(--color_text);
+}
+
 .heatmap__cell--level_1 {
 	background-color: var(--color_heat_1);
 }

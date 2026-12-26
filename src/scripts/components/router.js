@@ -34,6 +34,14 @@ export function showRoute(route) {
 }
 
 /**
+ * Opens a route instead of the current one, so that "back" skips the current view.
+ * @param {string} route - Key of ROUTES.
+ */
+export function replaceRoute(route) {
+	window.location.replace(`#${route}`);
+}
+
+/**
  * Shows one view and hides the others.
  * @param {string} name - View name.
  */
@@ -108,7 +116,7 @@ function handleHashChange() {
 		return;
 	}
 	if (isBlocked(ROUTES[route].view)) {
-		window.location.replace(`#${DEFAULT_VIEW}`);
+		replaceRoute(DEFAULT_VIEW);
 		return;
 	}
 	openRoute(route);

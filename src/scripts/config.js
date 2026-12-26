@@ -110,13 +110,14 @@ export const IMPORT_ERRORS = {
 };
 
 export const INTERVALS = [
-	{ id: "months", label: "Monate", title: "Ausgaben pro Monat" },
-	{ id: "quarters", label: "Quartale", title: "Ausgaben pro Quartal" },
-	{ id: "weeks", label: "Wochen", title: "Ausgaben pro Woche" },
-	{ id: "years", label: "Jahre", title: "Ausgaben pro Jahr" },
+	{ id: "months", label: "Monate", unit: "Monat", title: "Ausgaben pro Monat" },
+	{ id: "quarters", label: "Quartale", unit: "Quartal", title: "Ausgaben pro Quartal" },
+	{ id: "weeks", label: "Wochen", unit: "Woche", title: "Ausgaben pro Woche" },
+	{ id: "years", label: "Jahre", unit: "Jahr", title: "Ausgaben pro Jahr" },
 ];
 
 export const ALL_YEARS = "all";
+export const CUSTOM_RANGE = "custom";
 
 export const EXPORT_FORMATS = [
 	{

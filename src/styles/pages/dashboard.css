@@ -40,6 +40,36 @@ Dashboard view – spending overview
 	gap: var(--space_10);
 }
 
+.dashboard_filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space_12) var(--space_16);
+	min-width: 0;
+}
+
+.dashboard_filter .chip_group {
+	max-width: calc(100% + 2 * var(--space_4));
+}
+
+.dashboard_filter__range {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space_12);
+	padding: 0;
+	border: 0;
+}
+
+.dashboard_filter__error {
+	flex: 1 0 100%;
+	font-size: var(--font_size_14);
+	color: var(--color_error);
+}
+
+.dashboard_filter__error:empty {
+	display: none;
+}
+
 .dashboard_grid,
 .dashboard_rankings {
 	display: grid;
@@ -115,11 +145,18 @@ Dashboard view – spending overview
 		font-size: var(--font_size_12);
 	}
 
-	.view--dashboard .chip_group {
+	.dashboard_filter {
+		flex-direction: column;
+		flex-wrap: nowrap;
 		grid-row: 3;
 		grid-column: 1;
-		align-content: flex-start;
-		margin: var(--space_6) 0 0 var(--space_14);
+		align-items: flex-start;
+		gap: var(--space_8);
+		margin: var(--space_6) 0 0 var(--space_18);
+	}
+
+	.dashboard_filter .chip_group {
+		flex-wrap: nowrap;
 	}
 
 	.view--dashboard .kpi_list {
@@ -181,12 +218,25 @@ Dashboard view – spending overview
 
 /* Small landscape phones: title, actions and one scrollable row of years */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+	.view--dashboard {
+		--head_width: 43%;
+	}
+
 	.dashboard_head__source {
 		display: none;
 	}
 
-	.view--dashboard .chip_group {
+	.dashboard_head__title {
+		font-size: var(--font_size_17);
+	}
+
+	.dashboard_head__actions {
 		flex-wrap: nowrap;
-		overflow-x: auto;
+		gap: var(--space_6);
+	}
+
+	.dashboard_head__actions .button {
+		padding-inline: var(--space_10);
+		font-size: var(--font_size_13);
 	}
 }

@@ -6,14 +6,18 @@ const LEVELS = [0, 1, 2, 3, 4];
 
 /**
  * Renders one weekday row.
- * @param {{day: string, levels: number[]}} row - Weekday with intensity levels from 0 to 4.
+ * @param {{day: string, cells: {level: number, detail: string}[]}} row - Weekday
+ * with intensity levels from 0 to 4 and a text for each cell.
  * @returns {string} HTML markup.
  */
-function renderRow({ day, levels }) {
-	const cells = levels
-		.map((level) => `<span class="heatmap__cell heatmap__cell--level_${Number(level)}"></span>`)
+function renderRow({ day, cells }) {
+	const spans = cells
+		.map(
+			({ level, detail }) =>
+				`<span class="heatmap__cell heatmap__cell--level_${Number(level)}" data-detail="${escapeHtml(detail)}"></span>`,
+		)
 		.join("");
-	return `<div class="heatmap__row"><span class="heatmap__day">${escapeHtml(day)}</span>${cells}</div>`;
+	return `<div class="heatmap__row"><span class="heatmap__day">${escapeHtml(day)}</span>${spans}</div>`;
 }
 
 /**
@@ -31,7 +35,7 @@ function renderHours(columnCount) {
 
 /**
  * Renders a heatmap of weekdays and hours.
- * @param {{day: string, levels: number[]}[]} rows - Seven weekday rows.
+ * @param {{day: string, cells: object[]}[]} rows - Seven weekday rows.
  * @param {string} modifier - Either "detailed" or "compact" (small screens).
  * @param {string} description - Text alternative.
  * @returns {string} HTML markup.
@@ -40,7 +44,7 @@ export function renderHeatmap(rows, modifier, description) {
 	return `
 		<div class="heatmap heatmap--${modifier}" role="img" aria-label="${escapeHtml(description)}">
 			${rows.map(renderRow).join("")}
-			${renderHours(rows[0].levels.length)}
+			${renderHours(rows[0].cells.length)}
 		</div>`;
 }
 
