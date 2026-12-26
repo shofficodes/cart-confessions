@@ -3,7 +3,7 @@
 Turn your Amazon data export (ZIP) into clear spending insights and an Excel file.
 Runs 100% in your browser: no server, no tracking, no data ever leaves your device.
 
-> **Status: early development.** The interface is in place, but the app cannot read an Amazon export yet. This README is updated as the project progresses.
+> **Status: early development.** The app reads orders and refunds from an Amazon export, but does not analyze them yet. This README is updated as the project progresses.
 
 ---
 
@@ -16,7 +16,7 @@ This tool reads that export and turns it into a readable overview.
 ## What works today
 
 - Responsive interface for phones (portrait and landscape), tablets, laptops and large monitors
-- File selection and drag-and-drop with a check of the file type
+- Import of orders and refunds from the Amazon ZIP file or from `Order History.csv`, with progress, cancellation and helpful error messages
 - Layout of the dashboard and the export form, still without data
 
 ## Planned features
@@ -45,7 +45,7 @@ A step-by-step guide on how to verify this yourself will be added before the fir
 ## Roadmap
 
 - [x] **1. Foundation:** application structure, design, navigation
-- [ ] **2. Import:** read the ZIP in the browser, parse and clean order data
+- [x] **2. Import:** read the ZIP in the browser, parse and clean order data
 - [ ] **3. Insights:** calculations, analyses and charts
 - [ ] **4. Export:** Excel and CSV
 - [ ] **5. Release:** offline support, "verify it yourself" guide, hosting via GitHub Pages
@@ -54,7 +54,7 @@ A step-by-step guide on how to verify this yourself will be added before the fir
 
 1. Go to Amazon's "Request Your Data" page (Account > Privacy / Data requests).
 2. Request your data. Amazon will email you a download link, which can take a few days.
-3. Download the ZIP file. Later, you will simply drop this file into the app.
+3. Download the ZIP file. Drop this file into the app. You do not have to unpack it.
 
 ## Local development
 
@@ -66,17 +66,28 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Then open <http://127.0.0.1:8000/>.
 
+The tests need Node.js 22 or newer and use invented data only:
+
+```sh
+node --test "src/tests/*.test.js"
+```
+
+## Browser support
+
+The import needs Chrome or Edge 103, Firefox 113, Safari 16.4 or newer.
+
 ## Project structure
 
 ```
 index.html        the application, all views
 assets/           fonts, icons, favicon
-docs/             changelog, decisions, asset licenses
+docs/             changelog, decisions, data model, asset licenses
 src/scripts/      main.js, components, data, templates, utils
+src/tests/        automated tests with synthetic data
 src/styles/       main.css, base, layout, components, pages, utilities
 ```
 
-See the [changelog](docs/CHANGELOG.md), the [technical decisions](docs/decisions.md) and the [asset licenses](docs/asset-licenses.md).
+See the [changelog](docs/CHANGELOG.md), the [technical decisions](docs/decisions.md), the [data model](docs/data-model.md) and the [asset licenses](docs/asset-licenses.md).
 
 ## Deviations from the Rivusbuild conventions
 

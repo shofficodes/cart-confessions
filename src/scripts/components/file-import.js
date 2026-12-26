@@ -1,12 +1,41 @@
 import { IMPORT_ERRORS } from "../config.js";
+import { importFile } from "../data/import-file.js";
 import { deleteSession, updateSession } from "../data/session.js";
 import { isAcceptedFileName } from "../utils/file-type.js";
 import { showImportError } from "./error-view.js";
-import { initProcessView } from "./process-view.js";
+import { initProcessView, showImportSummary, updateProgress } from "./process-view.js";
 import { showRoute } from "./router.js";
 
 const FILE_INPUT = document.querySelector(".js_file_input");
 const DROP_ZONE = document.querySelector(".js_drop_zone");
+const CANCEL = document.querySelector(".js_process_cancel");
+
+let importController = new AbortController();
+
+/** Stops a running import and drops all imported data. */
+function deleteImport() {
+	importController.abort();
+	importController = new AbortController();
+	deleteSession();
+}
+
+/**
+ * Reads the file and shows the result or an error message. Aborted imports end silently.
+ * @param {File} file - File with an accepted extension.
+ * @param {AbortSignal} signal - Stops the import.
+ */
+async function loadExport(file, signal) {
+	try {
+		const result = await importFile(file, { signal, onProgress: updateProgress });
+		updateSession({ orders: result.orders, refunds: result.refunds });
+		showImportSummary(result);
+	} catch (error) {
+		if (!signal.aborted) {
+			deleteSession();
+			showImportError(IMPORT_ERRORS[error.code] ?? IMPORT_ERRORS.unreadable, file.name);
+		}
+	}
+}
 
 /**
  * Starts a new session with the chosen file.
@@ -16,7 +45,7 @@ function loadFile(file) {
 	if (!file) {
 		return;
 	}
-	deleteSession();
+	deleteImport();
 	if (!isAcceptedFileName(file.name)) {
 		showImportError(IMPORT_ERRORS.wrongType, file.name);
 		return;
@@ -24,6 +53,7 @@ function loadFile(file) {
 	updateSession({ fileName: file.name });
 	initProcessView(file.name);
 	showRoute("process");
+	loadExport(file, importController.signal);
 }
 
 /** Reads the file input and clears it, so the same file can be chosen again. */
@@ -54,9 +84,10 @@ function handleDrop(event) {
 	}
 }
 
-/** Connects file input and drag-and-drop. */
+/** Connects file input, drag-and-drop and the cancel link. */
 export function initFileImport() {
 	FILE_INPUT.addEventListener("change", handleFileChange);
+	CANCEL.addEventListener("click", deleteImport);
 	window.addEventListener("dragover", handleDragOver);
 	window.addEventListener("drop", handleDrop);
 }

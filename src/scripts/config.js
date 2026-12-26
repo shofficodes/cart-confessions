@@ -33,6 +33,80 @@ export const IMPORT_ERRORS = {
 			"Excel-Dateien (.xlsx) aus einer früheren Auswertung lassen sich nicht einlesen.",
 		],
 	},
+	emptyFile: {
+		title: "Diese Datei ist leer",
+		text: "hat keinen Inhalt. Das kannst du versuchen:",
+		reasons: [
+			"Lade die Datei noch einmal über den Link in der E-Mail von Amazon herunter.",
+			"Warte, bis der Download vollständig abgeschlossen ist.",
+		],
+	},
+	damagedZip: {
+		title: "Diese ZIP-Datei ist beschädigt",
+		text: "lässt sich nicht vollständig öffnen. Das kannst du versuchen:",
+		reasons: [
+			"Lade die Datei noch einmal herunter. Oft wurde der Download unterbrochen.",
+			"Nimm die Originaldatei von Amazon, nicht eine selbst neu gepackte.",
+		],
+	},
+	unsupportedZip: {
+		title: "Diese ZIP-Datei lässt sich nicht entpacken",
+		text: "verwendet ein Packverfahren, das der Browser nicht beherrscht. Das hilft:",
+		reasons: [
+			"Nimm die Originaldatei von Amazon, nicht eine selbst neu gepackte.",
+			"Oder entpacke sie selbst und wähle die Bestellhistorie als CSV-Datei.",
+		],
+	},
+	encryptedZip: {
+		title: "Diese ZIP-Datei ist mit einem Passwort geschützt",
+		text: "kann nur ohne Passwort gelesen werden. Das hilft:",
+		reasons: [
+			"Nimm die Originaldatei von Amazon. Sie hat kein Passwort.",
+			"Oder entpacke sie selbst und wähle die Bestellhistorie als CSV-Datei.",
+		],
+	},
+	damagedCsv: {
+		title: "Diese Bestellhistorie ist unvollständig",
+		text: "endet mitten in einem Eintrag. Das kannst du versuchen:",
+		reasons: [
+			"Nimm die Originaldatei von Amazon und nicht eine bearbeitete Fassung.",
+			"Lade den Export noch einmal herunter.",
+		],
+	},
+	noOrders: {
+		title: "Keine Bestellhistorie gefunden",
+		text: "enthält keine Bestellungen, die sich auswerten lassen. Mögliche Gründe:",
+		reasons: [
+			"Bei der Anfrage wurde nur ein Teil deiner Daten ausgewählt. Du brauchst „Deine Bestellungen“ oder alle Daten.",
+			"Amazon hat mehrere ZIP-Dateien geschickt und die Bestellungen stehen in einer anderen.",
+			"Du hast eine andere CSV-Datei gewählt. Die richtige heißt meist „Order History.csv“.",
+		],
+	},
+	emptyHistory: {
+		title: "Keine lesbaren Bestellungen",
+		text: "enthält eine Bestellhistorie, aber keine vollständige Bestellung. Mögliche Gründe:",
+		reasons: [
+			"In diesem Amazon-Konto wurde noch nichts bestellt.",
+			"Die Datei wurde verändert, zum Beispiel in einem Tabellenprogramm.",
+		],
+	},
+	tooLarge: {
+		title: "Diese Datei ist zu groß",
+		text: "überschreitet die Grenze, die deinen Browser vor Überlastung schützt. Das hilft:",
+		reasons: [
+			"Nimm die Originaldatei von Amazon.",
+			"Oder entpacke sie selbst und wähle nur die Bestellhistorie als CSV-Datei.",
+		],
+	},
+	unreadable: {
+		title: "Diese Datei ließ sich nicht lesen",
+		text: "konnte nicht verarbeitet werden. Das kannst du versuchen:",
+		reasons: [
+			"Prüfe, ob die Datei noch am selben Ort liegt und vollständig heruntergeladen ist.",
+			"Aktualisiere deinen Browser. Nötig sind Chrome oder Edge 103, Firefox 113, Safari 16.4 oder neuer.",
+			"Entpacke die ZIP-Datei selbst und wähle die Bestellhistorie als CSV-Datei.",
+		],
+	},
 };
 
 export const INTERVALS = [
