@@ -1,4 +1,4 @@
-import { ALL_YEARS, CUSTOM_RANGE, INTERVALS } from "../config.js";
+import { ALL_YEARS, CUSTOM_RANGE, INTERVALS, NO_MATCH_TEXT, RANGE_ERROR } from "../config.js";
 import { getDashboard } from "../data/build-dashboard.js";
 import { getDateFields } from "../data/select-purchases.js";
 import { getSession, updateSession } from "../data/session.js";
@@ -21,8 +21,6 @@ const VIEW = document.getElementById("view-dashboard");
 const DATE_INPUTS = [...VIEW.querySelectorAll(".js_range_filter input")];
 const EMPTY_TEXT = "Noch keine Daten geladen.";
 const EMPTY_SOURCE = "Noch keine Datei ausgewertet. Wähle zuerst deinen Amazon-Export aus.";
-const NO_MATCH_TEXT = "Keine Bestellungen in diesem Zeitraum.";
-const RANGE_ERROR = "Das erste Datum liegt nach dem zweiten. Bitte tausche die beiden Tage.";
 const PANELS = ["trend", "categories", "times", "weekdays"];
 const RANKING_NOTES = {
 	frequent: "Kein Artikel wurde mehrfach gekauft.",

@@ -21,7 +21,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Filters for year, custom date range and currency
 - Exact values below the charts and as tables
 - Automated tests with synthetic data
-- Export form with live summary (the download itself is not available yet)
+- Excel export with overview, orders, refunds, periods, categories, shopping times and rankings
+- CSV export with semicolons and decimal commas for German spreadsheets
+- Protection against formulas in imported texts
+- Export form with period, currency, sheets and live summary
 - Support dialog, switched off until a payment link exists
 - Self-hosted fonts and icons
 - Content Security Policy that blocks all outgoing connections

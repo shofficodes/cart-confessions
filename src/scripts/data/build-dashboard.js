@@ -1,3 +1,4 @@
+import { UNNAMED_PRODUCT } from "../config.js";
 import { formatDay } from "../utils/format-date.js";
 import { formatMoney } from "../utils/format-money.js";
 import { formatCount } from "../utils/format-number.js";
@@ -13,8 +14,6 @@ import { getBalance, getFigures } from "./build-figures.js";
 import { getRankings } from "./calculate-spending.js";
 import { getSelection } from "./select-purchases.js";
 
-const UNNAMED = "Ohne Bezeichnung";
-
 /**
  * Creates a ranking entry.
  * @param {string} name - Product name, sometimes empty.
@@ -23,7 +22,7 @@ const UNNAMED = "Ohne Bezeichnung";
  * @returns {{name: string, value: string, detail: string}} Entry.
  */
 function getEntry(name, value, detail) {
-	return { name: name || UNNAMED, value, detail };
+	return { name: name || UNNAMED_PRODUCT, value, detail };
 }
 
 /**

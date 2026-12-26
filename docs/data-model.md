@@ -85,6 +85,28 @@ Dashboard and export use the same selection (`getSelection`): one currency and e
 - **Rounding:** charts show whole amounts, key figures and tables show cents. Calculations never use rounded values.
 - **Negative periods:** the chart adds a mirrored lower half.
 
+## Export
+
+The export uses `getSelection` like the dashboard. The form starts with the period and currency of the dashboard. All sheets add up to the same net spending.
+
+| Sheet | Content |
+|---|---|
+| Übersicht | Period, calculation of the net spending, key figures, rules |
+| Bestellungen | One row per item that was not cancelled. The column "Gesamt" is order value − refund |
+| Erstattungen und Stornos | Cancelled and refunded items with the deducted amount |
+| Monate, Quartale, Wochen | Spending and orders per period, including periods without orders |
+| Jahre | Spending, orders, average and change |
+| Kategorien | Spending, share, number of items and the part with an estimated category |
+| Wochentage, Einkaufszeiten | Spending and orders per weekday, orders per hour and weekday |
+| Top-Listen | Up to 20 most frequent items, most expensive items and largest orders |
+
+- **Unit price:** order value divided by quantity, rounded to cents.
+- **Change of a year:** always compares the same days. For the last year and for a custom range that cuts a year, the previous year is cut in the same way.
+- **CSV:** the rows of the sheet "Bestellungen" plus the currency. UTF-8 with byte order mark, semicolons, decimal commas, dates as DD.MM.YYYY.
+- **Excel:** amounts, dates and shares are real numbers with a format. Dates are local days without time.
+- **Formulas:** the export contains none. Imported texts that start with `=`, `+`, `-`, `@`, a tab or a line break stay text: Excel cells get the attribute "quote prefix", CSV cells start with an apostrophe. Numbers are not changed, so negative amounts stay numbers.
+- **Not exported:** addresses, payment details, email addresses and the name of the imported file.
+
 ## Categories
 
 1. Amazon's department (`DEPARTMENT_CATEGORIES`)
@@ -101,3 +123,5 @@ To extend the rules, edit `src/scripts/data/category-rules.js`. In the examined 
 | Unpacked size of the relevant files | 256 MiB |
 | Compression ratio of files above 1 MiB | 200:1 |
 | ZIP directory | 32 MiB |
+| Rows per Excel sheet | 1,048,576 |
+| Characters per Excel cell | 32,767, longer texts are cut |

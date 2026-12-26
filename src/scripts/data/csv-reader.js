@@ -1,30 +1,14 @@
 import { CsvParser, getDelimiter } from "../utils/csv-parser.js";
 import { ImportError } from "../utils/import-error.js";
+import { getPauseHandler } from "../utils/pause.js";
 
 const ENCODINGS = ["utf-8", "windows-1252"];
 const HEADER_ENCODING = "windows-1252";
 const BYTE_ORDER_MARK = /^ï»¿/;
 const MAX_HEADER_LENGTH = 65536;
-const MAX_BLOCKING_MS = 24;
 
 /** Signals that the file is not encoded as assumed. */
 class EncodingError extends Error {}
-
-/**
- * Creates a function that lets the browser handle clicks and repaint from time to time.
- * @returns {() => Promise<void>} Pauses if the last pause is too long ago.
- */
-function getPauseHandler() {
-	let pausedAt = performance.now();
-	return async () => {
-		if (performance.now() - pausedAt > MAX_BLOCKING_MS) {
-			await new Promise((resolve) => {
-				setTimeout(resolve);
-			});
-			pausedAt = performance.now();
-		}
-	};
-}
 
 /**
  * Reads the next part. Browsers report damaged compressed data as TypeError.

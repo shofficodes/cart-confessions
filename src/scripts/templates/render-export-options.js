@@ -22,16 +22,17 @@ export function renderFormatOptions(formats, selectedId) {
 }
 
 /**
- * Renders the range pills.
- * @param {{id: string, label: string}[]} ranges - Selectable ranges.
- * @param {string} selectedId - Selected range.
+ * Renders radio buttons as pills.
+ * @param {string} name - Name of the form field.
+ * @param {{id: string, label: string}[]} choices - Available choices.
+ * @param {string} selectedId - Selected choice.
  * @returns {string} HTML labels with radio inputs.
  */
-export function renderRangeOptions(ranges, selectedId) {
-	return ranges
+export function renderRadioPills(name, choices, selectedId) {
+	return choices
 		.map(({ id, label }) => {
 			const checked = id === selectedId ? " checked" : "";
-			return `<label class="option_pill"><input class="option_pill__input" name="range" type="radio" value="${escapeHtml(id)}"${checked}>${escapeHtml(label)}</label>`;
+			return `<label class="option_pill"><input class="option_pill__input" name="${name}" type="radio" value="${escapeHtml(id)}"${checked}>${escapeHtml(label)}</label>`;
 		})
 		.join("");
 }
@@ -56,12 +57,12 @@ export function renderSheetOptions(sheets) {
 
 /**
  * Renders the column preview with placeholder cells.
- * @param {string[]} columns - Column names.
+ * @param {{title: string}[]} columns - Columns.
  * @returns {string} HTML table.
  */
 export function renderColumnPreview(columns) {
 	const headings = columns
-		.map((name) => `<th class="column_preview__heading" scope="col">${escapeHtml(name)}</th>`)
+		.map(({ title }) => `<th class="column_preview__heading" scope="col">${escapeHtml(title)}</th>`)
 		.join("");
 	const cells = '<td class="column_preview__cell"></td>'.repeat(columns.length);
 	const rows = `<tr class="column_preview__row">${cells}</tr>`.repeat(PREVIEW_ROWS);

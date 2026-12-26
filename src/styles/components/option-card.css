@@ -45,6 +45,15 @@ Option groups – format, range and sheets of the export
 	color: var(--color_text_soft);
 }
 
+.option_group__error {
+	font-size: var(--font_size_14);
+	color: var(--color_error);
+}
+
+.option_group__error:empty {
+	display: none;
+}
+
 .option_card {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);

@@ -2,8 +2,8 @@ import { ALL_YEARS } from "../config.js";
 import { formatMonth } from "../utils/format-date.js";
 import { formatMoney } from "../utils/format-money.js";
 import { formatCount, formatDecimal, formatPercent } from "../utils/format-number.js";
-import { getYearRange } from "../utils/periods.js";
-import { getFilteredPurchases, getPeriods, getTotals } from "./calculate-spending.js";
+import { getPeriods, getTotals } from "./calculate-spending.js";
+import { getYearChange } from "./compare-years.js";
 import { getRangeName } from "./select-purchases.js";
 
 const SHORT_MONTH_LENGTH = 3;
@@ -13,37 +13,15 @@ const SHORT_MONTH_LENGTH = 3;
  */
 
 /**
- * Returns the time to compare a year with. The last year in the export is usually incomplete, so
- * the previous year ends on the same day.
- * @param {number} year - Selected year.
- * @param {number} lastPurchase - Time of the last purchase in the export.
- * @returns {{from: number, to: number, isPartial: boolean}} Range in the previous year.
- */
-function getPreviousRange(year, lastPurchase) {
-	const last = new Date(lastPurchase);
-	const previous = getYearRange(year - 1);
-	if (last.getFullYear() !== year) {
-		return { ...previous, isPartial: false };
-	}
-	const nextDay = new Date(year - 1, last.getMonth(), last.getDate() + 1).getTime();
-	return { from: previous.from, to: nextDay - 1, isPartial: true };
-}
-
-/**
  * Compares a year with the previous one.
  * @param {Selection} selection - Purchases of one year.
- * @param {number} net - Net spending of the year.
  * @returns {string} Text such as "+17,6 % zum Vorjahr".
  */
-function getComparison({ all, filter }, net) {
-	const year = Number(filter.period);
-	const { isPartial, ...range } = getPreviousRange(year, all.at(-1).orderedAt);
-	const previous = getFilteredPurchases(all, { currency: filter.currency, ...range });
-	const previousNet = getTotals(previous).net;
-	if (previousNet <= 0) {
+function getComparison(selection) {
+	const { change, isPartial } = getYearChange(selection, Number(selection.filter.period));
+	if (change === null) {
 		return "Kein Vergleich zum Vorjahr";
 	}
-	const change = net / previousNet - 1;
 	const sign = change > 0 ? "+" : "";
 	return `${sign}${formatPercent(change)} zum ${isPartial ? "Vorjahreszeitraum" : "Vorjahr"}`;
 }
@@ -51,16 +29,15 @@ function getComparison({ all, filter }, net) {
 /**
  * Describes the net spending.
  * @param {Selection} selection - Selected purchases.
- * @param {number} net - Net spending.
  * @returns {{label: string, detail: string}} Texts of the first key figure.
  */
-function getSpendingTexts(selection, net) {
+function getSpendingTexts(selection) {
 	const { all, filter } = selection;
 	if (filter.period === ALL_YEARS) {
 		return { label: "Ausgaben gesamt", detail: `seit ${formatMonth(all[0].orderedAt)}` };
 	}
 	return /^\d+$/.test(filter.period)
-		? { label: `Ausgaben ${filter.period}`, detail: getComparison(selection, net) }
+		? { label: `Ausgaben ${filter.period}`, detail: getComparison(selection) }
 		: { label: "Ausgaben im Zeitraum", detail: getRangeName(selection) || "ohne Grenzen" };
 }
 
@@ -121,7 +98,7 @@ export function getFigures(selection) {
 	const format = (cents) => formatMoney(cents, filter.currency);
 	const months = getPeriods(items, "months", covered);
 	return [
-		{ value: format(net), ...getSpendingTexts(selection, net) },
+		{ value: format(net), ...getSpendingTexts(selection) },
 		...getOrderFigures(items, months.length, format),
 		getHighestMonth(months, selection),
 	];

@@ -3,7 +3,7 @@
 Turn your Amazon data export (ZIP) into clear spending insights and an Excel file.
 Runs 100% in your browser: no server, no tracking, no data ever leaves your device.
 
-> **Status: early development.** The app reads an Amazon export and shows your spending in a dashboard. The Excel and CSV export is not available yet. This README is updated as the project progresses.
+> **Status: early development.** The app reads an Amazon export, shows your spending in a dashboard and exports it as Excel or CSV file. This README is updated as the project progresses.
 
 ---
 
@@ -22,11 +22,12 @@ This tool reads that export and turns it into a readable overview.
 - Spending by category, based on Amazon's department field plus keyword matching where it is missing
 - Shopping times by hour and weekday, most frequent and most expensive items, largest orders
 - Every chart as text or table for screen readers
-- Layout of the export form, still without download
+- **Excel export (.xlsx)** with an overview, all orders, refunds and one sheet per analysis ([contents](docs/data-model.md#export))
+- **CSV export** of all orders that opens directly in German versions of Excel
+- Both exports use the same filters and totals as the dashboard and contain no addresses, payment details or email addresses
 
 ## Planned features
 
-- **Excel export (.xlsx)** with the cleaned data and one sheet per analysis, plus a CSV export
 - **Offline use** after the first visit
 
 ## Privacy by design
@@ -46,7 +47,7 @@ A step-by-step guide on how to verify this yourself will be added before the fir
 - [x] **1. Foundation:** application structure, design, navigation
 - [x] **2. Import:** read the ZIP in the browser, parse and clean order data
 - [x] **3. Insights:** calculations, analyses and charts
-- [ ] **4. Export:** Excel and CSV
+- [x] **4. Export:** Excel and CSV
 - [ ] **5. Release:** offline support, "verify it yourself" guide, hosting via GitHub Pages
 
 ## How to get your Amazon data
@@ -73,7 +74,7 @@ node --test "src/tests/*.test.js"
 
 ## Browser support
 
-The import needs Chrome or Edge 103, Firefox 113, Safari 16.4 or newer.
+Import and export need Chrome or Edge 103, Firefox 113, Safari 16.4 or newer.
 
 ## Project structure
 

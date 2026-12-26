@@ -20,3 +20,8 @@
 | 2026-12-26 | Long charts scroll sideways and start with the most recent period | Ten years of weeks do not fit on a phone. |
 | 2026-12-26 | The dashboard opens directly after the import | The progress view has nothing more to show. "Back" leads to the start view. |
 | 2026-12-26 | Custom range, currency filter and balance line added to the design | The design only contains years. Several currencies must not be mixed, and the balance line shows how the total is calculated. |
+| 2026-12-26 | Own writer for Excel files instead of ExcelJS or SheetJS | An `.xlsx` file is a ZIP archive with XML files, and browsers compress natively (`CompressionStream`, same minimum versions as the import). The export needs few features. The usual libraries weigh several hundred kilobytes, and the free edition of SheetJS writes no cell styles. |
+| 2026-12-26 | Fixed values instead of formulas in the workbook | The totals match the dashboard in every program, and the file works without a security warning. |
+| 2026-12-26 | Columns "Bestellwert" and "Erstattet" added to the order sheet | The design contains only the total. With both columns every row shows how its total is calculated. |
+| 2026-12-26 | Cancelled items only on their own sheet | They cost nothing. The order sheet adds up to the spending without a filter. |
+| 2026-12-26 | Sheets "Übersicht" and "Wochentage" and a currency choice added to the design | The overview explains the totals. Several currencies must not be mixed. |

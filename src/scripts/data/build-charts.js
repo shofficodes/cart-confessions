@@ -8,7 +8,15 @@ import { getCategories, getOrderTimes, getPeriods, getWeekdays } from "./calcula
 import { getRangeName } from "./select-purchases.js";
 
 const DAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const DAY_NAMES = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+export const DAY_NAMES = [
+	"Montag",
+	"Dienstag",
+	"Mittwoch",
+	"Donnerstag",
+	"Freitag",
+	"Samstag",
+	"Sonntag",
+];
 const WEEKDAY_HEADROOM = 0.78;
 const CATEGORY_LIMIT = 7;
 const HOURS_PER_BLOCK = 3;

@@ -251,9 +251,11 @@
 					<legend class="option_group__title">2 · Zeitraum</legend>
 					<div class="option_group__pills js_export_ranges"></div>
 					<div class="option_group__dates js_export_dates" hidden>
-						<label class="date_field">Von<input class="date_field__input" name="date-from" type="date"></label>
-						<label class="date_field">Bis<input class="date_field__input" name="date-to" type="date"></label>
+						<label class="date_field">Von<input class="date_field__input" name="from" type="date" aria-describedby="export-range-error"></label>
+						<label class="date_field">Bis<input class="date_field__input" name="to" type="date" aria-describedby="export-range-error"></label>
 					</div>
+					<p class="option_group__error js_export_range_error" id="export-range-error" role="alert"></p>
+					<div class="option_group__pills js_export_currencies" role="group" aria-label="Währung" hidden></div>
 				</fieldset>
 				<fieldset class="card option_group option_group--sheets" data-pane="Blätter">
 					<legend class="option_group__title">3 · Tabellenblätter</legend>
@@ -261,7 +263,7 @@
 					<p class="option_group__hint js_export_csv_hint" hidden>Eine CSV-Datei hat nur ein Blatt: alle Bestellungen inklusive Erstattungen. Für die Auswertungen nach Monaten, Wochen und Jahren wähle Excel.</p>
 				</fieldset>
 				<section class="card column_preview" aria-labelledby="preview-title" data-pane="Download">
-					<h2 class="column_preview__title" id="preview-title">Spalten im Blatt „Bestellungen“</h2>
+					<h2 class="column_preview__title js_export_preview_title" id="preview-title">Spalten im Blatt „Bestellungen“</h2>
 					<div class="column_preview__scroller js_export_columns" role="region" aria-label="Spaltenliste, seitlich scrollbar" tabindex="0"></div>
 					<p class="column_preview__note">Beträge als Zahl mit zwei Nachkommastellen, Datum im Format TT.MM.JJJJ, damit Excel direkt rechnen kann.</p>
 				</section>

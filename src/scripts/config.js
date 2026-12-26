@@ -119,6 +119,10 @@ export const INTERVALS = [
 export const ALL_YEARS = "all";
 export const CUSTOM_RANGE = "custom";
 
+export const UNNAMED_PRODUCT = "Ohne Bezeichnung";
+export const NO_MATCH_TEXT = "Keine Bestellungen in diesem Zeitraum.";
+export const RANGE_ERROR = "Das erste Datum liegt nach dem zweiten. Bitte tausche die beiden Tage.";
+
 export const EXPORT_FORMATS = [
 	{
 		id: "xlsx",
@@ -136,9 +140,15 @@ export const EXPORT_FORMATS = [
 
 export const EXPORT_SHEETS = [
 	{
+		id: "overview",
+		title: "Übersicht",
+		text: "Summen, Rechenweg und Hinweise",
+		isLocked: true,
+	},
+	{
 		id: "orders",
 		title: "Bestellungen",
-		text: "Jede Bestellung einzeln, bereinigt",
+		text: "Jeder Artikel einzeln, ohne Stornos",
 		isLocked: true,
 	},
 	{
@@ -151,19 +161,13 @@ export const EXPORT_SHEETS = [
 	{ id: "weeks", title: "Wochen", text: "Summe und Anzahl je Kalenderwoche" },
 	{ id: "years", title: "Jahre", text: "Summe, Anzahl, Veränderung zum Vorjahr" },
 	{ id: "categories", title: "Kategorien", text: "Ausgaben je Kategorie und Anteil" },
+	{ id: "weekdays", title: "Wochentage", text: "Summe, Anzahl, Durchschnitt je Wochentag" },
 	{ id: "times", title: "Einkaufszeiten", text: "Bestellungen nach Wochentag und Uhrzeit" },
-	{ id: "rankings", title: "Top-Listen", text: "Häufigste und teuerste Artikel" },
-];
-
-export const EXPORT_COLUMNS = [
-	"Datum",
-	"Bestellnummer",
-	"Artikel",
-	"Kategorie",
-	"Menge",
-	"Einzelpreis",
-	"Gesamt",
-	"Status",
+	{
+		id: "rankings",
+		title: "Top-Listen",
+		text: "Häufigste und teuerste Artikel, größte Bestellungen",
+	},
 ];
 
 export const EXPORT_FILE_PREFIX = "amazon-ausgaben";

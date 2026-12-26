@@ -189,15 +189,16 @@ function getProducts(purchases) {
 /**
  * Finds frequent products, expensive products and large orders.
  * @param {Purchase[]} purchases - Filtered purchases.
+ * @param {number} [length] - Maximum number of entries per ranking.
  * @returns {{frequent: object[], expensive: object[], largest: object[]}} Rankings.
  */
-export function getRankings(purchases) {
+export function getRankings(purchases, length = RANKING_LENGTH) {
 	const products = getProducts(purchases);
 	const getTop = (records, field, minimum) =>
 		records
 			.filter((record) => record[field] > minimum)
 			.sort((a, b) => b[field] - a[field])
-			.slice(0, RANKING_LENGTH);
+			.slice(0, length);
 	return {
 		frequent: getTop(products, "quantity", 1),
 		expensive: getTop(products, "highestPrice", 0),
