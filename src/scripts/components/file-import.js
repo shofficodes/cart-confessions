@@ -120,11 +120,19 @@ export function isImporting() {
 	return fileName !== "" && purchases.length === 0;
 }
 
+/**
+ * Checks whether imported data is loaded. It is gone after a reload.
+ * @returns {boolean} True with at least one purchase.
+ */
+export function hasPurchases() {
+	return getSession().purchases.length > 0;
+}
+
 /** Offers the way back to the dashboard while data is loaded. */
 export function updateStartView() {
 	START_STATUS.textContent = startMessage;
 	startMessage = "";
-	DASHBOARD_LINK.hidden = getSession().purchases.length === 0;
+	DASHBOARD_LINK.hidden = !hasPurchases();
 }
 
 /** Removes all imported data from memory and page and returns to the start view. */

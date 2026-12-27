@@ -5,6 +5,7 @@ import { clearImportError, hasImportError } from "./components/error-view.js";
 import { initExportView, updateExportView } from "./components/export-view.js";
 import {
 	handleFileChange,
+	hasPurchases,
 	initFileImport,
 	isImporting,
 	updateStartView,
@@ -18,6 +19,13 @@ const VIEW_UPDATES = {
 	start: updateStartView,
 	dashboard: updateDashboard,
 	export: updateExportView,
+};
+
+const ROUTE_GUARDS = {
+	dashboard: hasPurchases,
+	export: hasPurchases,
+	process: isImporting,
+	error: hasImportError,
 };
 
 const SESSION_CLEANERS = [
@@ -34,8 +42,7 @@ function init() {
 	initFileImport();
 	initDashboard();
 	initExportView();
-	setRouteGuard("process", isImporting);
-	setRouteGuard("error", hasImportError);
+	Object.entries(ROUTE_GUARDS).forEach(([view, canOpen]) => setRouteGuard(view, canOpen));
 	initScrollFocus();
 	handleViewChange(updateScrollFocus);
 	handleViewChange((view) => VIEW_UPDATES[view]?.());

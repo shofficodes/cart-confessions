@@ -37,4 +37,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Headings of the export form sat on the card border in WebKit
 - Header wrapped and overflowed between 481 and 680 px
 - A file chosen before the scripts had loaded was ignored
+- Reloading the dashboard or the export led to an empty view instead of the start view
 - Scrollbar covered the year filter on phones in landscape orientation
