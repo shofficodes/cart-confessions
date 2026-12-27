@@ -33,3 +33,4 @@
 | 2026-12-26 | "Trinkgeld" instead of "Spende" | Stripe requires a specific charitable purpose for donations and a provided good or service for tips. The app offers a service. |
 | 2026-12-27 | Name "Cart Confessions" instead of "Amazon Data Converter" | "Amazon" is a trademark and should not be part of the project name or the address. The texts still name Amazon where they describe which export the app reads. |
 | 2026-12-27 | Tips between 3 € and 100 € | Fees take a large share of smaller amounts. The upper limit keeps typing errors and disputes small. |
+| 2026-12-27 | GitHub Pages publishes the branch directly, with an empty `.nojekyll` file | The app has no build step. The file tells GitHub to deliver all files unchanged. |

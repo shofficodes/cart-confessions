@@ -38,7 +38,7 @@ test("the code contains no way to send or store data", () => {
 });
 
 test("the page loads nothing from other servers", () => {
-	const sources = [...PAGE.matchAll(/<(?!a\s)[^>]*\s(?:src|href)="([^"]*)"/g)];
+	const sources = [...PAGE.matchAll(/<(?!a\s|link rel="canonical")[^>]*\s(?:src|href)="([^"]*)"/g)];
 	assert.ok(sources.length > 5);
 	sources.forEach(([, url]) => assert.match(url, /^\.\//));
 	assert.doesNotMatch(STYLES, /url\(["']?(?:https?:|\/\/)/);

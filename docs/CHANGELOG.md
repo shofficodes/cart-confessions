@@ -3,7 +3,7 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-27
 
 ### Added
 
@@ -30,6 +30,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Button that deletes all imported data from memory and page
 - Guide for checking that the data stays on the device, and documented limits
 - Content Security Policy that blocks scripts from opening network connections
+- Preview image for links in social media and icon for the home screen
 
 ### Fixed
 
