@@ -3,15 +3,17 @@ Option groups – format, range and sheets of the export
 ========================================= */
 
 .option_group {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space_12);
 	padding: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.option_group > * + * {
+	clear: both;
+	margin-top: var(--space_12);
 }
 
 .option_group__title {
 	float: left;
-	margin-bottom: var(--space_4);
+	margin-bottom: var(--space_16);
 	font-family: var(--font_family_heading);
 	font-size: var(--font_size_19);
 	font-weight: 700;
@@ -146,13 +148,16 @@ Option groups – format, range and sheets of the export
 /* Landscape phones */
 @media (orientation: landscape) and (max-height: 500px) {
 	.option_group {
-		gap: var(--space_8);
 		padding: var(--space_12) var(--space_14);
 		border-radius: var(--radius_14);
 	}
 
+	.option_group > * + * {
+		margin-top: var(--space_8);
+	}
+
 	.option_group__title {
-		margin-bottom: 0;
+		margin-bottom: var(--space_8);
 		font-size: var(--font_size_17);
 	}
 

@@ -32,6 +32,7 @@ Chip group – year filter on the dashboard
 	.chip_group {
 		flex-wrap: wrap;
 		gap: var(--space_6);
+		scrollbar-width: none;
 	}
 
 	.chip_group__chip {

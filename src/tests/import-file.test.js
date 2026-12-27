@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { loadPurchases } from "../scripts/data/build-purchases.js";
+import { getTotals } from "../scripts/data/calculate-spending.js";
 import { importFile } from "../scripts/data/import-file.js";
 import {
 	createCsv,
@@ -207,4 +209,33 @@ test("refuses ZIP bombs", async () => {
 	await assertError(createExport({ "a.csv": content }), "tooLarge");
 	const hugeSize = createZip([{ name: "a.csv", content: ORDERS, size: 300 * MEBIBYTE }]);
 	await assertError(createFile(hugeSize, "a.zip"), "tooLarge");
+});
+
+/**
+ * Imports a file and calculates its purchases like the app does.
+ * @param {File} file - File to import.
+ * @returns {Promise<object[]>} Purchases.
+ */
+async function loadAll(file) {
+	return loadPurchases(await load(file), new AbortController().signal);
+}
+
+test("orders paid with a voucher count with their full value", async () => {
+	const rows = [
+		{ "Payment Method Type": "Visa" },
+		{ "Order ID": "000-0000000-0000002", "Payment Method Type": "Gift Certificate/Card" },
+		{ "Order ID": "000-0000000-0000003", "Payment Method Type": "Gift Certificate/Card and Visa" },
+	];
+	const purchases = await loadAll(createFile(createOrderCsv(rows), "a.csv"));
+	assert.equal(getTotals(purchases).net, 3 * 1190);
+});
+
+test("importing the same file again gives the same result", async () => {
+	const file = createExport({
+		[ORDER_FILE]: createOrderCsv([{}, { "Order ID": "000-0000000-0000002" }]),
+		[REFUND_FILE]: createRefundCsv([{ "Refund Amount": "5" }]),
+	});
+	const first = await loadAll(file);
+	assert.equal(getTotals(first).net, 1190 + 690);
+	assert.deepEqual(await loadAll(file), first);
 });

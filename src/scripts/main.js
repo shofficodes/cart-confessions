@@ -3,7 +3,12 @@ import { clearDashboard, initDashboard, updateDashboard } from "./components/das
 import { clearDownloads } from "./components/download.js";
 import { clearImportError, hasImportError } from "./components/error-view.js";
 import { initExportView, updateExportView } from "./components/export-view.js";
-import { initFileImport, isImporting, updateStartView } from "./components/file-import.js";
+import {
+	handleFileChange,
+	initFileImport,
+	isImporting,
+	updateStartView,
+} from "./components/file-import.js";
 import { clearProcessView } from "./components/process-view.js";
 import { handleViewChange, initRouter, setRouteGuard } from "./components/router.js";
 import { initScrollFocus, updateScrollFocus } from "./components/scroll-focus.js";
@@ -36,6 +41,7 @@ function init() {
 	handleViewChange((view) => VIEW_UPDATES[view]?.());
 	SESSION_CLEANERS.forEach(handleSessionEnd);
 	initRouter();
+	handleFileChange();
 }
 
 init();

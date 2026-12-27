@@ -72,15 +72,32 @@ Site header – top bar, side rail on landscape phones
 	display: none;
 }
 
-/* Range 1: 0–480 px */
-@media (max-width: 480px) {
-	.site_header__nav,
+/* Extra step in range 2: name, navigation and long button text need 680 px */
+@media (max-width: 680px) {
 	.coffee_button__text {
 		display: none;
 	}
 
 	.coffee_button__text--short {
 		display: inline;
+	}
+}
+
+/* Extra step in range 2: name, navigation and short button text need 560 px */
+@media (max-width: 560px) {
+	.site_header__nav {
+		display: none;
+	}
+
+	.coffee_button {
+		margin-left: 0;
+	}
+}
+
+/* Smallest phones: the name stays on one line */
+@media (max-width: 343px) {
+	.coffee_button {
+		padding: 0 var(--space_12);
 	}
 }
 

@@ -30,3 +30,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Button that deletes all imported data from memory and page
 - Guide for checking that the data stays on the device, and documented limits
 - Content Security Policy that blocks scripts from opening network connections
+
+### Fixed
+
+- Headings of the export form sat on the card border in WebKit
+- Header wrapped and overflowed between 481 and 680 px
+- A file chosen before the scripts had loaded was ignored
+- Scrollbar covered the year filter on phones in landscape orientation

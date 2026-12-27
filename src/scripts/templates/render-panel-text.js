@@ -16,7 +16,7 @@ export function renderEmptyPanel(text) {
  */
 export function renderDetailText(text) {
 	const summary = escapeHtml(text);
-	return `<p class="panel__text panel__text--detail js_detail_text" data-summary="${summary}">${summary}</p>`;
+	return `<p class="panel__text js_detail_text" data-summary="${summary}">${summary}</p>`;
 }
 
 /**

@@ -79,6 +79,8 @@ node --test "src/tests/*.test.js"
 
 Import and export need Chrome or Edge 103, Firefox 113, Safari 16.4 or newer.
 
+Tested with Chromium 159, Firefox 162 and WebKitGTK 2.52 on Linux. WebKitGTK uses the same engine as Safari but does not replace a test on Apple devices.
+
 ## Project structure
 
 ```
@@ -95,7 +97,7 @@ See the [changelog](docs/CHANGELOG.md), the [technical decisions](docs/decisions
 ## Deviations from the Rivusbuild conventions
 
 - **One HTML file with hash routes** instead of pages in `src/statics/`: imported data lives in memory only, and loading another page would delete it.
-- **Additional media queries** for phones in landscape orientation (`max-height: 500px`, compact step at 720 px wide) and component steps at 360, 920 and 960 px: required by the design.
+- **Additional media queries** for phones in landscape orientation (`max-height: 500px`, compact step at 720 px wide) and component steps at 343, 360, 560, 680, 920 and 960 px: required by the design.
 - **README in English only:** specified for this project.
 
 ## Tech

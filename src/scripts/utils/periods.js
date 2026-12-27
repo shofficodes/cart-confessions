@@ -34,16 +34,6 @@ export function getWeekday(date) {
 }
 
 /**
- * Returns the start of the period a moment belongs to, in the time zone of the browser.
- * @param {"weeks"|"months"|"quarters"|"years"} interval - Kind of period.
- * @param {number} time - Milliseconds since 1970.
- * @returns {number} Start in milliseconds since 1970.
- */
-export function getPeriodStart(interval, time) {
-	return PERIODS[interval].getStart(new Date(time)).getTime();
-}
-
-/**
  * Lists all periods between two moments, including those without purchases.
  * @param {"weeks"|"months"|"quarters"|"years"} interval - Kind of period.
  * @param {number} from - First moment.

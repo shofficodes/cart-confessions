@@ -142,7 +142,7 @@ export const EXPORT_FORMATS = [
 	{
 		id: "csv",
 		title: "CSV (.csv)",
-		text: "Nur die Bestellungen in einer Datei, z. B. für Numbers oder Google Sheets.",
+		text: "Nur die Bestellungen in einer Datei, z.\u00a0B. für Numbers oder Google Sheets.",
 		action: "CSV-Datei herunterladen",
 	},
 ];

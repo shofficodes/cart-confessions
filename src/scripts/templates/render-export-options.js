@@ -83,7 +83,7 @@ export function renderExportSummary(entries) {
 	return entries
 		.map(
 			({ term, value }) =>
-				`<dt class="export_summary__term">${escapeHtml(term)}</dt><dd class="export_summary__value">${escapeHtml(value)}</dd>`,
+				`<dt class="export_summary__term">${escapeHtml(term)}</dt><dd class="export_summary__value">${escapeHtml(value).replaceAll("-", "-<wbr>")}</dd>`,
 		)
 		.join("");
 }

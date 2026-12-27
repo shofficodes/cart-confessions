@@ -15,7 +15,7 @@ const CURRENCY = "EUR";
 const [MIN_TEXT, MAX_TEXT] = [SUPPORT_LIMITS.min, SUPPORT_LIMITS.max].map((cents) =>
 	formatRoundMoney(cents, CURRENCY),
 );
-const AMOUNT_ERROR = `Bitte gib einen Betrag von ${MIN_TEXT} bis ${MAX_TEXT} ein, z. B. 7,50.`;
+const AMOUNT_ERROR = `Bitte gib einen Betrag von ${MIN_TEXT} bis ${MAX_TEXT} ein, z.\u00a0B. 7,50.`;
 
 /**
  * Updates the link to the payment page. Without a valid amount there is no address to open.

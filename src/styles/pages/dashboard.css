@@ -152,7 +152,8 @@ Dashboard view – spending overview
 		grid-column: 1;
 		align-items: flex-start;
 		gap: var(--space_8);
-		margin: var(--space_6) 0 0 var(--space_18);
+		margin: var(--space_2) 0 calc(-1 * var(--space_4)) var(--space_14);
+		padding: var(--space_4);
 	}
 
 	.dashboard_filter .chip_group {

@@ -80,8 +80,11 @@ function loadFile(file) {
 	loadExport(file, importController.signal);
 }
 
-/** Reads the file input and clears it, so the same file can be chosen again. */
-function handleFileChange() {
+/**
+ * Reads the file input and clears it, so the same file can be chosen again. Also called at the
+ * start, because a file can be chosen while the scripts are still loading.
+ */
+export function handleFileChange() {
 	const [file] = FILE_INPUT.files;
 	FILE_INPUT.value = "";
 	loadFile(file);
