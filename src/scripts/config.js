@@ -1,4 +1,13 @@
-export const APP_NAME = "Amazon Data Converter";
+export const APP_NAME = "Cart Confessions";
+
+/**
+ * Public Stripe Payment Link such as "https://buy.stripe.com/…" on which customers choose what to
+ * pay in euros. Payments are switched off while it is empty.
+ */
+export const SUPPORT_LINK = "https://buy.stripe.com/4gM3cve2AgpX0y1bcRfEk00";
+
+/** Smallest and largest amount in cents. The Payment Link needs the same limits. */
+export const SUPPORT_LIMITS = { min: 300, max: 10000 };
 
 export const DEFAULT_VIEW = "start";
 

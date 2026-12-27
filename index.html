@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<title>Amazon Data Converter | Amazon-Ausgaben auswerten</title>
+	<title>Cart Confessions | Amazon-Ausgaben auswerten</title>
 	<meta name="description" content="Amazon-Datenexport kostenlos im Browser auswerten: Ausgaben nach Monaten, Wochen und Jahren ansehen. Ohne Login, ohne Upload, ohne Tracking.">
 	<meta name="referrer" content="no-referrer">
 	<link rel="icon" href="./assets/favicon/favicon.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
 	<a class="skip_link" href="#main">Zum Inhalt springen</a>
 
 	<header class="site_header">
-		<a class="site_header__brand" href="#start" aria-label="Amazon Data Converter, Startseite">
+		<a class="site_header__brand" href="#start" aria-label="Cart Confessions, Startseite">
 			<svg class="site_header__logo" width="32" height="32" aria-hidden="true"><use href="./assets/icons/sprite.svg#logo"></use></svg>
-			<span class="site_header__name">Amazon Data Converter</span>
+			<span class="site_header__name">Cart Confessions</span>
 		</a>
 		<nav class="site_header__nav" aria-label="Hauptnavigation">
 			<a class="site_header__link" href="#guide">
@@ -320,8 +320,9 @@
 				<p class="privacy_section__text">Eine Sicherheitsregel im Quellcode (Content Security Policy) weist deinen Browser an, Hintergrundverbindungen und fremde Skripte zu blockieren. Nicht verhindern kann sie, dass Browser-Erweiterungen mitlesen, denen du Zugriff auf Webseiten gegeben hast. Im Zweifel nutze ein privates Fenster ohne Erweiterungen.</p>
 			</section>
 			<section class="privacy_section js_scroll_pane" aria-labelledby="support-title" data-pane="Impressum">
-				<h2 class="privacy_section__title" id="support-title">Spenden</h2>
-				<p class="privacy_section__text">Spenden über „Spend me a Coffee“ sind noch nicht eingerichtet. Es werden keine Zahlungsdaten verarbeitet und keine Daten an Zahlungsanbieter übertragen.</p>
+				<h2 class="privacy_section__title" id="support-title">Freiwillige Unterstützung</h2>
+				<p class="privacy_section__text js_support_off">Das Bezahlen über „Spend me a Coffee“ ist noch nicht eingerichtet. Es werden keine Zahlungsdaten verarbeitet und keine Daten an Zahlungsanbieter übertragen.</p>
+				<p class="privacy_section__text js_support_on" hidden>„Spend me a Coffee“ führt zu einer Zahlungsseite von Stripe. Erst wenn du dort hinklickst, verbindet sich dein Browser mit Stripe. Diese Seite übergibt nur den Betrag und die Sprache. Deine Zahlungsdaten verarbeitet Stripe, siehe <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener noreferrer">Datenschutz bei Stripe</a>.</p>
 			</section>
 			<section class="card privacy_section privacy_section--imprint js_scroll_pane" id="imprint" aria-labelledby="imprint-title">
 				<h2 class="privacy_section__title" id="imprint-title">Impressum</h2>
@@ -352,31 +353,26 @@
 				<h2 class="coffee_dialog__title" id="coffee-title">Spend me a Coffee</h2>
 				<button class="coffee_dialog__close js_coffee_close" type="button" aria-label="Dialog schließen"><svg width="22" height="22" aria-hidden="true"><use href="./assets/icons/sprite.svg#close"></use></svg></button>
 			</div>
-			<p class="coffee_dialog__text">Die App ist kostenlos, ohne Werbung und ohne Tracking. Wenn sie dir geholfen hat, freue ich mich über eine kleine Spende.</p>
-			<p class="coffee_dialog__notice js_coffee_notice">Spenden sind noch nicht eingerichtet. Du kannst hier im Moment nichts bezahlen.</p>
-			<div class="coffee_dialog__columns">
-				<fieldset class="coffee_dialog__group js_coffee_amounts" disabled>
+			<p class="coffee_dialog__text">Die App ist kostenlos, ohne Werbung und ohne Tracking. Wenn sie dir geholfen hat, freue ich mich über ein kleines Trinkgeld.</p>
+			<p class="coffee_dialog__notice js_support_off">Das Bezahlen ist noch nicht eingerichtet. Du kannst hier im Moment nichts bezahlen.</p>
+			<div class="coffee_dialog__columns js_support_on" hidden>
+				<fieldset class="coffee_dialog__group js_coffee_amounts">
 					<legend class="coffee_dialog__label">Betrag wählen</legend>
 					<div class="coffee_dialog__presets">
-						<button class="amount_button" type="button">3 €</button>
-						<button class="amount_button" type="button">5 €</button>
-						<button class="amount_button" type="button">10 €</button>
-						<button class="amount_button" type="button">20 €</button>
+						<button class="amount_button" type="button" value="300" aria-pressed="false">3 €</button>
+						<button class="amount_button" type="button" value="690" aria-pressed="true">6,90 €</button>
+						<button class="amount_button" type="button" value="1000" aria-pressed="false">10 €</button>
+						<button class="amount_button" type="button" value="2000" aria-pressed="false">20 €</button>
 					</div>
 					<label class="amount_field">Eigener Betrag
-						<span class="amount_field__control"><input class="amount_field__input" name="amount" type="text" placeholder="z. B. 7,50" inputmode="decimal"><span class="amount_field__currency">€</span></span>
+						<span class="amount_field__control"><input class="amount_field__input js_coffee_custom" name="amount" type="text" placeholder="z. B. 7,50" inputmode="decimal" autocomplete="off" aria-describedby="amount-error"><span class="amount_field__currency">€</span></span>
 					</label>
+					<p class="amount_error js_coffee_error" id="amount-error" role="alert"></p>
 				</fieldset>
-				<fieldset class="coffee_dialog__group js_coffee_methods" disabled>
-					<legend class="coffee_dialog__label">Bezahlen mit</legend>
-					<div class="coffee_dialog__methods">
-						<button class="payment_button payment_button--dark" type="button">Apple Pay</button>
-						<button class="payment_button payment_button--dark" type="button">Google Pay</button>
-						<button class="payment_button payment_button--paypal" type="button">PayPal</button>
-						<button class="payment_button" type="button"><svg width="20" height="20" aria-hidden="true"><use href="./assets/icons/sprite.svg#card"></use></svg>Karte</button>
-					</div>
-					<p class="coffee_dialog__hint">Deine Amazon-Daten werden bei einer Spende nicht übertragen.</p>
-				</fieldset>
+				<div class="coffee_dialog__group">
+					<a class="button button--support button--large coffee_dialog__link js_coffee_link" target="_blank" rel="noopener noreferrer"><span class="js_coffee_label"></span><span class="u_visually_hidden"> (öffnet einen neuen Tab)</span></a>
+					<p class="coffee_dialog__hint">Die Zahlungsseite von Stripe öffnet sich in einem neuen Tab. Dort wählst du die Zahlungsart. Übertragen wird nur der Betrag, nie deine Amazon-Daten.</p>
+				</div>
 			</div>
 		</div>
 	</dialog>

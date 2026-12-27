@@ -23,6 +23,10 @@ Imported data never goes into the address, the browser history, cookies, browser
 
    The command prints nothing.
 
+## Voluntary support
+
+"Spend me a Coffee" is a normal link to a payment page of Stripe. There is no Stripe script or frame, and no connection before the click. The address contains the chosen amount and the language, nothing else. `noreferrer` keeps the address of this website from being sent. An empty `SUPPORT_LINK` in `src/scripts/config.js` switches payments off.
+
 ## Content Security Policy
 
 | Directive | Value | Effect |

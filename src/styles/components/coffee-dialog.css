@@ -96,16 +96,20 @@ Coffee dialog – voluntary support
 
 .coffee_dialog__presets {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(4, minmax(min-content, 1fr));
 	gap: var(--space_8);
 	margin-bottom: var(--space_10);
 }
 
-.coffee_dialog__methods {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--space_8);
+.coffee_dialog__link {
+	width: 100%;
 	margin-bottom: var(--space_10);
+}
+
+.coffee_dialog__link:not([href]) {
+	color: var(--color_text_soft);
+	background-color: var(--color_border);
+	cursor: default;
 }
 
 .coffee_dialog__hint {
@@ -113,42 +117,31 @@ Coffee dialog – voluntary support
 	color: var(--color_text_muted);
 }
 
-.amount_button,
-.payment_button {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--space_8);
-	min-height: 3.25rem;
-	font-weight: 600;
-	background-color: var(--color_surface);
-	border: var(--border_thin) solid var(--color_border_control);
-	border-radius: var(--radius_12);
-}
-
 .amount_button {
+	min-height: 3.25rem;
+	padding: 0 var(--space_4);
 	font-family: var(--font_family_heading);
 	font-size: var(--font_size_17);
 	font-weight: 700;
-	border-width: var(--border_thick);
+	white-space: nowrap;
+	background-color: var(--color_surface);
+	border: var(--border_thick) solid var(--color_border_control);
+	border-radius: var(--radius_12);
+	cursor: pointer;
 }
 
-.payment_button--dark {
-	color: var(--color_text_inverse);
-	background-color: var(--color_payment_dark);
-	border-color: var(--color_payment_dark);
+.amount_button[aria-pressed="true"] {
+	background-color: var(--color_selected_surface);
+	border-color: var(--color_action);
 }
 
-.payment_button--paypal {
-	background-color: var(--color_payment_paypal);
-	border-color: var(--color_payment_paypal);
+.amount_error {
+	font-size: var(--font_size_14);
+	color: var(--color_error);
 }
 
-.amount_button:disabled,
-.payment_button:disabled {
-	color: var(--color_text_muted);
-	background-color: var(--color_surface_track);
-	border-color: var(--color_border);
+.amount_error:not(:empty) {
+	margin-top: var(--space_8);
 }
 
 .amount_field {
@@ -221,5 +214,9 @@ Coffee dialog – voluntary support
 	.coffee_dialog__content {
 		gap: var(--space_10);
 		padding: var(--space_16) var(--space_24);
+	}
+
+	.coffee_dialog__group {
+		flex-basis: 14rem;
 	}
 }

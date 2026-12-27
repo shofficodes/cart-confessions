@@ -30,8 +30,6 @@ Numeric suffixes state the size in px at 16 px root size
 	--palette_gray_100: #eef1f5;
 	--palette_gray_50: #f3f5f7;
 	--palette_white: #ffffff;
-	--palette_black: #000000;
-	--palette_paypal: #ffc439;
 
 	/* Text and surfaces */
 	--color_text: var(--palette_ink_900);
@@ -62,8 +60,6 @@ Numeric suffixes state the size in px at 16 px root size
 	--color_support: var(--palette_amber_500);
 	--color_support_surface: var(--palette_amber_100);
 	--color_support_icon: var(--palette_amber_800);
-	--color_payment_dark: var(--palette_black);
-	--color_payment_paypal: var(--palette_paypal);
 	--color_success: var(--palette_green_700);
 	--color_success_text: var(--palette_green_800);
 	--color_success_surface: var(--palette_green_50);

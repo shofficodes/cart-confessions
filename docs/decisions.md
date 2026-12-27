@@ -28,3 +28,8 @@
 | 2026-12-26 | No service worker | The loaded page already works offline. A service worker would only add offline reloads, but also a cache that can deliver outdated versions. |
 | 2026-12-26 | Data is deleted without a confirmation | Nothing is lost: the original file is still on the device and can be chosen again. |
 | 2026-12-26 | Results per list are cached (`getCached`) | Key figures, charts and rankings need the same orders. Reusing them made filter changes about three times faster with 100,000 items. The cache ends with its list. |
+| 2026-12-26 | Voluntary support through a Stripe Payment Link | It needs no backend, no key and no script. The app only contains a normal link, so the Content Security Policy stays unchanged. |
+| 2026-12-26 | One button to Stripe instead of the four payment buttons of the design | A Payment Link shows the payment methods on its own page. Buttons for a certain method would promise something the link cannot do. |
+| 2026-12-26 | "Trinkgeld" instead of "Spende" | Stripe requires a specific charitable purpose for donations and a provided good or service for tips. The app offers a service. |
+| 2026-12-27 | Name "Cart Confessions" instead of "Amazon Data Converter" | "Amazon" is a trademark and should not be part of the project name or the address. The texts still name Amazon where they describe which export the app reads. |
+| 2026-12-27 | Tips between 3 € and 100 € | Fees take a large share of smaller amounts. The upper limit keeps typing errors and disputes small. |

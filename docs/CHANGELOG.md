@@ -25,7 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - CSV export with semicolons and decimal commas for German spreadsheets
 - Protection against formulas in imported texts
 - Export form with period, currency, sheets and live summary
-- Support dialog, switched off until a payment link exists
+- Support dialog with suggested and custom amounts that opens a Stripe Payment Link
 - Self-hosted fonts and icons
 - Button that deletes all imported data from memory and page
 - Guide for checking that the data stays on the device, and documented limits

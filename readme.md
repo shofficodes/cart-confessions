@@ -1,4 +1,4 @@
-# Amazon Data Converter
+# Cart Confessions
 
 Turn your Amazon data export (ZIP) into clear spending insights and an Excel file.
 Runs 100% in your browser: no server, no tracking, no data ever leaves your device.
@@ -28,6 +28,10 @@ This tool reads that export and turns it into a readable overview.
 - One click deletes all imported data
 - Tested with up to 500,000 synthetic items ([measurements](docs/security.md#measured-performance))
 - Both exports use the same filters and totals as the dashboard and contain no addresses, payment details or email addresses
+
+## Voluntary support
+
+The app is free. "Spend me a Coffee" opens a public Stripe Payment Link for a voluntary tip in a new tab. The link and its limits are set in [`src/scripts/config.js`](src/scripts/config.js): `SUPPORT_LIMITS` must match the limits of the Payment Link, and an empty `SUPPORT_LINK` switches payments off. Never put API keys in this repository.
 
 ## Privacy by design
 
