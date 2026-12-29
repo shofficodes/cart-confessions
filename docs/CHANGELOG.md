@@ -20,7 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dashboard with key figures, trend, categories, shopping times, weekdays, running total and rankings
 - More entries for categories and rankings directly on the dashboard
 - Overview of each order with its items, cancellations and refunds
-- Lists of all orders and all items with search, sorting and filters for time, amount, category, status and currency
+- Lists of all orders and all items with search, sorting and filters for time, amount, category and currency
 - Table of the most expensive months
 - Filters for year, custom date range and currency
 - Exact values below the charts and as tables

@@ -109,8 +109,8 @@ The export uses `getSelection` like the dashboard. The form starts with the peri
 
 ## Lists of orders and items
 
-- A row is an order or one item of the export. The status "Alle ohne Stornos" shows the same number of orders and items as the key figures of the dashboard.
-- **Amount:** net value after refunds. Cancelled items show their original value.
+- A row is an order or one item of the export. Cancelled items are not listed, so both lists contain the same number of orders and items as the key figures of the dashboard.
+- **Amount:** net value after refunds.
 - **Search:** all words have to occur in the product names or categories of the row. Words with at least 7 characters are also compared with the order ID.
 - Refunds without a matching order are not listed. They only reduce the spending of the dashboard, so the sums can differ.
 

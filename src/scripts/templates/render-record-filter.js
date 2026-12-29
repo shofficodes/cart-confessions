@@ -1,4 +1,4 @@
-import { ALL_YEARS, CUSTOM_RANGE, RECORD_SORTS, RECORD_STATES } from "../config.js";
+import { ALL_YEARS, CUSTOM_RANGE, RECORD_SORTS } from "../config.js";
 import { escapeHtml } from "../utils/escape-html.js";
 
 /**
@@ -80,7 +80,6 @@ function renderDetails(choices, filter) {
 		renderPeriod(choices.years, filter),
 		renderAmounts(),
 		renderLists(choices, filter.currency),
-		renderSelect({ name: "status", label: "Status" }, RECORD_STATES),
 	].join("");
 }
 

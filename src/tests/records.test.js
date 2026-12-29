@@ -14,7 +14,7 @@ import { createRandomRecords } from "./helpers/create-records.js";
 
 const FILTER = {
 	...{ query: "", period: "all", from: "", to: "", currency: "EUR" },
-	...{ min: -Infinity, max: Infinity, category: "", status: "bought", sort: "newest" },
+	...{ min: -Infinity, max: Infinity, category: "", sort: "newest" },
 };
 
 /**
@@ -69,9 +69,6 @@ function find(kind, changes) {
 test("lists orders and items without cancellations", () => {
 	assert.deepEqual(find("orders", {}), ["Kabel", "Roter Kessel + 1 weitere"]);
 	assert.deepEqual(find("items", { sort: "highest" }), ["Roter Kessel", "Blaue Tasse", "Kabel"]);
-	assert.deepEqual(find("orders", { status: "cancelled" }), ["Topf"]);
-	assert.deepEqual(find("orders", { status: "refunded" }), ["Kabel"]);
-	assert.deepEqual(find("items", { status: "digital" }), []);
 });
 
 test("searches names, categories and order IDs in any order", () => {

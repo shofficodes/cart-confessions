@@ -13,7 +13,6 @@ import { getFilterRange } from "./select-purchases.js";
  * @property {number} min - Smallest value in cents.
  * @property {number} max - Largest value in cents.
  * @property {string} category - Category name, empty for all.
- * @property {string} status - Key of STATUS_CHECKS.
  * @property {string} sort - Key of COMPARE.
  */
 
@@ -26,14 +25,6 @@ import { getFilterRange } from "./select-purchases.js";
 /** Shorter words like "100" would match many order IDs by chance. */
 const MIN_ID_LENGTH = 7;
 
-/** Decide which records a status contains. */
-const STATUS_CHECKS = {
-	bought: () => true,
-	refunded: ({ refunded }) => refunded > 0,
-	cancelled: () => true,
-	digital: ({ isDigital }) => isDigital,
-};
-
 const COMPARE = {
 	newest: (a, b) => b.orderedAt - a.orderedAt,
 	oldest: (a, b) => a.orderedAt - b.orderedAt,
@@ -41,17 +32,23 @@ const COMPARE = {
 	lowest: (a, b) => a.value - b.value,
 };
 
-/** Return all records of a list. Refunds without an order are not part of it. */
+/**
+ * Decides whether a purchase is part of the lists.
+ * @param {object} purchase - Purchase.
+ * @returns {boolean} False for cancelled items and refunds without an order.
+ */
+function isListed({ isCancelled, isRefundOnly }) {
+	return !isCancelled && !isRefundOnly;
+}
+
 const RECORD_GETTERS = {
 	orders: getCached((purchases) => {
-		const items = purchases.filter(({ isRefundOnly }) => !isRefundOnly);
+		const items = purchases.filter(isListed);
 		const groups = getGroups(items, ({ orderId, currency }) => `${orderId} ${currency}`);
 		return [...groups.values()].map((group) => ({ orderedAt: group[0].orderedAt, items: group }));
 	}),
 	items: getCached((purchases) =>
-		purchases
-			.filter(({ isRefundOnly }) => !isRefundOnly)
-			.map((item) => ({ orderedAt: item.orderedAt, items: [item] })),
+		purchases.filter(isListed).map((item) => ({ orderedAt: item.orderedAt, items: [item] })),
 	),
 };
 
@@ -95,19 +92,16 @@ function getMatch(items, words) {
 }
 
 /**
- * Reduces a record to the items with the chosen status and calculates its value.
+ * Applies category and search to a record and calculates its value.
  * @param {PurchaseRecord} record - Order or item.
- * @param {RecordFilter & {words: string[]}} filter - Filter with separated search words.
+ * @param {string} category - Category name, empty for all.
+ * @param {string[]} words - Search words in lower case.
  * @returns {object|null} Record with "value" and "match", null if it does not fit.
  */
-function getMatchingRecord({ orderedAt, items }, { status, category, words }) {
-	const isCancelled = status === "cancelled";
-	const parts = items.filter((item) => item.isCancelled === isCancelled);
-	const hasStatus = parts.some(STATUS_CHECKS[status]);
-	const hasCategory = category === "" || parts.some((item) => item.category === category);
-	const match = hasStatus && hasCategory ? getMatch(parts, words) : null;
-	const value = getSum(parts, isCancelled ? "ordered" : "net");
-	return match && { orderedAt, items: parts, match, value };
+function getMatchingRecord({ orderedAt, items }, category, words) {
+	const hasCategory = category === "" || items.some((item) => item.category === category);
+	const match = hasCategory ? getMatch(items, words) : null;
+	return match && { orderedAt, items, match, value: getSum(items, "net") };
 }
 
 /**
@@ -119,12 +113,12 @@ function getMatchingRecord({ orderedAt, items }, { status, category, words }) {
  */
 export function findRecords(purchases, kind, filter) {
 	const { from, to } = getFilterRange(filter);
-	const { currency, min, max, sort } = filter;
-	const search = { ...filter, words: getWords(filter.query) };
+	const { currency, min, max, category, sort } = filter;
+	const words = getWords(filter.query);
 	return RECORD_GETTERS[kind](purchases)
 		.filter(({ orderedAt }) => orderedAt >= from && orderedAt <= to)
 		.filter(({ items }) => items[0].currency === currency)
-		.map((record) => getMatchingRecord(record, search))
+		.map((record) => getMatchingRecord(record, category, words))
 		.filter((record) => record && record.value >= min && record.value <= max)
 		.sort(COMPARE[sort]);
 }
@@ -135,6 +129,6 @@ export function findRecords(purchases, kind, filter) {
  * @returns {string[]} Names in alphabetical order.
  */
 export function getCategoryNames(purchases) {
-	const names = purchases.filter(({ isRefundOnly }) => !isRefundOnly).map((item) => item.category);
+	const names = purchases.filter(isListed).map((item) => item.category);
 	return [...new Set(names)].sort((a, b) => a.localeCompare(b, "de"));
 }

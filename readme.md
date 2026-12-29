@@ -30,7 +30,7 @@ This tool reads that export and turns it into a readable overview.
 - Spending per week, month, quarter and year, with a year filter, a custom date range and a currency filter
 - Spending by category, based on Amazon's department field plus keyword matching where it is missing
 - Shopping times by hour and weekday, most frequent and most expensive items, largest orders, with more entries on request and the items of each order
-- Lists of all orders and items with search, sorting and filters for time, amount, category and status, and a ranking of the most expensive months
+- Lists of all orders and items with search, sorting and filters for time, amount and category, and a ranking of the most expensive months
 - Every chart as text or table for screen readers
 - **Excel export (.xlsx)** with an overview, all orders, refunds and one sheet per analysis ([contents](docs/data-model.md#export))
 - **CSV export** of all orders with semicolons and decimal commas, as German spreadsheet programs expect

@@ -145,13 +145,6 @@ export const RECORD_SORTS = [
 	{ id: "lowest", label: "Niedrigster Betrag" },
 ];
 
-export const RECORD_STATES = [
-	{ id: "bought", label: "Alle ohne Stornos" },
-	{ id: "refunded", label: "Mit Erstattung" },
-	{ id: "cancelled", label: "Storniert" },
-	{ id: "digital", label: "Digital" },
-];
-
 export const EXPORT_FORMATS = [
 	{
 		id: "xlsx",

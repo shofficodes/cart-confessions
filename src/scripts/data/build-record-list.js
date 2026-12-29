@@ -9,13 +9,11 @@ import { findRecords } from "./find-records.js";
 /** Describe the content of a record. */
 const NOTE_GETTERS = {
 	orders: (items) => {
-		const { currency, isCancelled } = items[0];
 		const count = getSum(items, "quantity");
 		const refunded = getSum(items, "refunded");
 		return [
 			count > 0 && formatCount(count, "Artikel", "Artikel"),
-			isCancelled && "storniert",
-			refunded > 0 && `${formatMoney(refunded, currency)} erstattet`,
+			refunded > 0 && `${formatMoney(refunded, items[0].currency)} erstattet`,
 		];
 	},
 	items: ([item]) => getItemNotes(item),
