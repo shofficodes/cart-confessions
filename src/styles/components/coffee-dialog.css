@@ -2,37 +2,6 @@
 Coffee dialog – voluntary support
 ========================================= */
 
-.coffee_dialog {
-	width: calc(100% - 2 * var(--space_24));
-	max-width: 32.5rem;
-	max-height: calc(100dvh - 2 * var(--space_24));
-	margin: auto;
-	padding: 0;
-	overflow-y: auto;
-	color: var(--color_text);
-	background-color: var(--color_surface);
-	border: 0;
-	border-radius: var(--radius_20);
-	box-shadow: var(--shadow_dialog);
-}
-
-.coffee_dialog::backdrop {
-	background-color: var(--color_overlay);
-}
-
-.coffee_dialog__content {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space_16);
-	padding: 1.75rem;
-}
-
-.coffee_dialog__head {
-	display: flex;
-	align-items: center;
-	gap: var(--space_12);
-}
-
 .coffee_dialog__icon {
 	display: flex;
 	flex: 0 0 var(--size_touch);
@@ -42,32 +11,6 @@ Coffee dialog – voluntary support
 	color: var(--color_support_icon);
 	background-color: var(--color_support_surface);
 	border-radius: var(--radius_12);
-}
-
-.coffee_dialog__title {
-	font-size: var(--font_size_24);
-}
-
-.coffee_dialog__close {
-	display: flex;
-	flex: 0 0 var(--size_touch);
-	align-items: center;
-	justify-content: center;
-	height: var(--size_touch);
-	margin-left: auto;
-	color: var(--color_text_soft);
-	background-color: transparent;
-	border: 0;
-	border-radius: var(--radius_10);
-}
-
-.coffee_dialog__close:hover {
-	background-color: var(--color_background);
-}
-
-.coffee_dialog__text {
-	font-size: var(--font_size_15);
-	color: var(--color_text_soft);
 }
 
 .coffee_dialog__notice {
@@ -179,43 +122,8 @@ Coffee dialog – voluntary support
 	color: var(--color_text_muted);
 }
 
-/* Range 1: 0–480 px, shown as bottom sheet */
-@media (max-width: 480px) {
-	.coffee_dialog {
-		width: 100%;
-		max-width: none;
-		margin-bottom: 0;
-		border-radius: var(--radius_20) var(--radius_20) 0 0;
-	}
-
-	.coffee_dialog__content {
-		padding: var(--space_20) var(--space_16) var(--space_24);
-	}
-
-	.coffee_dialog__content::before {
-		content: "";
-		align-self: center;
-		width: 2.5rem;
-		height: 0.3125rem;
-		margin-top: calc(-1 * var(--space_8));
-		background-color: var(--color_border_control);
-		border-radius: var(--radius_full);
-	}
-}
-
 /* Landscape phones */
 @media (orientation: landscape) and (max-height: 500px) {
-	.coffee_dialog {
-		width: calc(100% - 2 * var(--space_12));
-		max-width: 50rem;
-		max-height: calc(100dvh - 2 * var(--space_12));
-	}
-
-	.coffee_dialog__content {
-		gap: var(--space_10);
-		padding: var(--space_16) var(--space_24);
-	}
-
 	.coffee_dialog__group {
 		flex-basis: 14rem;
 	}

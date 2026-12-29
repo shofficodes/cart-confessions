@@ -1,0 +1,98 @@
+/* =========================================
+Dialog – window above the page, bottom sheet on phones
+========================================= */
+
+.dialog {
+	width: calc(100% - 2 * var(--space_24));
+	max-width: 32.5rem;
+	max-height: calc(100dvh - 2 * var(--space_24));
+	margin: auto;
+	padding: 0;
+	overflow-y: auto;
+	color: var(--color_text);
+	background-color: var(--color_surface);
+	border: 0;
+	border-radius: var(--radius_20);
+	box-shadow: var(--shadow_dialog);
+}
+
+.dialog::backdrop {
+	background-color: var(--color_overlay);
+}
+
+.dialog__content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_16);
+	padding: 1.75rem;
+}
+
+.dialog__head {
+	display: flex;
+	align-items: center;
+	gap: var(--space_12);
+}
+
+.dialog__title {
+	font-size: var(--font_size_24);
+}
+
+.dialog__close {
+	display: flex;
+	flex: 0 0 var(--size_touch);
+	align-items: center;
+	justify-content: center;
+	height: var(--size_touch);
+	margin-left: auto;
+	color: var(--color_text_soft);
+	background-color: transparent;
+	border: 0;
+	border-radius: var(--radius_10);
+}
+
+.dialog__close:hover {
+	background-color: var(--color_background);
+}
+
+.dialog__text {
+	font-size: var(--font_size_15);
+	color: var(--color_text_soft);
+}
+
+/* Range 1: 0–480 px, shown as bottom sheet */
+@media (max-width: 480px) {
+	.dialog {
+		width: 100%;
+		max-width: none;
+		margin-bottom: 0;
+		border-radius: var(--radius_20) var(--radius_20) 0 0;
+	}
+
+	.dialog__content {
+		padding: var(--space_20) var(--space_16) var(--space_24);
+	}
+
+	.dialog__content::before {
+		content: "";
+		align-self: center;
+		width: 2.5rem;
+		height: 0.3125rem;
+		margin-top: calc(-1 * var(--space_8));
+		background-color: var(--color_border_control);
+		border-radius: var(--radius_full);
+	}
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+	.dialog {
+		width: calc(100% - 2 * var(--space_12));
+		max-width: 50rem;
+		max-height: calc(100dvh - 2 * var(--space_12));
+	}
+
+	.dialog__content {
+		gap: var(--space_10);
+		padding: var(--space_16) var(--space_24);
+	}
+}

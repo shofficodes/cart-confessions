@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { getDashboard } from "../scripts/data/build-dashboard.js";
+import { getOrderDetails } from "../scripts/data/build-order-details.js";
 import { getPurchases } from "../scripts/data/build-purchases.js";
 import { getDateFields, getSelection } from "../scripts/data/select-purchases.js";
 import { getAxisTop, getLevel } from "../scripts/utils/chart-scale.js";
@@ -199,6 +200,33 @@ test("rankings show as many entries as requested, the highest first", () => {
 	);
 	assert.equal(expensive.getEntries(15).length, 12);
 	assert.equal(expensive.getEntries(15).at(-1).name, "Artikel 0");
+});
+
+const ORDER = [
+	["2025-01-01T12:00", 900],
+	["2025-03-02T12:00", 5000, { orderId: "A" }],
+	["2025-03-02T12:00", 2000, { orderId: "A", quantity: 2, productName: "" }],
+	["2025-03-02T12:00", 700, { orderId: "A", isCancelled: true }],
+];
+
+test("the overview of an order matches its entry in the ranking", () => {
+	const purchases = build(ORDER, [{ orderId: "A", amount: 2000 }]);
+	const [entry] = getDashboard(purchases, ALL, "months").rankings.largest.getEntries(1);
+	const { title, summary, sums } = getOrderDetails(purchases, ALL, 0);
+	assert.equal(title, "Bestellung vom 02.03.2025");
+	assert.equal(summary, "3 Artikel · Bestellnummer A");
+	assert.equal(sums.at(-1).value, entry.value);
+	assert.deepEqual(
+		sums.map(({ value }) => clean(value)),
+		["77,00 €", "-7,00 €", "-20,00 €", "50,00 €"],
+	);
+});
+
+test("the overview of an order names refunds and cancellations", () => {
+	const purchases = build(ORDER, [{ orderId: "A", amount: 2000 }]);
+	const { entries } = getOrderDetails(purchases, ALL, 0);
+	assert.match(clean(entries[1].detail), /2 Stück · 20,00 € erstattet$/);
+	assert.match(entries[2].detail, /storniert$/);
 });
 
 test("all tables match the key figure for every filter", () => {

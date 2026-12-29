@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Categories from Amazon's department, ISBN and keywords, with estimates marked
 - Dashboard with key figures, trend, categories, shopping times, weekdays, running total and rankings
 - More entries for categories and rankings directly on the dashboard
+- Overview of each of the largest orders with its items, cancellations and refunds
 - Filters for year, custom date range and currency
 - Exact values below the charts and as tables
 - Automated tests with synthetic data

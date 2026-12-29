@@ -358,14 +358,14 @@
 		</div>
 	</footer>
 
-	<dialog class="coffee_dialog js_coffee_dialog" aria-labelledby="coffee-title">
-		<div class="coffee_dialog__content">
-			<div class="coffee_dialog__head">
+	<dialog class="dialog js_coffee_dialog" aria-labelledby="coffee-title">
+		<div class="dialog__content">
+			<div class="dialog__head">
 				<span class="coffee_dialog__icon"><svg width="24" height="24" aria-hidden="true"><use href="./assets/icons/sprite.svg#coffee"></use></svg></span>
-				<h2 class="coffee_dialog__title" id="coffee-title">Spend me a Coffee</h2>
-				<button class="coffee_dialog__close js_coffee_close" type="button" aria-label="Dialog schließen"><svg width="22" height="22" aria-hidden="true"><use href="./assets/icons/sprite.svg#close"></use></svg></button>
+				<h2 class="dialog__title" id="coffee-title">Spend me a Coffee</h2>
+				<button class="dialog__close js_dialog_close" type="button" aria-label="Dialog schließen"><svg width="22" height="22" aria-hidden="true"><use href="./assets/icons/sprite.svg#close"></use></svg></button>
 			</div>
-			<p class="coffee_dialog__text">Die App ist kostenlos, ohne Werbung und ohne Tracking. Wenn sie dir geholfen hat, freue ich mich über ein kleines Trinkgeld.</p>
+			<p class="dialog__text">Die App ist kostenlos, ohne Werbung und ohne Tracking. Wenn sie dir geholfen hat, freue ich mich über ein kleines Trinkgeld.</p>
 			<p class="coffee_dialog__notice js_support_off">Das Bezahlen ist noch nicht eingerichtet. Du kannst hier im Moment nichts bezahlen.</p>
 			<div class="coffee_dialog__columns js_support_on" hidden>
 				<fieldset class="coffee_dialog__group js_coffee_amounts">
@@ -386,6 +386,16 @@
 					<p class="coffee_dialog__hint">Die Zahlungsseite von Stripe öffnet sich in einem neuen Tab. Dort wählst du die Zahlungsart. Übertragen wird nur der Betrag, nie deine Amazon-Daten.</p>
 				</div>
 			</div>
+		</div>
+	</dialog>
+
+	<dialog class="dialog order_dialog js_order_dialog" aria-labelledby="order-title">
+		<div class="dialog__content">
+			<div class="dialog__head">
+				<h2 class="dialog__title js_order_title" id="order-title"></h2>
+				<button class="dialog__close js_dialog_close" type="button" aria-label="Dialog schließen"><svg width="22" height="22" aria-hidden="true"><use href="./assets/icons/sprite.svg#close"></use></svg></button>
+			</div>
+			<div class="order_dialog__content js_order_content"></div>
 		</div>
 	</dialog>
 </body>

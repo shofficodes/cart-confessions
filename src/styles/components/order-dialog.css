@@ -1,0 +1,50 @@
+/* =========================================
+Order dialog – items and sums of one order
+========================================= */
+
+.order_dialog .dialog__head {
+	position: sticky;
+	top: 0;
+	z-index: var(--z_base);
+	margin-block: calc(-1 * var(--space_8));
+	padding-block: var(--space_8);
+	background-color: var(--color_surface);
+}
+
+.order_dialog__content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_12);
+	overflow-wrap: anywhere;
+}
+
+.order_dialog .ranking_list.is_expanded .ranking_list__name {
+	display: block;
+}
+
+.order_dialog__sums {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_6);
+	margin: 0;
+	padding-top: var(--space_14);
+	font-size: var(--font_size_14);
+	border-top: var(--border_thin) solid var(--color_border_control);
+}
+
+.order_dialog__sum {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space_12);
+}
+
+.order_dialog__sum dd {
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.order_dialog__sum:last-child {
+	font-size: var(--font_size_17);
+	font-weight: 700;
+}

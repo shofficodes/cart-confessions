@@ -10,6 +10,7 @@ import {
 	isImporting,
 	updateStartView,
 } from "./components/file-import.js";
+import { closeOrderDialog, initOrderDialog } from "./components/order-dialog.js";
 import { clearProcessView } from "./components/process-view.js";
 import { handleViewChange, initRouter, setRouteGuard } from "./components/router.js";
 import { initScrollFocus, updateScrollFocus } from "./components/scroll-focus.js";
@@ -36,15 +37,21 @@ const SESSION_CLEANERS = [
 	clearDownloads,
 ];
 
+const COMPONENTS = [
+	initCoffeeDialog,
+	initFileImport,
+	initDashboard,
+	initOrderDialog,
+	initExportView,
+];
+
 /** Starts the application. */
 function init() {
-	initCoffeeDialog();
-	initFileImport();
-	initDashboard();
-	initExportView();
+	COMPONENTS.forEach((initComponent) => initComponent());
 	Object.entries(ROUTE_GUARDS).forEach(([view, canOpen]) => setRouteGuard(view, canOpen));
 	initScrollFocus();
 	handleViewChange(updateScrollFocus);
+	handleViewChange(closeOrderDialog);
 	handleViewChange((view) => VIEW_UPDATES[view]?.());
 	SESSION_CLEANERS.forEach(handleSessionEnd);
 	initRouter();
