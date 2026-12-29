@@ -73,8 +73,9 @@
 				<ol class="numbered_list">
 					<li class="numbered_list__item">
 						<h3 class="numbered_list__title">Daten bei Amazon anfordern</h3>
-						<p class="numbered_list__text">Fordere in deinem Amazon-Konto im Bereich Datenschutz eine Kopie deiner Daten an.</p>
+						<p class="numbered_list__text">Fordere in deinem Amazon-Konto eine Kopie deiner Daten an.</p>
 						<p class="numbered_list__reason"><strong>Warum?</strong> Amazon zeigt dir keine Gesamtübersicht deiner Ausgaben. Im Export stecken alle deine Bestellungen.</p>
+						<button class="button button--secondary guide__help js_request_open" type="button" aria-haspopup="dialog">Brauchst du Hilfe?</button>
 					</li>
 					<li class="numbered_list__item">
 						<h3 class="numbered_list__title">Export herunterladen</h3>
@@ -423,6 +424,26 @@
 					<p class="coffee_dialog__hint">Die Zahlungsseite von Stripe öffnet sich in einem neuen Tab. Dort wählst du die Zahlungsart. Übertragen wird nur der Betrag, nie deine Amazon-Daten.</p>
 				</div>
 			</div>
+		</div>
+	</dialog>
+
+	<dialog class="dialog request_guide js_request_dialog" aria-labelledby="request-title">
+		<div class="dialog__content">
+			<div class="dialog__head">
+				<h2 class="dialog__title" id="request-title">Daten bei Amazon anfordern</h2>
+				<button class="dialog__close js_dialog_close" type="button" aria-label="Dialog schließen"><svg width="22" height="22" aria-hidden="true"><use href="./assets/icons/sprite.svg#close"></use></svg></button>
+			</div>
+			<div class="request_guide__group">
+				<p class="request_guide__question" id="request-device">Welches Gerät benutzt du gerade?</p>
+				<div class="request_guide__devices js_request_devices" role="group" aria-labelledby="request-device" aria-describedby="request-device-hint"></div>
+				<p class="request_guide__note" id="request-device-hint">Nicht sicher? Mit einem angebissenen Apfel auf dem Gehäuse ist es ein iPhone, iPad oder Mac. Sonst wähle bei Handy und Tablet „Android“, beim Computer „Windows“.</p>
+			</div>
+			<div class="request_guide__group js_request_way_group">
+				<p class="request_guide__question" id="request-way">Wo möchtest du es machen?</p>
+				<div class="segmented_control js_request_ways" role="group" aria-labelledby="request-way"></div>
+			</div>
+			<p class="request_guide__note js_request_note" role="status"></p>
+			<div class="js_request_steps"></div>
 		</div>
 	</dialog>
 

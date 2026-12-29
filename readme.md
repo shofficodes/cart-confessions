@@ -41,7 +41,7 @@ This tool reads that export and turns it into a readable overview.
 
 ## How to use it
 
-1. **Request your data.** Go to Amazon's "Request Your Data" page (Account > Privacy / Data requests). Amazon emails you a download link, which can take a few days.
+1. **Request your data.** Go to Amazon's [request page](https://www.amazon.de/hz/privacy-central/data-requests/preview.html) or open "Mein Konto" > "Deine Daten verwalten" > "Deine Daten anfordern". The app explains every step for iPhone, iPad, Android, Windows and Mac. Amazon emails you a download link, which can take a few days.
 2. **Download the export.** You do not have to unpack the ZIP file. If your browser already did, use the folder.
 3. **Choose the file or folder** in the app or drop it there. Browsers may ask whether you want to "upload" the folder. This is their standard question, nothing leaves your device.
 4. **Explore** the dashboard and filter by year, period or currency.

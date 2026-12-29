@@ -59,6 +59,11 @@ Start view – hero, guide, upload and privacy promise
 	line-height: 1.5;
 }
 
+.guide__help {
+	align-self: flex-start;
+	margin-top: var(--space_6);
+}
+
 .promise {
 	display: flex;
 	flex-direction: column;
@@ -224,6 +229,15 @@ Start view – hero, guide, upload and privacy promise
 	.guide .numbered_list__title {
 		margin-top: calc(-1 * var(--space_4) - 1.625rem);
 		padding: var(--space_2) 0 var(--space_4) var(--space_36);
+	}
+
+	.guide__help {
+		min-height: 2.25rem;
+		margin-top: 0;
+	}
+
+	.guide .numbered_list__item:first-child .numbered_list__reason {
+		display: none;
 	}
 
 	.promise {

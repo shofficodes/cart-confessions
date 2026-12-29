@@ -19,6 +19,7 @@ import {
 	updateItemsView,
 	updateOrdersView,
 } from "./components/record-view.js";
+import { initRequestGuide } from "./components/request-guide.js";
 import { handleViewChange, initRouter, setRouteGuard } from "./components/router.js";
 import { initScrollFocus, updateScrollFocus } from "./components/scroll-focus.js";
 import { handleSessionEnd } from "./data/session.js";
@@ -51,6 +52,7 @@ const SESSION_CLEANERS = [
 
 const COMPONENTS = [
 	initCoffeeDialog,
+	initRequestGuide,
 	initFileImport,
 	initDashboard,
 	initOrderDialog,

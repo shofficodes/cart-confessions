@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Responsive application layout with start, processing, error, dashboard, export and privacy views
 - Pane navigation for phones in landscape orientation
+- Step-by-step instructions for requesting the data on iPhone, iPad, Android, Windows and Mac, in the browser or the Amazon app
 - File selection and drag-and-drop with a check of the file type
 - Import of orders and refunds from an Amazon ZIP file, its unpacked folder or a single CSV file
 - Import progress, cancellation and error messages with suggestions
