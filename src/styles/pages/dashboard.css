@@ -79,6 +79,7 @@ Dashboard view – spending overview
 
 .dashboard_rankings {
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	align-items: start;
 }
 
 .export_teaser {

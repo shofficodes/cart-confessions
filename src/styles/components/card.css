@@ -59,6 +59,12 @@ Card and panel – white surfaces with a fine border
 	color: var(--color_text_soft);
 }
 
+.panel__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space_8);
+}
+
 .panel__empty {
 	margin-block: auto;
 	padding: var(--space_24) var(--space_12);
@@ -77,6 +83,13 @@ Card and panel – white surfaces with a fine border
 
 	.panel__title {
 		font-size: 1.125rem;
+	}
+
+	.panel__actions .button {
+		min-height: var(--space_36);
+		padding-inline: var(--space_12);
+		font-size: var(--font_size_13);
+		white-space: nowrap;
 	}
 
 	.panel__body {

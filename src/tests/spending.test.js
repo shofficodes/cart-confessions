@@ -98,7 +98,7 @@ test("counts an order with several items once", () => {
 test("uses Amazon's total without adding quantity, shipping or discount again", () => {
 	const purchases = build([{ quantity: 3, shipping: 399, discount: -200, total: 3199 }]);
 	assertTotals(purchases, { net: 3199, itemCount: 3 });
-	assert.equal(getRankings(purchases).expensive[0].highestPrice, 1066);
+	assert.equal(getRankings(purchases, 5).expensive[0].highestPrice, 1066);
 });
 
 test("subtracts cancelled items once, even if a value or refund is listed", () => {
@@ -229,7 +229,7 @@ const RANKED_ORDERS = [
 
 test("ranks products and orders", () => {
 	const purchases = build(RANKED_ORDERS, [{ orderId: "4", amount: 99900 }]);
-	const { frequent, expensive, largest } = getRankings(purchases);
+	const { frequent, expensive, largest } = getRankings(purchases, 5);
 	assert.deepEqual([frequent.length, frequent[0].quantity], [1, 3]);
 	assert.deepEqual([expensive[0].productName, expensive[0].highestPrice], ["Teuer", 9900]);
 	assert.deepEqual([largest[0].productName, largest.length], ["Teuer", 3]);

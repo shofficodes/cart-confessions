@@ -3,9 +3,10 @@ import { escapeHtml } from "../utils/escape-html.js";
 /**
  * Renders a ranking of items or orders.
  * @param {{name: string, value: string, detail: string}[]} entries - Sorted entries.
+ * @param {boolean} isExpanded - Whether long names use several lines.
  * @returns {string} HTML list.
  */
-export function renderRankingList(entries) {
+export function renderRankingList(entries, isExpanded) {
 	const rows = entries
 		.map(
 			({ name, value, detail }) => `
@@ -16,5 +17,6 @@ export function renderRankingList(entries) {
 			</li>`,
 		)
 		.join("");
-	return `<ol class="ranking_list">${rows}</ol>`;
+	const state = isExpanded ? " is_expanded" : "";
+	return `<ol class="ranking_list${state}">${rows}</ol>`;
 }

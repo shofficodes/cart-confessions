@@ -27,6 +27,14 @@ Ranking list – top items and largest orders
 	white-space: nowrap;
 }
 
+.ranking_list.is_expanded .ranking_list__name {
+	display: -webkit-box;
+	overflow-wrap: anywhere;
+	white-space: normal;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
 .ranking_list__value {
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;

@@ -25,35 +25,30 @@ function getEntry(name, value, detail) {
 	return { name: name || UNNAMED_PRODUCT, value, detail };
 }
 
-/**
- * Formats the largest orders.
- * @param {object[]} orders - Orders, the largest first.
- * @param {string} currency - Currency code.
- * @returns {object[]} Ranking entries with date and number of items.
- */
-function getOrderEntries(orders, currency) {
-	return orders.map(({ productName, net, orderedAt, itemCount }) => {
+/** Convert the records of each ranking to entries. */
+const ENTRY_GETTERS = {
+	frequent: ({ productName, quantity, category }) =>
+		getEntry(productName, `${quantity} ×`, category),
+	expensive: ({ productName, highestPrice, category }, currency) =>
+		getEntry(productName, formatMoney(highestPrice, currency), category),
+	largest: ({ productName, net, orderedAt, itemCount }, currency) => {
 		const detail = `${formatDay(orderedAt)} · ${formatCount(itemCount, "Artikel", "Artikel")}`;
 		return getEntry(productName, formatMoney(net, currency), detail);
-	});
-}
+	},
+};
 
 /**
- * Formats the rankings.
+ * Prepares the complete rankings. Only the entries that are shown are formatted.
  * @param {import("./select-purchases.js").Selection} selection - Selected purchases.
- * @returns {{frequent: object[], expensive: object[], largest: object[]}} Ranking entries.
+ * @returns {Record<string, {total: number, getEntries: (length: number) => object[]}>} Rankings.
  */
 function getRankingLists({ items, filter: { currency } }) {
-	const { frequent, expensive, largest } = getRankings(items);
-	return {
-		frequent: frequent.map(({ productName, quantity, category }) =>
-			getEntry(productName, `${quantity} ×`, category),
-		),
-		expensive: expensive.map(({ productName, highestPrice, category }) =>
-			getEntry(productName, formatMoney(highestPrice, currency), category),
-		),
-		largest: getOrderEntries(largest, currency),
-	};
+	const rankings = Object.entries(getRankings(items, Infinity)).map(([name, records]) => {
+		const getRecordEntry = (record) => ENTRY_GETTERS[name](record, currency);
+		const getEntries = (length) => records.slice(0, length).map(getRecordEntry);
+		return [name, { total: records.length, getEntries }];
+	});
+	return Object.fromEntries(rankings);
 }
 
 /**

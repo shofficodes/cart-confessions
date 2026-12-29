@@ -69,22 +69,35 @@ function getEstimateNote(estimated, getShare) {
 }
 
 /**
- * Builds the category list.
+ * Formats categories for the list with bars. The longest bar stands for the highest value.
+ * @param {object[]} categories - Categories.
+ * @param {(cents: number) => string} getShare - Formats a share of the total.
+ * @param {string} currency - Currency code.
+ * @returns {{label: string, value: string, share: string, ratio: number}[]} List entries.
+ */
+function getShareEntries(categories, getShare, currency) {
+	const highest = Math.max(1, ...categories.map(({ net }) => net));
+	return categories.map(({ category, net }) => ({
+		...{ label: category, value: formatRoundMoney(net, currency), share: getShare(net) },
+		ratio: Math.max(0, net / highest),
+	}));
+}
+
+/**
+ * Builds the category lists.
  * @param {Selection} selection - Selected purchases.
- * @returns {object} List, note about estimates and table.
+ * @returns {object} Short list, list of all categories, note about estimates and table.
  */
 export function getCategoryShares({ items, filter: { currency } }) {
 	const categories = getCategories(items);
 	const total = getSum(categories, "net");
 	const getShare = (cents) => (total > 0 ? formatPercent(cents / total) : "–");
-	const shorts = getShortCategories(categories);
-	const highest = Math.max(1, ...shorts.map(({ net }) => net));
-	const list = shorts.map(({ category, net }) => ({
-		...{ label: category, value: formatRoundMoney(net, currency), share: getShare(net) },
-		ratio: Math.max(0, net / highest),
-	}));
-	const note = getEstimateNote(getSum(categories, "estimatedNet"), getShare);
-	return { list, note, table: getCategoryTable(categories, getShare, currency) };
+	return {
+		list: getShareEntries(getShortCategories(categories), getShare, currency),
+		allCategories: getShareEntries(categories, getShare, currency),
+		note: getEstimateNote(getSum(categories, "estimatedNet"), getShare),
+		table: getCategoryTable(categories, getShare, currency),
+	};
 }
 
 /**

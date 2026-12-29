@@ -5,7 +5,6 @@ import { getPeriodStarts, getWeekday } from "../utils/periods.js";
 
 const WEEKDAY_COUNT = 7;
 const HOUR_COUNT = 24;
-const RANKING_LENGTH = 5;
 
 /**
  * @typedef {import("./build-purchases.js").Purchase} Purchase
@@ -208,10 +207,10 @@ function getProducts(purchases) {
 /**
  * Finds frequent products, expensive products and large orders.
  * @param {Purchase[]} purchases - Filtered purchases.
- * @param {number} [length] - Maximum number of entries per ranking.
+ * @param {number} length - Maximum number of entries per ranking.
  * @returns {{frequent: object[], expensive: object[], largest: object[]}} Rankings.
  */
-export function getRankings(purchases, length = RANKING_LENGTH) {
+export function getRankings(purchases, length) {
 	const products = getProducts(purchases);
 	const getTop = (records, field, minimum) =>
 		records

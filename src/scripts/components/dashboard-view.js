@@ -8,26 +8,22 @@ import { renderDataTable } from "../templates/render-data-table.js";
 import { renderHeatmap, renderHeatmapLegend } from "../templates/render-heatmap.js";
 import { renderKpiList } from "../templates/render-kpi-list.js";
 import { renderLineChart } from "../templates/render-line-chart.js";
-import {
-	renderDetailText,
-	renderEmptyPanel,
-	renderPanelText,
-} from "../templates/render-panel-text.js";
-import { renderRankingList } from "../templates/render-ranking-list.js";
-import { renderShareList } from "../templates/render-share-list.js";
+import { renderDetailText, renderEmptyPanel } from "../templates/render-panel-text.js";
 import { formatCount } from "../utils/format-number.js";
+import {
+	clearLists,
+	focusChange,
+	LIST_NAMES,
+	renderExpandableList,
+	updateListLength,
+} from "./expandable-lists.js";
 import { updateScrollFocus } from "./scroll-focus.js";
 
 const VIEW = document.getElementById("view-dashboard");
 const DATE_INPUTS = [...VIEW.querySelectorAll(".js_range_filter input")];
 const EMPTY_TEXT = "Noch keine Daten geladen.";
 const EMPTY_SOURCE = "Noch keine Datei ausgewertet. Wähle zuerst deinen Amazon-Export aus.";
-const PANELS = ["trend", "categories", "times", "weekdays"];
-const RANKING_NOTES = {
-	frequent: "Kein Artikel wurde mehrfach gekauft.",
-	expensive: "Alle Artikel wurden storniert oder erstattet.",
-	largest: "Alle Bestellungen wurden storniert oder erstattet.",
-};
+const PANELS = ["trend", "times", "weekdays", ...LIST_NAMES];
 
 const EMPTY_FIGURES = [
 	"Ausgaben",
@@ -85,7 +81,7 @@ function showEmptyPanels(text) {
 	getSlot("dashboard_balance").textContent = "";
 	getSlot("kpi_list").innerHTML = renderKpiList(EMPTY_FIGURES);
 	getSlot("trend_title").textContent = INTERVALS.find(({ id }) => id === interval).title;
-	[...PANELS, ...Object.keys(RANKING_NOTES)].forEach((name) => {
+	PANELS.forEach((name) => {
 		getSlot(name).innerHTML = renderEmptyPanel(text);
 	});
 }
@@ -106,24 +102,29 @@ function showTrend(trend) {
 }
 
 /**
- * Shows key figures and categories.
+ * Shows the categories or one of the rankings.
+ * @param {string} name - One of LIST_NAMES.
  * @param {object} model - Formatted dashboard data.
  */
-function showFigures({ figures, balance, categories }) {
-	getSlot("dashboard_balance").textContent = balance;
-	getSlot("kpi_list").innerHTML = renderKpiList(figures);
-	getSlot("categories").innerHTML = [
-		renderShareList(categories.list),
-		categories.note && renderPanelText(categories.note),
-		renderDataTable(categories.table),
-	].join("");
+function showList(name, model) {
+	getSlot(name).innerHTML = renderExpandableList(name, model);
 }
 
 /**
- * Shows shopping times, weekdays and rankings.
+ * Shows key figures, categories and rankings.
  * @param {object} model - Formatted dashboard data.
  */
-function showTimes({ times, weekdays, rankings }) {
+function showFigures(model) {
+	getSlot("dashboard_balance").textContent = model.balance;
+	getSlot("kpi_list").innerHTML = renderKpiList(model.figures);
+	LIST_NAMES.forEach((name) => showList(name, model));
+}
+
+/**
+ * Shows shopping times and weekdays.
+ * @param {object} model - Formatted dashboard data.
+ */
+function showTimes({ times, weekdays }) {
 	getSlot("times").innerHTML = [
 		renderDetailText(times.summary),
 		renderHeatmap(times.detailedRows, "detailed", times.description),
@@ -132,10 +133,6 @@ function showTimes({ times, weekdays, rankings }) {
 		renderDataTable(times.table),
 	].join("");
 	getSlot("weekdays").innerHTML = renderPlainBarChart(weekdays);
-	Object.entries(rankings).forEach(([name, entries]) => {
-		getSlot(name).innerHTML =
-			entries.length > 0 ? renderRankingList(entries) : renderEmptyPanel(RANKING_NOTES[name]);
-	});
 }
 
 /**
@@ -199,6 +196,7 @@ export function updateDashboard() {
 /** Removes all figures and choices of a deleted import. */
 export function clearDashboard() {
 	[interval] = INTERVALS.map(({ id }) => id);
+	clearLists();
 	updateDashboard();
 }
 
@@ -258,6 +256,25 @@ function handlePointerOver(event) {
 	}
 }
 
+/**
+ * Shows more or fewer entries of a list. All other panels stay as they are.
+ * @param {MouseEvent} event - Click event inside the dashboard.
+ */
+function handleListClick({ target }) {
+	const button = target.closest("[data-list]");
+	if (!button) {
+		return;
+	}
+	const { list, action } = button.dataset;
+	const { purchases, filter } = getSession();
+	const slot = getSlot(list);
+	const oldLength = slot.querySelectorAll("li").length;
+	updateListLength(list, action);
+	showList(list, getDashboard(purchases, filter, interval));
+	updateScrollFocus();
+	focusChange(slot, oldLength);
+}
+
 const CHOICE_SETTERS = {
 	year_filter: updatePeriod,
 	currency_filter: (currency) => updateFilter({ currency }),
@@ -273,5 +290,6 @@ export function initDashboard() {
 	});
 	getSlot("range_filter").addEventListener("change", handleRangeChange);
 	VIEW.addEventListener("pointerover", handlePointerOver);
+	VIEW.addEventListener("click", handleListClick);
 	updateDashboard();
 }

@@ -166,12 +166,12 @@ test("handles a single order and fully refunded periods", () => {
 	const orders = [["2025-02-09T21:00", 999]];
 	const single = getDashboard(build(orders), ALL, "weeks");
 	assert.equal(single.trend.bars.length, 1);
-	assert.equal(single.rankings.frequent.length, 0);
+	assert.equal(single.rankings.frequent.total, 0);
 	assert.match(single.times.summary, /sonntags zwischen 20 und 22 Uhr \(1 Bestellung\)/);
 	const refunded = getDashboard(build(orders, [{ orderId: "0", amount: 999 }]), ALL, "months");
 	assert.equal(refunded.categories.list[0].share, "–");
 	assert.equal(refunded.figures.at(-1).value, "–");
-	assert.equal(refunded.rankings.expensive.length, 0);
+	assert.equal(refunded.rankings.expensive.total, 0);
 });
 
 test("combines small categories without losing money", () => {
@@ -180,10 +180,25 @@ test("combines small categories without losing money", () => {
 	const orders = departments.map((department, index) => [
 		...["2025-01-01T12:00", 1000 - index, { department }],
 	]);
-	const { list, table } = getDashboard(build(orders), ALL, "months").categories;
+	const { list, allCategories, table } = getDashboard(build(orders), ALL, "months").categories;
 	assert.equal(list.length, 8);
+	assert.equal(allCategories.length, 10);
+	assert.equal(allCategories[7].label, table.rows[7][0]);
+	assert.equal(allCategories[0].ratio, 1);
 	assert.equal(list.at(-1).label, "3 weitere Kategorien");
 	assert.equal(addAmounts(table.rows.map((row) => row[1])), 9955);
+});
+
+test("rankings show as many entries as requested, the highest first", () => {
+	const orders = Array.from({ length: 12 }, (_, index) => ["2025-01-01T12:00", 100 * (index + 1)]);
+	const { expensive, largest } = getDashboard(build(orders), ALL, "months").rankings;
+	assert.equal(largest.total, 12);
+	assert.deepEqual(
+		largest.getEntries(2).map(({ value }) => clean(value)),
+		["12,00 €", "11,00 €"],
+	);
+	assert.equal(expensive.getEntries(15).length, 12);
+	assert.equal(expensive.getEntries(15).at(-1).name, "Artikel 0");
 });
 
 test("all tables match the key figure for every filter", () => {
