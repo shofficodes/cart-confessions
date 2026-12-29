@@ -1,0 +1,118 @@
+/* =========================================
+Record views – searchable lists of all orders and items
+========================================= */
+
+.view--records {
+	display: grid;
+	grid-template-columns: 20rem minmax(0, 1fr);
+	align-items: start;
+	gap: var(--space_20) var(--space_24);
+	max-width: var(--content_max_width_export);
+}
+
+.view--records .view_intro {
+	grid-column: 1 / -1;
+}
+
+.record_filter {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_16);
+	min-width: 0;
+}
+
+.record_filter .form_field {
+	flex: 0 0 auto;
+}
+
+.record_filter .form_field__input {
+	width: 100%;
+	min-width: 0;
+}
+
+.record_filter__toggle {
+	width: fit-content;
+	padding-block: var(--space_4);
+	font-size: var(--font_size_15);
+	font-weight: 600;
+	color: var(--color_link);
+	cursor: pointer;
+}
+
+.record_filter__fields {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_16);
+	margin-top: var(--space_12);
+}
+
+.record_filter__pair {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+	gap: var(--space_10);
+}
+
+.record_result {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space_10);
+	min-width: 0;
+}
+
+.record_result__status {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.record_result__error {
+	font-size: var(--font_size_14);
+	color: var(--color_error);
+}
+
+.record_result__status:empty,
+.record_result__error:empty {
+	display: none;
+}
+
+/* Component step within range 3: filter and list need about 840 px */
+@media (max-width: 920px) {
+	.view--records {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Landscape phones: filter on the left, list on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+	.view--records {
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		align-items: stretch;
+		gap: var(--space_10) var(--space_12);
+		max-width: none;
+		padding: var(--space_10) var(--space_18) var(--space_14);
+	}
+
+	.view--records .view_intro {
+		flex-direction: row;
+		align-items: center;
+		gap: var(--space_16);
+	}
+
+	.view--records .view_intro__title {
+		font-size: var(--font_size_20);
+	}
+
+	.view--records .view_intro__text {
+		display: none;
+	}
+
+	.view--records .card {
+		padding: var(--space_12) var(--space_14);
+		border-radius: var(--radius_14);
+	}
+
+	.record_filter,
+	.record_filter__fields {
+		gap: var(--space_10);
+	}
+}

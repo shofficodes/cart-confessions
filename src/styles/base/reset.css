@@ -39,7 +39,8 @@ fieldset {
 }
 
 button,
-input {
+input,
+select {
 	margin: 0;
 	font: inherit;
 	color: inherit;

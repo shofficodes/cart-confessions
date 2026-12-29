@@ -4,7 +4,7 @@ How the app reads an Amazon export. The columns were taken from a German export 
 
 ## File detection
 
-The app reads the first row of every CSV file and compares the column names. File and folder names are not relevant. Everything else in the ZIP stays unread.
+The app reads the first row of every CSV file and compares the column names. File and folder names are not relevant. Everything else in the ZIP or folder stays unread. ZIP files inside a folder are only read if it contains no CSV files.
 
 | Type | Required columns | Usual path |
 |---|---|---|
@@ -106,6 +106,13 @@ The export uses `getSelection` like the dashboard. The form starts with the peri
 - **Excel:** amounts, dates and shares are real numbers with a format. Dates are local days without time.
 - **Formulas:** the export contains none. Imported texts that start with `=`, `+`, `-`, `@`, a tab or a line break stay text: Excel cells get the attribute "quote prefix", CSV cells start with an apostrophe. Numbers are not changed, so negative amounts stay numbers.
 - **Not exported:** addresses, payment details, email addresses and the name of the imported file.
+
+## Lists of orders and items
+
+- A row is an order or one item of the export. The status "Alle ohne Stornos" shows the same number of orders and items as the key figures of the dashboard.
+- **Amount:** net value after refunds. Cancelled items show their original value.
+- **Search:** all words have to occur in the product names or categories of the row. Words with at least 7 characters are also compared with the order ID.
+- Refunds without a matching order are not listed. They only reduce the spending of the dashboard, so the sums can differ.
 
 ## Categories
 

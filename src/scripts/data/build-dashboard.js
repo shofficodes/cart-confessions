@@ -31,9 +31,9 @@ const ENTRY_GETTERS = {
 		getEntry(productName, `${quantity} ×`, category),
 	expensive: ({ productName, highestPrice, category }, currency) =>
 		getEntry(productName, formatMoney(highestPrice, currency), category),
-	largest: ({ productName, net, orderedAt, itemCount }, currency) => {
+	largest: ({ orderId, productName, net, orderedAt, itemCount }, currency) => {
 		const detail = `${formatDay(orderedAt)} · ${formatCount(itemCount, "Artikel", "Artikel")}`;
-		return getEntry(productName, formatMoney(net, currency), detail);
+		return { ...getEntry(productName, formatMoney(net, currency), detail), orderId, currency };
 	},
 };
 

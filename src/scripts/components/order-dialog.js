@@ -9,15 +9,15 @@ const CONTENT = DIALOG.querySelector(".js_order_content");
 
 /**
  * Opens the overview of the chosen order.
- * @param {MouseEvent} event - Click event inside the ranking.
+ * @param {MouseEvent} event - Click event anywhere on the page.
  */
 function handleOrderClick({ target }) {
-	const button = target.closest("[data-index]");
+	const button = target.closest("[data-order]");
 	if (!button) {
 		return;
 	}
-	const { purchases, filter } = getSession();
-	const order = getOrderDetails(purchases, filter, Number(button.dataset.index));
+	const { order: orderId, currency } = button.dataset;
+	const order = getOrderDetails(getSession().purchases, orderId, currency);
 	TITLE.textContent = order.title;
 	CONTENT.innerHTML = renderOrder(order);
 	DIALOG.showModal();
@@ -30,14 +30,9 @@ function clearOrder() {
 	CONTENT.innerHTML = "";
 }
 
-/** Closes the dialog, for example when "back" opens another view. */
-export function closeOrderDialog() {
-	DIALOG.close();
-}
-
-/** Connects the ranking of the largest orders with the dialog. */
+/** Connects all entries that belong to an order with the dialog. */
 export function initOrderDialog() {
-	document.querySelector(".js_largest").addEventListener("click", handleOrderClick);
+	document.addEventListener("click", handleOrderClick);
 	DIALOG.addEventListener("close", clearOrder);
 	initDialog(DIALOG);
 }

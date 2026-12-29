@@ -36,3 +36,6 @@
 | 2026-12-27 | GitHub Pages publishes the branch directly, with an empty `.nojekyll` file | The app has no build step. The file tells GitHub to deliver all files unchanged. |
 | 2026-12-29 | Buttons for more entries in categories and rankings, not part of the design | The dashboard answers more questions without an export. Rankings grow by ten entries, so the page stays fast and readable with long lists. |
 | 2026-12-29 | Largest orders open in a dialog, not part of the design | The dashboard keeps its state and position. The order is removed from the page when the dialog closes. |
+| 2026-12-29 | Folders through `webkitdirectory` and drag-and-drop instead of `showDirectoryPicker` | Works in Chrome, Edge, Firefox and Safari. Some browsers ask about an "upload", so the start view explains this question. |
+| 2026-12-29 | All orders and items as views inside the app instead of a new browser tab | The data only exists in the memory of the open page. A new tab would start empty or need browser storage. |
+| 2026-12-29 | Search ignores order IDs for words with fewer than 7 characters | Short numbers such as "100" appear in many order IDs and would hide the matching products. |

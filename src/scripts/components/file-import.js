@@ -1,7 +1,8 @@
 import { ALL_YEARS, IMPORT_ERRORS } from "../config.js";
 import { loadPurchases } from "../data/build-purchases.js";
 import { getCurrencies, getYears } from "../data/calculate-spending.js";
-import { importFile } from "../data/import-file.js";
+import { getFolderFiles, loadDroppedFiles } from "../data/folder-reader.js";
+import { importFiles } from "../data/import-file.js";
 import { deleteSession, getSession, updateSession } from "../data/session.js";
 import { isAcceptedFileName } from "../utils/file-type.js";
 import { showImportError } from "./error-view.js";
@@ -9,6 +10,7 @@ import { initProcessView, showCalculation, showDrawing, updateProgress } from ".
 import { replaceRoute, showRoute } from "./router.js";
 
 const FILE_INPUT = document.querySelector(".js_file_input");
+const FOLDER_INPUT = document.querySelector(".js_folder_input");
 const DROP_ZONE = document.querySelector(".js_drop_zone");
 const CANCEL = document.querySelector(".js_process_cancel");
 const START_STATUS = document.querySelector(".js_start_status");
@@ -16,6 +18,11 @@ const DASHBOARD_LINK = document.querySelector(".js_dashboard_link");
 
 const RESET = document.querySelector(".js_reset");
 const RESET_TEXT = "Alle Daten wurden aus dem Arbeitsspeicher gelöscht.";
+
+/**
+ * @typedef {(signal: AbortSignal) => Promise<import("../data/folder-reader.js").ExportFile[]>}
+ * FileLoader
+ */
 
 let startMessage = "";
 let importController = new AbortController();
@@ -42,52 +49,87 @@ function saveImport(purchases, skippedRows) {
 }
 
 /**
- * Reads the file and opens the dashboard or an error message. Aborted imports end silently.
- * @param {File} file - File with an accepted extension.
+ * Reads the files and opens the dashboard.
+ * @param {FileLoader} loadFiles - Finds the files to read.
  * @param {AbortSignal} signal - Stops the import.
  */
-async function loadExport(file, signal) {
+async function loadAnalysis(loadFiles, signal) {
+	const files = await loadFiles(signal);
+	const result = await importFiles(files, { signal, onProgress: updateProgress });
+	showCalculation();
+	saveImport(await loadPurchases(result, signal), result.skippedRows);
+	showDrawing();
+	replaceRoute("dashboard");
+}
+
+/**
+ * Runs an import and opens an error message if it fails. Aborted imports end silently.
+ * @param {string} name - Name of the file or folder.
+ * @param {FileLoader} loadFiles - Finds the files to read.
+ * @param {AbortSignal} signal - Stops the import.
+ */
+async function loadExport(name, loadFiles, signal) {
 	try {
-		const result = await importFile(file, { signal, onProgress: updateProgress });
-		showCalculation();
-		saveImport(await loadPurchases(result, signal), result.skippedRows);
-		showDrawing();
-		replaceRoute("dashboard");
+		await loadAnalysis(loadFiles, signal);
 	} catch (error) {
 		if (!signal.aborted) {
 			deleteSession();
-			showImportError(IMPORT_ERRORS[error.code] ?? IMPORT_ERRORS.unreadable, file.name);
+			showImportError(IMPORT_ERRORS[error.code] ?? IMPORT_ERRORS.unreadable, name);
 		}
 	}
 }
 
 /**
- * Starts a new session with the chosen file.
+ * Starts a new session.
+ * @param {string} name - Name of the file or folder.
+ * @param {FileLoader} loadFiles - Finds the files to read.
+ */
+function startImport(name, loadFiles) {
+	deleteImport();
+	updateSession({ fileName: name });
+	initProcessView(name);
+	showRoute("process");
+	loadExport(name, loadFiles, importController.signal);
+}
+
+/**
+ * Imports a single file if its extension is accepted.
  * @param {File|undefined} file - Chosen or dropped file.
  */
 function loadFile(file) {
 	if (!file) {
 		return;
 	}
-	deleteImport();
 	if (!isAcceptedFileName(file.name)) {
+		deleteImport();
 		showImportError(IMPORT_ERRORS.wrongType, file.name);
 		return;
 	}
-	updateSession({ fileName: file.name });
-	initProcessView(file.name);
-	showRoute("process");
-	loadExport(file, importController.signal);
+	startImport(file.name, async () => [{ path: file.name, file }]);
 }
 
 /**
- * Reads the file input and clears it, so the same file can be chosen again. Also called at the
+ * Imports a chosen folder. An empty one contains no files and is ignored.
+ * @param {File[]} files - All files of the folder.
+ */
+function loadFolder(files) {
+	if (files.length > 0) {
+		const [name] = files[0].webkitRelativePath.split("/");
+		startImport(name, async () => getFolderFiles(files));
+	}
+}
+
+/**
+ * Reads both inputs and clears them, so the same file can be chosen again. Also called at the
  * start, because a file can be chosen while the scripts are still loading.
  */
 export function handleFileChange() {
 	const [file] = FILE_INPUT.files;
+	const folderFiles = [...FOLDER_INPUT.files];
 	FILE_INPUT.value = "";
+	FOLDER_INPUT.value = "";
 	loadFile(file);
+	loadFolder(folderFiles);
 }
 
 /**
@@ -100,14 +142,28 @@ function handleDragOver(event) {
 }
 
 /**
- * Accepts files dropped on the zone.
+ * Imports dropped files and folders. The browser only lists them during the event.
+ * @param {DataTransfer} dataTransfer - Dropped content.
+ */
+function loadDrop({ items, files }) {
+	const entries = [...items].map((item) => item.webkitGetAsEntry()).filter(Boolean);
+	if (entries.length <= 1 && !entries[0]?.isDirectory) {
+		loadFile(files[0]);
+		return;
+	}
+	const name = entries.length === 1 ? entries[0].name : `${entries.length} Dateien und Ordner`;
+	startImport(name, (signal) => loadDroppedFiles(entries, signal));
+}
+
+/**
+ * Accepts files and folders dropped on the zone.
  * @param {DragEvent} event - Drop event anywhere on the page.
  */
 function handleDrop(event) {
 	event.preventDefault();
 	DROP_ZONE.classList.remove("is_dragging");
 	if (DROP_ZONE.contains(event.target)) {
-		loadFile(event.dataTransfer.files[0]);
+		loadDrop(event.dataTransfer);
 	}
 }
 
@@ -145,6 +201,7 @@ function handleReset() {
 /** Connects file input, drag-and-drop and the buttons that cancel or delete an import. */
 export function initFileImport() {
 	FILE_INPUT.addEventListener("change", handleFileChange);
+	FOLDER_INPUT.addEventListener("change", handleFileChange);
 	CANCEL.addEventListener("click", deleteImport);
 	RESET.addEventListener("click", handleReset);
 	window.addEventListener("dragover", handleDragOver);

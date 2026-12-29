@@ -3,25 +3,31 @@ import { getSum } from "../utils/amounts.js";
 import { formatDay } from "../utils/format-date.js";
 import { formatMoney } from "../utils/format-money.js";
 import { formatCount } from "../utils/format-number.js";
-import { getRankings } from "./calculate-spending.js";
-import { getSelection } from "./select-purchases.js";
+
+/**
+ * Describes an item.
+ * @param {import("./build-purchases.js").Purchase} item - Item of an order.
+ * @returns {(string|false)[]} Category and, if they apply, number of pieces, cancellation, refund.
+ */
+export function getItemNotes({ category, quantity, isCancelled, refunded, currency }) {
+	return [
+		category,
+		quantity > 1 && `${quantity} Stück`,
+		isCancelled && "storniert",
+		refunded > 0 && `${formatMoney(refunded, currency)} erstattet`,
+	];
+}
 
 /**
  * Formats an item of the order. The value is the original one, refunds are named below.
  * @param {import("./build-purchases.js").Purchase} item - Item of the order.
  * @returns {{name: string, value: string, detail: string}} List entry.
  */
-function getItemEntry({ productName, ordered, currency, refunded, ...item }) {
-	const detail = [
-		item.category,
-		item.quantity > 1 && `${item.quantity} Stück`,
-		item.isCancelled && "storniert",
-		refunded > 0 && `${formatMoney(refunded, currency)} erstattet`,
-	];
+function getItemEntry(item) {
 	return {
-		name: productName || UNNAMED_PRODUCT,
-		value: formatMoney(ordered, currency),
-		detail: detail.filter(Boolean).join(" · "),
+		name: item.productName || UNNAMED_PRODUCT,
+		value: formatMoney(item.ordered, item.currency),
+		detail: getItemNotes(item).filter(Boolean).join(" · "),
 	};
 }
 
@@ -46,20 +52,22 @@ function getSums(items, currency) {
 }
 
 /**
- * Builds the overview of one of the largest orders.
+ * Builds the overview of an order.
  * @param {object[]} purchases - All purchases in chronological order.
- * @param {import("./select-purchases.js").Filter} filter - Period and currency.
- * @param {number} index - Position in the ranking of the largest orders.
+ * @param {string} orderId - Order that is part of the purchases.
+ * @param {string} currency - Currency code.
  * @returns {{title: string, summary: string, entries: object[], sums: object[]}} Formatted order.
  */
-export function getOrderDetails(purchases, filter, index) {
-	const { items } = getSelection(purchases, filter);
-	const { orderId, orderedAt, itemCount } = getRankings(items, index + 1).largest[index];
-	const orderItems = items.filter((item) => item.orderId === orderId);
+export function getOrderDetails(purchases, orderId, currency) {
+	const items = purchases.filter(
+		(item) => item.orderId === orderId && item.currency === currency && !item.isRefundOnly,
+	);
+	const count = getSum(items, "quantity");
+	const content = count > 0 ? formatCount(count, "Artikel", "Artikel") : "Storniert";
 	return {
-		title: `Bestellung vom ${formatDay(orderedAt)}`,
-		summary: `${formatCount(itemCount, "Artikel", "Artikel")} · Bestellnummer ${orderId}`,
-		entries: orderItems.sort((a, b) => b.ordered - a.ordered).map(getItemEntry),
-		sums: getSums(orderItems, filter.currency),
+		title: `Bestellung vom ${formatDay(items[0].orderedAt)}`,
+		summary: `${content} · Bestellnummer ${orderId}`,
+		sums: getSums(items, currency),
+		entries: items.sort((a, b) => b.ordered - a.ordered).map(getItemEntry),
 	};
 }

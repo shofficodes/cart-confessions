@@ -7,6 +7,9 @@ import { getYearChange } from "./compare-years.js";
 import { getRangeName } from "./select-purchases.js";
 
 const SHORT_MONTH_LENGTH = 3;
+const ORDERS_ACTION = { href: "#orders", text: "Alle Bestellungen anzeigen" };
+const ITEMS_ACTION = { href: "#items", text: "Alle Artikel anzeigen" };
+const MONTHS_ACTION = { dialog: "months", text: "Teuerste Monate anzeigen" };
 
 /**
  * @typedef {import("./select-purchases.js").Selection} Selection
@@ -56,7 +59,7 @@ function getHighestMonth(months, { filter }) {
 	const [month, year] = formatMonth(start).split(" ");
 	const isYear = filter.period === year;
 	const value = isYear ? month : `${month.slice(0, SHORT_MONTH_LENGTH)} ${year}`;
-	return { label, value, detail: formatMoney(net, filter.currency) };
+	return { label, value, detail: formatMoney(net, filter.currency), action: MONTHS_ACTION };
 }
 
 /**
@@ -73,24 +76,27 @@ function getRefundedOrderCount(items) {
  * @param {object[]} items - Selected purchases.
  * @param {number} monthCount - Months between the first and the last purchase.
  * @param {(cents: number) => string} format - Formats an amount.
- * @returns {{label: string, value: string, detail: string}[]} Four key figures.
+ * @returns {{label: string, value: string, detail: string, action?: object}[]} Four key figures.
  */
 function getOrderFigures(items, monthCount, format) {
 	const { orderCount, itemCount, averageOrder, medianOrder, refunded } = getTotals(items);
 	const perOrder = formatDecimal(itemCount / (orderCount || 1));
+	const perMonth = formatDecimal(orderCount / monthCount);
 	const refundedOrders = formatCount(getRefundedOrderCount(items), "Bestellung", "Bestellungen");
 	return [
-		["Bestellungen", orderCount, `ca. ${formatDecimal(orderCount / monthCount)} pro Monat`],
-		["Artikel", itemCount, `${perOrder} pro Bestellung`],
+		["Bestellungen", orderCount, `ca. ${perMonth} pro Monat`, ORDERS_ACTION],
+		["Artikel", itemCount, `${perOrder} pro Bestellung`, ITEMS_ACTION],
 		["Ø pro Bestellung", format(averageOrder), `Median ${format(medianOrder)}`],
 		["Erstattet", format(refunded), `bei ${refundedOrders}`],
-	].map(([label, value, detail]) => ({ label, value: value.toLocaleString("de-DE"), detail }));
+	].map(([label, value, detail, action]) => {
+		return { label, value: value.toLocaleString("de-DE"), detail, action };
+	});
 }
 
 /**
  * Formats the key figures.
  * @param {Selection} selection - Selected purchases, at least one.
- * @returns {{label: string, value: string, detail: string}[]} Six key figures.
+ * @returns {{label: string, value: string, detail: string, action?: object}[]} Six key figures.
  */
 export function getFigures(selection) {
 	const { items, covered, filter } = selection;

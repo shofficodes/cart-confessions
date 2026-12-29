@@ -17,6 +17,8 @@ export const ROUTES = {
 	process: { view: "process", title: "Datei wird ausgewertet" },
 	error: { view: "error", title: "Datei nicht lesbar" },
 	dashboard: { view: "dashboard", title: "Übersicht deiner Ausgaben" },
+	orders: { view: "orders", title: "Alle Bestellungen" },
+	items: { view: "items", title: "Alle Artikel" },
 	export: { view: "export", title: "Daten exportieren" },
 	privacy: { view: "privacy", title: "Datenschutz" },
 	imprint: { view: "privacy", title: "Impressum" },
@@ -35,10 +37,10 @@ export const PROCESS_STEPS = [
 export const IMPORT_ERRORS = {
 	wrongType: {
 		title: "Dieses Dateiformat passt nicht",
-		text: "ist weder eine ZIP- noch eine CSV-Datei. So findest du die richtige Datei:",
+		text: "ist weder eine ZIP- noch eine CSV-Datei. So findest du die richtigen Daten:",
 		reasons: [
 			"Nimm die ZIP-Datei, die Amazon dir über den Download-Link geschickt hat.",
-			"Oder nimm daraus die Bestellhistorie als CSV-Datei.",
+			"Oder nimm den entpackten Ordner oder daraus die Bestellhistorie als CSV-Datei.",
 			"Excel-Dateien (.xlsx) aus einer früheren Auswertung lassen sich nicht einlesen.",
 		],
 	},
@@ -88,7 +90,7 @@ export const IMPORT_ERRORS = {
 		reasons: [
 			"Bei der Anfrage wurde nur ein Teil deiner Daten ausgewählt. Du brauchst „Deine Bestellungen“ oder alle Daten.",
 			"Amazon hat mehrere ZIP-Dateien geschickt und die Bestellungen stehen in einer anderen.",
-			"Du hast eine andere CSV-Datei gewählt. Die richtige heißt meist „Order History.csv“.",
+			"Du hast eine andere CSV-Datei oder einen anderen Ordner gewählt. Die richtige Datei heißt meist „Order History.csv“.",
 		],
 	},
 	emptyHistory: {
@@ -131,6 +133,24 @@ export const CUSTOM_RANGE = "custom";
 export const UNNAMED_PRODUCT = "Ohne Bezeichnung";
 export const NO_MATCH_TEXT = "Keine Bestellungen in diesem Zeitraum.";
 export const RANGE_ERROR = "Das erste Datum liegt nach dem zweiten. Bitte tausche die beiden Tage.";
+
+export const NO_RECORD_TEXT = "Keine Treffer. Ändere die Suche oder setze die Filter zurück.";
+export const INVALID_AMOUNT_ERROR = "Bitte gib Beträge wie 50 oder 19,99 ein.";
+export const AMOUNT_RANGE_ERROR = "Der erste Betrag ist größer als der zweite.";
+
+export const RECORD_SORTS = [
+	{ id: "newest", label: "Neueste zuerst" },
+	{ id: "oldest", label: "Älteste zuerst" },
+	{ id: "highest", label: "Höchster Betrag" },
+	{ id: "lowest", label: "Niedrigster Betrag" },
+];
+
+export const RECORD_STATES = [
+	{ id: "bought", label: "Alle ohne Stornos" },
+	{ id: "refunded", label: "Mit Erstattung" },
+	{ id: "cancelled", label: "Storniert" },
+	{ id: "digital", label: "Digital" },
+];
 
 export const EXPORT_FORMATS = [
 	{

@@ -1,0 +1,30 @@
+/* =========================================
+View intro – way back, title and description
+========================================= */
+
+.view_intro {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space_6);
+}
+
+.view_intro__back {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space_6);
+	min-height: var(--size_touch);
+	font-size: var(--font_size_15);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.view_intro__title {
+	font-size: var(--font_size_title);
+	line-height: 1.15;
+}
+
+.view_intro__text {
+	max-width: 42.5rem;
+	color: var(--color_text_muted);
+}

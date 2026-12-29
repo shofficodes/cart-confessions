@@ -49,7 +49,7 @@ All of these were tested in Chromium by trying to break them.
 ## Untrusted files
 
 - Texts from the file are escaped before they become part of the page, and exported texts cannot become formulas.
-- Only CSV files with known columns are read. Other files in the ZIP are not opened.
+- Only CSV files with known columns are read. Other files in the ZIP or folder are not opened.
 - Damaged archives, wrong checksums, encrypted files and extreme compression ratios are rejected. See the [limits](data-model.md#limits).
 - Column names and values never run as code.
 

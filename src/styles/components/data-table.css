@@ -54,3 +54,24 @@ Data table – exact values of a chart, closed at first
 	font-weight: 600;
 	background-color: var(--color_surface_track);
 }
+
+/* Range 1: 0–480 px, a table without its own scroll area has to fit into the dialog */
+@media (max-width: 480px) {
+	.dialog .data_table__table {
+		font-size: var(--font_size_13);
+	}
+
+	.dialog .data_table__table th,
+	.dialog .data_table__table td {
+		padding-inline: var(--space_4);
+	}
+
+	.dialog .data_table__table th:first-child {
+		padding-left: 0;
+	}
+
+	.dialog .data_table__table th:last-child,
+	.dialog .data_table__table td:last-child {
+		padding-right: 0;
+	}
+}

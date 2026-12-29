@@ -46,15 +46,15 @@ Ranking list – top items and largest orders
 	color: var(--color_text_muted);
 }
 
-.ranking_list.is_clickable .ranking_list__item {
+.ranking_list__item--clickable {
 	position: relative;
 }
 
-.ranking_list.is_clickable .ranking_list__name {
+.ranking_list__item--clickable .ranking_list__name {
 	color: var(--color_link);
 }
 
-.ranking_list.is_clickable .ranking_list__item:hover .ranking_list__name {
+.ranking_list__item--clickable:hover .ranking_list__name {
 	color: var(--color_link_hover);
 	text-decoration: underline;
 }

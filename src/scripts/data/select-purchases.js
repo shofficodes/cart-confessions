@@ -37,7 +37,7 @@ function getDayStart(text, dayOffset) {
  * @param {Filter} filter - Filter of the dashboard or export.
  * @returns {{from: number, to: number}} Range. Open ends are infinite.
  */
-function getFilterRange({ period, from, to }) {
+export function getFilterRange({ period, from, to }) {
 	if (period === CUSTOM_RANGE) {
 		return {
 			from: from ? getDayStart(from, 0) : -Infinity,

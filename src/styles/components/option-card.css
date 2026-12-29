@@ -127,24 +127,6 @@ Option groups – format, range and sheets of the export
 	accent-color: var(--color_action);
 }
 
-.date_field {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space_4);
-	font-size: var(--font_size_14);
-	font-weight: 600;
-}
-
-.date_field__input {
-	min-height: var(--size_touch);
-	padding: 0 var(--space_12);
-	font-size: var(--font_size_16);
-	font-weight: 400;
-	background-color: var(--color_surface);
-	border: var(--border_thin) solid var(--color_border_control);
-	border-radius: var(--radius_10);
-}
-
 /* Landscape phones */
 @media (orientation: landscape) and (max-height: 500px) {
 	.option_group {
@@ -209,13 +191,13 @@ Option groups – format, range and sheets of the export
 		border-color: transparent;
 	}
 
-	.date_field {
+	.form_field {
 		flex: 1 1 0;
 		min-width: 0;
 		font-size: var(--font_size_12);
 	}
 
-	.date_field__input {
+	.form_field__input {
 		width: 100%;
 		min-height: 2.375rem;
 		padding: 0 var(--space_6);

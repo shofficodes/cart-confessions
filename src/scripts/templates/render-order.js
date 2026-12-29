@@ -27,7 +27,7 @@ function renderSums(sums) {
 export function renderOrder({ summary, entries, sums }) {
 	return [
 		`<p class="dialog__text">${escapeHtml(summary)}</p>`,
-		renderRankingList(entries, { isExpanded: true }),
+		renderRankingList(entries, true),
 		renderSums(sums),
 	].join("");
 }

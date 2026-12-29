@@ -9,6 +9,7 @@ KPI card – key figures on the dashboard
 }
 
 .kpi_card {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: var(--space_4);
@@ -38,6 +39,27 @@ KPI card – key figures on the dashboard
 	white-space: nowrap;
 }
 
+.kpi_card__icon {
+	position: absolute;
+	top: var(--space_16);
+	right: var(--space_12);
+	color: var(--color_link);
+}
+
+.kpi_card__action {
+	position: absolute;
+	inset: 0;
+	padding: 0;
+	background-color: transparent;
+	border: 0;
+	border-radius: var(--radius_14);
+	cursor: pointer;
+}
+
+.kpi_card__action:hover {
+	box-shadow: inset 0 0 0 var(--border_thick) var(--color_action);
+}
+
 /* Range 3: 769–1279 px, six cards in two full rows */
 @media (min-width: 769px) and (max-width: 1279px) {
 	.kpi_list {
@@ -58,6 +80,11 @@ KPI card – key figures on the dashboard
 		gap: 0;
 		padding: var(--space_6) var(--space_14);
 		border-radius: var(--radius_12);
+	}
+
+	.kpi_card__icon {
+		top: var(--space_6);
+		right: var(--space_6);
 	}
 
 	.kpi_card__label,

@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Responsive application layout with start, processing, error, dashboard, export and privacy views
 - Pane navigation for phones in landscape orientation
 - File selection and drag-and-drop with a check of the file type
-- Import of orders and refunds from an Amazon ZIP file or a single CSV file
+- Import of orders and refunds from an Amazon ZIP file, its unpacked folder or a single CSV file
 - Import progress, cancellation and error messages with suggestions
 - Protection against damaged, manipulated and extremely compressed ZIP files
 - Import of digital orders
@@ -19,7 +19,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Categories from Amazon's department, ISBN and keywords, with estimates marked
 - Dashboard with key figures, trend, categories, shopping times, weekdays, running total and rankings
 - More entries for categories and rankings directly on the dashboard
-- Overview of each of the largest orders with its items, cancellations and refunds
+- Overview of each order with its items, cancellations and refunds
+- Lists of all orders and all items with search, sorting and filters for time, amount, category, status and currency
+- Table of the most expensive months
 - Filters for year, custom date range and currency
 - Exact values below the charts and as tables
 - Automated tests with synthetic data

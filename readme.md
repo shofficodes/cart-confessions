@@ -25,11 +25,12 @@ This tool reads that export and turns it into a readable overview.
 ## Features
 
 - Responsive interface for phones (portrait and landscape), tablets, laptops and large monitors
-- Import of orders, digital orders and refunds from the Amazon ZIP file or from `Order History.csv`, with progress, cancellation and helpful error messages
+- Import of orders, digital orders and refunds from the Amazon ZIP file, its unpacked folder or `Order History.csv`, with progress, cancellation and helpful error messages
 - Net spending with correct handling of cancellations and refunds ([how it is calculated](docs/data-model.md#spending))
 - Spending per week, month, quarter and year, with a year filter, a custom date range and a currency filter
 - Spending by category, based on Amazon's department field plus keyword matching where it is missing
 - Shopping times by hour and weekday, most frequent and most expensive items, largest orders, with more entries on request and the items of each order
+- Lists of all orders and items with search, sorting and filters for time, amount, category and status, and a ranking of the most expensive months
 - Every chart as text or table for screen readers
 - **Excel export (.xlsx)** with an overview, all orders, refunds and one sheet per analysis ([contents](docs/data-model.md#export))
 - **CSV export** of all orders with semicolons and decimal commas, as German spreadsheet programs expect
@@ -41,8 +42,8 @@ This tool reads that export and turns it into a readable overview.
 ## How to use it
 
 1. **Request your data.** Go to Amazon's "Request Your Data" page (Account > Privacy / Data requests). Amazon emails you a download link, which can take a few days.
-2. **Download the ZIP file.** You do not have to unpack it.
-3. **Choose the file** in the app or drop it there.
+2. **Download the export.** You do not have to unpack the ZIP file. If your browser already did, use the folder.
+3. **Choose the file or folder** in the app or drop it there. Browsers may ask whether you want to "upload" the folder. This is their standard question, nothing leaves your device.
 4. **Explore** the dashboard and filter by year, period or currency.
 5. **Export** the result as Excel or CSV file.
 
@@ -51,9 +52,10 @@ This tool reads that export and turns it into a readable overview.
 | File | Content |
 |---|---|
 | ZIP file from Amazon | All files below. Other files in the ZIP are not opened |
+| Unpacked folder | The same files, in any subfolder. Computers only, phones use the ZIP file |
 | `Order History.csv` | Physical orders. Also with the older column names `Quantity` and `Total Owed` |
 | `Digital Content Orders.csv` | Digital orders |
-| `Refund Details.csv` | Refunds, only together with orders in one ZIP file |
+| `Refund Details.csv` | Refunds, only together with orders in one ZIP file or folder |
 
 Files are recognized by their English column names, not by their path. The import was checked against one real export. Exports from other countries can differ and are untested.
 

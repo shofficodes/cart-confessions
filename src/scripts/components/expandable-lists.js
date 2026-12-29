@@ -3,17 +3,16 @@ import { renderMoreButtons } from "../templates/render-more-buttons.js";
 import { renderEmptyPanel, renderPanelText } from "../templates/render-panel-text.js";
 import { renderRankingList } from "../templates/render-ranking-list.js";
 import { renderShareList } from "../templates/render-share-list.js";
+import { getLengthButtons, LESS_BUTTON } from "../utils/list-length.js";
 
 const SHORT_LENGTH = 5;
 const STEP = 10;
-const LESS = { action: "less", text: "Weniger anzeigen" };
 const RANKINGS = {
 	frequent: { title: "Häufig gekauft", note: "Kein Artikel wurde mehrfach gekauft." },
 	expensive: { title: "Teuerste Artikel", note: "Alle Artikel wurden storniert oder erstattet." },
 	largest: {
 		title: "Größte Bestellungen",
 		note: "Alle Bestellungen wurden storniert oder erstattet.",
-		isClickable: true,
 	},
 };
 
@@ -35,7 +34,7 @@ export function clearLists() {
 function renderCategories({ list, allCategories, note, table }) {
 	const isOpen = extraEntries.has("categories");
 	const more = { action: "more", text: `Alle ${allCategories.length} Kategorien anzeigen` };
-	const buttons = allCategories.length > list.length ? [isOpen ? LESS : more] : [];
+	const buttons = allCategories.length > list.length ? [isOpen ? LESS_BUTTON : more] : [];
 	return [
 		renderShareList(isOpen ? allCategories : list),
 		renderMoreButtons({ list: "categories", title: "Kategorien", buttons }),
@@ -45,34 +44,19 @@ function renderCategories({ list, allCategories, note, table }) {
 }
 
 /**
- * Lists the possible changes of a ranking.
- * @param {number} length - Current number of entries.
- * @param {number} total - Number of all entries.
- * @returns {{action: string, text: string}[]} Buttons.
- */
-function getRankingButtons(length, total) {
-	const next = Math.min(STEP, total - length);
-	return [
-		...(next > 0 ? [{ action: "more", text: `${next} mehr anzeigen` }] : []),
-		...(length > SHORT_LENGTH ? [LESS] : []),
-	];
-}
-
-/**
  * Renders the first entries of a ranking.
  * @param {string} name - Name of the ranking.
  * @param {{total: number, getEntries: (length: number) => object[]}} ranking - Ranking.
  * @returns {string} HTML content of the panel.
  */
 function renderRanking(name, { total, getEntries }) {
-	const { title, note, isClickable } = RANKINGS[name];
+	const { title, note } = RANKINGS[name];
 	if (total === 0) {
 		return renderEmptyPanel(note);
 	}
 	const length = SHORT_LENGTH + (extraEntries.get(name) ?? 0);
-	const buttons = getRankingButtons(length, total);
-	const isExpanded = length > SHORT_LENGTH;
-	const list = renderRankingList(getEntries(length), { isExpanded, isClickable });
+	const buttons = getLengthButtons({ length, total, short: SHORT_LENGTH, step: STEP });
+	const list = renderRankingList(getEntries(length), length > SHORT_LENGTH);
 	return list + renderMoreButtons({ list: name, title, buttons });
 }
 

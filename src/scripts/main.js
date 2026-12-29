@@ -10,8 +10,15 @@ import {
 	isImporting,
 	updateStartView,
 } from "./components/file-import.js";
-import { closeOrderDialog, initOrderDialog } from "./components/order-dialog.js";
+import { initMonthsDialog } from "./components/months-dialog.js";
+import { initOrderDialog } from "./components/order-dialog.js";
 import { clearProcessView } from "./components/process-view.js";
+import {
+	clearRecordViews,
+	initRecordViews,
+	updateItemsView,
+	updateOrdersView,
+} from "./components/record-view.js";
 import { handleViewChange, initRouter, setRouteGuard } from "./components/router.js";
 import { initScrollFocus, updateScrollFocus } from "./components/scroll-focus.js";
 import { handleSessionEnd } from "./data/session.js";
@@ -19,11 +26,15 @@ import { handleSessionEnd } from "./data/session.js";
 const VIEW_UPDATES = {
 	start: updateStartView,
 	dashboard: updateDashboard,
+	orders: updateOrdersView,
+	items: updateItemsView,
 	export: updateExportView,
 };
 
 const ROUTE_GUARDS = {
 	dashboard: hasPurchases,
+	orders: hasPurchases,
+	items: hasPurchases,
 	export: hasPurchases,
 	process: isImporting,
 	error: hasImportError,
@@ -31,6 +42,7 @@ const ROUTE_GUARDS = {
 
 const SESSION_CLEANERS = [
 	clearDashboard,
+	clearRecordViews,
 	updateExportView,
 	clearProcessView,
 	clearImportError,
@@ -42,6 +54,8 @@ const COMPONENTS = [
 	initFileImport,
 	initDashboard,
 	initOrderDialog,
+	initMonthsDialog,
+	initRecordViews,
 	initExportView,
 ];
 
@@ -51,7 +65,6 @@ function init() {
 	Object.entries(ROUTE_GUARDS).forEach(([view, canOpen]) => setRouteGuard(view, canOpen));
 	initScrollFocus();
 	handleViewChange(updateScrollFocus);
-	handleViewChange(closeOrderDialog);
 	handleViewChange((view) => VIEW_UPDATES[view]?.());
 	SESSION_CLEANERS.forEach(handleSessionEnd);
 	initRouter();

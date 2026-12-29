@@ -19,6 +19,8 @@
 @import url("./components/line-chart.css");
 @import url("./components/ranking-list.css");
 @import url("./components/data-table.css");
+@import url("./components/view-intro.css");
+@import url("./components/form-field.css");
 @import url("./components/option-card.css");
 @import url("./components/column-preview.css");
 @import url("./components/dialog.css");
@@ -27,6 +29,7 @@
 @import url("./components/pager.css");
 @import url("./pages/start.css");
 @import url("./pages/dashboard.css");
+@import url("./pages/records.css");
 @import url("./pages/export.css");
 @import url("./pages/privacy.css");
 @import url("./utilities.css");

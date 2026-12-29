@@ -212,7 +212,7 @@ const ORDER = [
 test("the overview of an order matches its entry in the ranking", () => {
 	const purchases = build(ORDER, [{ orderId: "A", amount: 2000 }]);
 	const [entry] = getDashboard(purchases, ALL, "months").rankings.largest.getEntries(1);
-	const { title, summary, sums } = getOrderDetails(purchases, ALL, 0);
+	const { title, summary, sums } = getOrderDetails(purchases, "A", "EUR");
 	assert.equal(title, "Bestellung vom 02.03.2025");
 	assert.equal(summary, "3 Artikel · Bestellnummer A");
 	assert.equal(sums.at(-1).value, entry.value);
@@ -224,7 +224,7 @@ test("the overview of an order matches its entry in the ranking", () => {
 
 test("the overview of an order names refunds and cancellations", () => {
 	const purchases = build(ORDER, [{ orderId: "A", amount: 2000 }]);
-	const { entries } = getOrderDetails(purchases, ALL, 0);
+	const { entries } = getOrderDetails(purchases, "A", "EUR");
 	assert.match(clean(entries[1].detail), /2 Stück · 20,00 € erstattet$/);
 	assert.match(entries[2].detail, /storniert$/);
 });

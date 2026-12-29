@@ -1,3 +1,4 @@
+import { isCsvPath } from "../utils/file-type.js";
 import { ImportError } from "../utils/import-error.js";
 import { getFileLayout } from "./amazon-files.js";
 import { loadCsv, loadCsvHeader } from "./csv-reader.js";
@@ -9,7 +10,10 @@ const MEBIBYTE = 1024 * 1024;
 const MAX_TOTAL_SIZE = 256 * MEBIBYTE;
 const MAX_RATIO = 200;
 const MIN_SIZE_FOR_RATIO = MEBIBYTE;
-const CSV_ENTRY = /^(?!.*__MACOSX\/).*\.csv$/i;
+
+/**
+ * @typedef {import("./folder-reader.js").ExportFile} ExportFile
+ */
 
 /**
  * @typedef {object} Source
@@ -54,7 +58,7 @@ async function isZipFile(file) {
  * @returns {Promise<Source[]>} CSV files. Other files are never opened.
  */
 async function loadZipSources(file) {
-	const entries = (await loadZipEntries(file)).filter(({ name }) => CSV_ENTRY.test(name));
+	const entries = (await loadZipEntries(file)).filter(({ name }) => isCsvPath(name));
 	validate(
 		"encryptedZip",
 		entries.some(({ isEncrypted }) => isEncrypted),
@@ -68,18 +72,32 @@ async function loadZipSources(file) {
 }
 
 /**
- * Lists the CSV files behind the chosen file.
- * @param {File} file - ZIP or CSV file.
+ * Lists the CSV files behind a file.
+ * @param {ExportFile} exportFile - ZIP or CSV file.
  * @returns {Promise<Source[]>} One source for a CSV file, several for a ZIP file.
  */
-async function loadSources(file) {
-	validate("emptyFile", file.size === 0);
+async function loadFileSources({ path, file }) {
 	if (await isZipFile(file)) {
 		return loadZipSources(file);
 	}
-	validate("damagedZip", !CSV_ENTRY.test(file.name));
+	validate("damagedZip", !isCsvPath(path));
 	const open = async () => file.stream();
-	return [{ size: file.size, compressedSize: file.size, id: file.name, open }];
+	return [{ size: file.size, compressedSize: file.size, id: path, open }];
+}
+
+/**
+ * Lists the CSV files behind all files. Empty files only matter if there is nothing else.
+ * @param {ExportFile[]} files - Single file or relevant files of a folder.
+ * @returns {Promise<Source[]>} All CSV files.
+ */
+async function loadSources(files) {
+	const filled = files.filter(({ file }) => file.size > 0);
+	validate("emptyFile", files.length > 0 && filled.length === 0);
+	const sources = [];
+	for (const file of filled) {
+		sources.push(...(await loadFileSources(file)));
+	}
+	return sources;
 }
 
 /**
@@ -181,14 +199,14 @@ function getByteHandler(sources, { signal, onProgress }) {
 }
 
 /**
- * Reads orders and refunds from an Amazon export. The file never leaves the browser.
- * @param {File} file - ZIP file or order history as CSV.
+ * Reads orders and refunds from an Amazon export. The files never leave the browser.
+ * @param {ExportFile[]} files - ZIP file, order history as CSV or files of a folder.
  * @param {{signal: AbortSignal, onProgress: (ratio: number) => void}} options - Abort signal and
  * progress handler. The first call follows once the relevant files are known.
  * @returns {Promise<ImportResult>} Normalized records.
  */
-export async function importFile(file, options) {
-	const sources = await getRelevantSources(await loadSources(file), options.signal);
+export async function importFiles(files, options) {
+	const sources = await getRelevantSources(await loadSources(files), options.signal);
 	validateSources(sources);
 	const result = { orders: [], digitalRows: [], refunds: [], skippedRows: 0, duplicateRows: 0 };
 	const handleBytes = getByteHandler(sources, options);

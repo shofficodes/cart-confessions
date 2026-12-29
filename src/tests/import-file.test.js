@@ -3,7 +3,8 @@ import { test } from "node:test";
 
 import { loadPurchases } from "../scripts/data/build-purchases.js";
 import { getTotals } from "../scripts/data/calculate-spending.js";
-import { importFile } from "../scripts/data/import-file.js";
+import { getFolderFiles, loadDroppedFiles } from "../scripts/data/folder-reader.js";
+import { importFiles } from "../scripts/data/import-file.js";
 import {
 	createCsv,
 	createExport,
@@ -25,7 +26,10 @@ const MEBIBYTE = 1024 * 1024;
  * @returns {Promise<object>} Import result.
  */
 function load(file, onProgress = () => {}) {
-	return importFile(file, { signal: new AbortController().signal, onProgress });
+	return importFiles([{ path: file.name, file }], {
+		signal: new AbortController().signal,
+		onProgress,
+	});
 }
 
 /**
@@ -173,9 +177,12 @@ test("reports rising progress up to 1", async () => {
 test("stops when aborted", async () => {
 	const controller = new AbortController();
 	const options = { signal: controller.signal, onProgress: () => controller.abort() };
-	await assert.rejects(importFile(createExport({ [ORDER_FILE]: ORDERS }), options), {
-		name: "AbortError",
-	});
+	await assert.rejects(
+		importFiles([{ path: "export.zip", file: createExport({ [ORDER_FILE]: ORDERS }) }], options),
+		{
+			name: "AbortError",
+		},
+	);
 });
 
 test("explains unusable files", async () => {
@@ -238,4 +245,83 @@ test("importing the same file again gives the same result", async () => {
 	const first = await loadAll(file);
 	assert.equal(getTotals(first).net, 1190 + 690);
 	assert.deepEqual(await loadAll(file), first);
+});
+
+const FOLDER = {
+	"Export/Your Amazon Orders/Order History.csv": ORDERS,
+	"Export/Your Returns & Refunds/Refund Details.csv": createRefundCsv([{}]),
+	"Export/__MACOSX/._Order History.csv": "resource",
+	"Export/Audio/recording.wav": "no CSV file",
+	"Export/Audio/empty.csv": "",
+};
+
+/**
+ * Creates the files that a browser returns for a chosen folder.
+ * @param {Record<string, string|File>} contents - Content per path.
+ * @returns {object[]} Files with their path.
+ */
+function createFolder(contents) {
+	return Object.entries(contents).map(([path, content]) => {
+		const file = content instanceof File ? content : new File([content], path.split("/").at(-1));
+		return Object.assign(file, { webkitRelativePath: path });
+	});
+}
+
+/**
+ * Creates a dropped folder that returns its content one by one.
+ * @param {object[]} children - Files and folders.
+ * @returns {object} Directory entry.
+ */
+function createDirectory(children) {
+	const waiting = [...children];
+	const readEntries = (resolve) => resolve(waiting.splice(0, 1));
+	return { isDirectory: true, createReader: () => ({ readEntries }) };
+}
+
+/**
+ * Creates dropped files.
+ * @param {object[]} files - Result of createFolder.
+ * @returns {object[]} File entries.
+ */
+function createEntries(files) {
+	return files.map((file) => ({
+		...{ isDirectory: false, fullPath: `/${file.webkitRelativePath}` },
+		file: (resolve) => resolve(file),
+	}));
+}
+
+/**
+ * Imports the files of a folder.
+ * @param {object[]} files - Relevant files.
+ * @returns {Promise<object>} Import result.
+ */
+function loadFiles(files) {
+	return importFiles(files, { signal: new AbortController().signal, onProgress: () => {} });
+}
+
+test("reads a chosen folder", async () => {
+	const files = getFolderFiles(createFolder(FOLDER));
+	assert.equal(files.length, 3);
+	const { orders, refunds } = await loadFiles(files);
+	assert.deepEqual([orders, refunds.length], [[EXPECTED_ORDER], 1]);
+});
+
+test("reads a dropped folder with subfolders", async () => {
+	const { signal } = new AbortController();
+	const outer = createDirectory([createDirectory(createEntries(createFolder(FOLDER)))]);
+	const { orders, refunds } = await loadFiles(await loadDroppedFiles([outer], signal));
+	assert.deepEqual([orders, refunds.length], [[EXPECTED_ORDER], 1]);
+});
+
+test("reads ZIP files in a folder only without CSV files", async () => {
+	const zip = createExport({ [ORDER_FILE]: ORDERS });
+	const packed = getFolderFiles(createFolder({ "Export/orders.zip": zip }));
+	assert.equal((await loadFiles(packed)).orders.length, 1);
+	const mixed = getFolderFiles(createFolder({ ...FOLDER, "Export/orders.zip": zip }));
+	assert.ok(mixed.every(({ path }) => path.endsWith(".csv")));
+});
+
+test("rejects folders without orders", async () => {
+	const files = getFolderFiles(createFolder({ "Photos/image.jpg": "image" }));
+	await assert.rejects(loadFiles(files), (error) => error.code === "noOrders");
 });
